@@ -118,6 +118,9 @@ function DetailHeroGalleryInner({
             keyExtractor={(_, index) => index.toString()}
             getItemLayout={getGalleryItemLayout}
             initialNumToRender={2}
+            maxToRenderPerBatch={3}
+            windowSize={3}
+            removeClippedSubviews
           />
 
           {/* Gallery pagination dots */}

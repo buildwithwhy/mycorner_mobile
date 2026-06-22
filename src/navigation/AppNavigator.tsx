@@ -20,11 +20,25 @@ import ErrorBoundary from '../components/ErrorBoundary';
 import { COLORS } from '../constants/theme';
 import type { RootStackParamList, TabParamList } from './types';
 
-// Lazy load heavy screens to reduce initial bundle parse time
-const MapScreen = lazy(() => import('../screens/MapScreen'));
-const DetailScreen = lazy(() => import('../screens/DetailScreen'));
-const DestinationsScreen = lazy(() => import('../screens/DestinationsScreen'));
-const ExploreScreen = lazy(() => import('../screens/ExploreScreen'));
+// Lazy load heavy screens to reduce initial bundle parse time. The import thunks are reused
+// by a post-boot preload (see AppNavigator) so tapping into these screens isn't a cold load.
+const importMapScreen = () => import('../screens/MapScreen');
+const importDetailScreen = () => import('../screens/DetailScreen');
+const importDestinationsScreen = () => import('../screens/DestinationsScreen');
+const importExploreScreen = () => import('../screens/ExploreScreen');
+const MapScreen = lazy(importMapScreen);
+const DetailScreen = lazy(importDetailScreen);
+const DestinationsScreen = lazy(importDestinationsScreen);
+const ExploreScreen = lazy(importExploreScreen);
+
+// Warm the lazy screen modules shortly after launch so the first tap into Map/Detail/Explore
+// renders immediately instead of showing the Suspense spinner.
+export function preloadHeavyScreens() {
+  importMapScreen();
+  importDetailScreen();
+  importExploreScreen();
+  importDestinationsScreen();
+}
 
 // Loading fallback component
 function ScreenLoader() {
@@ -155,6 +169,12 @@ const linking: LinkingOptions<RootStackParamList> = {
 
 export default function AppNavigator() {
   const { loading } = useAuth();
+
+  // Preload heavy lazy screens after the home screen has settled.
+  React.useEffect(() => {
+    const t = setTimeout(preloadHeavyScreens, 1500);
+    return () => clearTimeout(t);
+  }, []);
 
   if (loading) {
     return (

@@ -191,6 +191,42 @@ export default function MapScreen() {
     requireAuth('saving places', () => setShowStatusPicker(true));
   }, [requireAuth]);
 
+  // Boundary polygons — only rebuilt when what they actually depend on changes (NOT on
+  // every pan, which only updates zoomDelta). Keeps map panning/zooming smooth.
+  const boundaryPolygons = useMemo(() => {
+    if (!showBoundaries) return null;
+    return visibleNeighborhoods.map((neighborhood) => {
+      const boundary = getNeighborhoodBoundary(neighborhood.id, selectedCity.id);
+      if (!boundary) return null;
+      const isSelected = selectedNeighborhood === neighborhood.id;
+      return (
+        <Polygon
+          key={`boundary-${neighborhood.id}`}
+          coordinates={boundary}
+          fillColor={isSelected ? 'rgba(93, 138, 138, 0.25)' : 'rgba(93, 138, 138, 0.08)'}
+          strokeColor={isSelected ? COLORS.primary : 'rgba(93, 138, 138, 0.4)'}
+          strokeWidth={isSelected ? 2 : 1}
+          tappable
+          onPress={() => setSelectedNeighborhood(neighborhood.id)}
+        />
+      );
+    });
+  }, [showBoundaries, visibleNeighborhoods, selectedNeighborhood, selectedCity.id]);
+
+  const markers = useMemo(
+    () => visibleNeighborhoods.map((neighborhood) => (
+      <MapMarker
+        key={neighborhood.id}
+        neighborhood={neighborhood}
+        coords={neighborhoodCoords[neighborhood.id]}
+        isSelected={selectedNeighborhood === neighborhood.id}
+        statusInfo={getStatusInfo(neighborhood.id)}
+        onPress={() => setSelectedNeighborhood(neighborhood.id)}
+      />
+    )),
+    [visibleNeighborhoods, neighborhoodCoords, selectedNeighborhood, getStatusInfo],
+  );
+
   return (
     <View style={styles.container}>
       <MapView
@@ -203,34 +239,10 @@ export default function MapScreen() {
         mapPadding={{ top: 120, right: 0, bottom: 0, left: 0 }}
         onRegionChangeComplete={handleRegionChange}
       >
-        {/* Neighborhood boundary polygons */}
-        {showBoundaries && visibleNeighborhoods.map((neighborhood) => {
-          const boundary = getNeighborhoodBoundary(neighborhood.id, selectedCity.id);
-          if (!boundary) return null;
-          const isSelected = selectedNeighborhood === neighborhood.id;
-          return (
-            <Polygon
-              key={`boundary-${neighborhood.id}`}
-              coordinates={boundary}
-              fillColor={isSelected ? 'rgba(93, 138, 138, 0.25)' : 'rgba(93, 138, 138, 0.08)'}
-              strokeColor={isSelected ? COLORS.primary : 'rgba(93, 138, 138, 0.4)'}
-              strokeWidth={isSelected ? 2 : 1}
-              tappable
-              onPress={() => setSelectedNeighborhood(neighborhood.id)}
-            />
-          );
-        })}
-
-        {visibleNeighborhoods.map((neighborhood) => (
-          <MapMarker
-            key={neighborhood.id}
-            neighborhood={neighborhood}
-            coords={neighborhoodCoords[neighborhood.id]}
-            isSelected={selectedNeighborhood === neighborhood.id}
-            statusInfo={getStatusInfo(neighborhood.id)}
-            onPress={() => setSelectedNeighborhood(neighborhood.id)}
-          />
-        ))}
+        {/* Neighborhood boundary polygons + markers (memoized so panning, which fires
+            onRegionChangeComplete every move, doesn't recreate all of them each frame) */}
+        {boundaryPolygons}
+        {markers}
 
         {/* Destination markers */}
         {destinations.map((destination, index) => (
