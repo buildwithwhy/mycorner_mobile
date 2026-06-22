@@ -1,5 +1,5 @@
-import React, { useState, useCallback } from 'react';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
+import React, { useState, useCallback, useRef } from 'react';
+import { View, Text, StyleSheet, FlatList, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useRoute, useNavigation } from '@react-navigation/native';
 import type { RouteProp } from '@react-navigation/native';
@@ -9,7 +9,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useLocalSpots } from '../hooks/useLocalSpots';
 import { useItinerary } from '../hooks/useItinerary';
 import { CategoryChips } from '../components/explore/CategoryChips';
-import { CuratedSection } from '../components/explore/CuratedSection';
+import { CuratedSpotCard } from '../components/explore/CuratedSpotCard';
 import { SpotsMiniMap } from '../components/explore/SpotsMiniMap';
 import { NeighborhoodExploreSummary } from '../components/explore/NeighborhoodExploreSummary';
 import { getExploreSummary } from '../data/exploreSummaries';
@@ -28,6 +28,7 @@ export default function ExploreScreen() {
   const { neighborhood } = route.params;
   const [showItinerary, setShowItinerary] = useState(false);
   const [selectedSpotId, setSelectedSpotId] = useState<string | null>(null);
+  const listRef = useRef<FlatList<LocalSpot>>(null);
   const { saveItinerary: persistItinerary } = useItineraries();
   const { showToast } = useToast();
 
@@ -57,6 +58,34 @@ export default function ExploreScreen() {
       addStop(spot);
     }
   }, [isInItinerary, addStop, removeStop]);
+
+  // Tapping a marker on the map selects the spot and scrolls its card into view.
+  const handleSelectFromMap = useCallback((spotId: string) => {
+    setSelectedSpotId(spotId);
+    const index = curatedSpots.findIndex((s) => s.id === spotId);
+    if (index >= 0) {
+      listRef.current?.scrollToIndex({ index, viewPosition: 0.35, animated: true });
+    }
+  }, [curatedSpots]);
+
+  const handleSelectCard = useCallback((spot: LocalSpot) => {
+    setSelectedSpotId((prev) => (prev === spot.id ? null : spot.id));
+  }, []);
+
+  const renderItem = useCallback(
+    ({ item }: { item: LocalSpot }) => (
+      <View style={styles.cardWrap}>
+        <CuratedSpotCard
+          spot={item}
+          selected={item.id === selectedSpotId}
+          inItinerary={isInItinerary(item.id)}
+          onPress={handleSelectCard}
+          onToggleItinerary={handleToggleItinerary}
+        />
+      </View>
+    ),
+    [selectedSpotId, isInItinerary, handleSelectCard, handleToggleItinerary],
+  );
 
   const handleShareItinerary = useCallback(() => {
     shareItinerary(
@@ -97,6 +126,29 @@ export default function ExploreScreen() {
     setShowItinerary(false);
   }, [clearItinerary]);
 
+  const listHeader = (
+    <>
+      {exploreSummary && <NeighborhoodExploreSummary summary={exploreSummary} />}
+
+      {/* Overview map of the curated spots */}
+      <SpotsMiniMap
+        spots={curatedSpots}
+        selectedSpotId={selectedSpotId}
+        onSelectSpot={handleSelectFromMap}
+      />
+
+      {/* Editor's Picks header */}
+      <View style={styles.sectionHeader}>
+        <Ionicons name="star" size={18} color={COLORS.accent} />
+        <Text style={styles.sectionTitle}>Editor's Picks</Text>
+        {curatedSpots.length > 0 && <Text style={styles.count}>{curatedSpots.length}</Text>}
+      </View>
+      {curatedSpots.length === 0 && (
+        <Text style={styles.empty}>No spots in this category yet.</Text>
+      )}
+    </>
+  );
+
   return (
     <View style={styles.container}>
       {/* Header */}
@@ -127,31 +179,24 @@ export default function ExploreScreen() {
       </View>
 
       {/* Content */}
-      <ScrollView
-        style={styles.scrollView}
+      <FlatList
+        ref={listRef}
+        data={curatedSpots}
+        renderItem={renderItem}
+        keyExtractor={(s) => s.id}
+        ListHeaderComponent={listHeader}
+        ListFooterComponent={<View style={{ height: stops.length > 0 ? 120 : SPACING.xxxl }} />}
+        contentContainerStyle={styles.listContent}
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={styles.scrollContent}
-      >
-        {/* Neighborhood Summary */}
-        {exploreSummary && (
-          <NeighborhoodExploreSummary summary={exploreSummary} />
-        )}
-
-        {/* Map of the curated spots */}
-        <SpotsMiniMap spots={curatedSpots} selectedSpotId={selectedSpotId} />
-
-        {/* Editor's Picks */}
-        <CuratedSection
-          spots={curatedSpots}
-          isInItinerary={isInItinerary}
-          onToggleItinerary={handleToggleItinerary}
-          selectedSpotId={selectedSpotId}
-          onSelectSpot={setSelectedSpotId}
-        />
-
-        {/* Bottom spacing for itinerary bar */}
-        <View style={{ height: stops.length > 0 ? 120 : SPACING.xxxl }} />
-      </ScrollView>
+        onScrollToIndexFailed={({ index, averageItemLength }) => {
+          listRef.current?.scrollToOffset({ offset: averageItemLength * index, animated: true });
+          setTimeout(() => {
+            if (curatedSpots.length > index) {
+              listRef.current?.scrollToIndex({ index, viewPosition: 0.35, animated: true });
+            }
+          }, 250);
+        }}
+      />
 
       {/* Itinerary Bar */}
       <ItineraryBar
@@ -219,10 +264,33 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: COLORS.gray200,
   },
-  scrollView: {
-    flex: 1,
-  },
-  scrollContent: {
+  listContent: {
     paddingTop: SPACING.lg,
+  },
+  sectionHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: SPACING.lg,
+    marginBottom: SPACING.md,
+    gap: SPACING.sm,
+  },
+  sectionTitle: {
+    fontSize: FONT_SIZES.lg,
+    fontWeight: '600',
+    color: COLORS.gray900,
+  },
+  count: {
+    fontSize: FONT_SIZES.sm,
+    fontWeight: '600',
+    color: COLORS.gray500,
+  },
+  empty: {
+    paddingHorizontal: SPACING.lg,
+    fontSize: FONT_SIZES.sm,
+    color: COLORS.gray500,
+  },
+  cardWrap: {
+    paddingHorizontal: SPACING.lg,
+    marginBottom: SPACING.md,
   },
 });
