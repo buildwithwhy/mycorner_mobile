@@ -71,7 +71,29 @@ export const neighborhoodImageMap: Record<string, string> = {
   "ny-27": "riverdale",
   "ny-28": "fordham",
   "ny-29": "st-george",
-  "ny-30": "tottenville"
+  "ny-30": "tottenville",
+  "ny-31": "lincoln-square",
+  "ny-32": "morningside-heights",
+  "ny-33": "yorkville",
+  "ny-34": "lenox-hill",
+  "ny-35": "west-village",
+  "ny-36": "noho",
+  "ny-37": "alphabet-city",
+  "ny-39": "east-harlem",
+  "ny-40": "sugar-hill",
+  "ny-41": "south-williamsburg",
+  "ny-42": "east-williamsburg",
+  "ny-43": "gowanus",
+  "ny-44": "south-slope",
+  "ny-45": "prospect-heights",
+  "ny-47": "ditmars",
+  "ny-48": "steinway",
+  "ny-49": "hunters-point",
+  "ny-51": "jamaica",
+  "ny-52": "rockaway-beach",
+  "ny-53": "sunset-park",
+  "ny-54": "flatbush",
+  "ny-55": "washington-heights"
 };
 
 export const getNeighborhoodImageName = (id: string): string | undefined => {
