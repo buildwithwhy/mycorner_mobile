@@ -10,12 +10,10 @@ import { useLocalSpots } from '../hooks/useLocalSpots';
 import { useItinerary } from '../hooks/useItinerary';
 import { CategoryChips } from '../components/explore/CategoryChips';
 import { CuratedSection } from '../components/explore/CuratedSection';
-import { NearbySection } from '../components/explore/NearbySection';
 import { NeighborhoodExploreSummary } from '../components/explore/NeighborhoodExploreSummary';
 import { getExploreSummary } from '../data/exploreSummaries';
 import { ItineraryBar } from '../components/explore/ItineraryBar';
 import { ItineraryView } from '../components/explore/ItineraryView';
-import { getNeighborhoodCoordinates } from '../data/coordinates';
 import { shareItinerary } from '../utils/sharing';
 import { useItineraries } from '../contexts/AppContext';
 import { useToast } from '../contexts/ToastContext';
@@ -33,9 +31,6 @@ export default function ExploreScreen() {
 
   const {
     curatedSpots,
-    nearbySpots,
-    isLoading,
-    error: nearbyError,
     selectedCategory,
     setSelectedCategory,
   } = useLocalSpots(neighborhood.id);
@@ -51,8 +46,6 @@ export default function ExploreScreen() {
     totalDistance,
   } = useItinerary();
 
-  const coords = getNeighborhoodCoordinates(neighborhood.id);
-  const neighborhoodCoords = { lat: coords.latitude, lng: coords.longitude };
   const exploreSummary = getExploreSummary(neighborhood.id);
 
   const handleToggleItinerary = useCallback((spot: LocalSpot) => {
@@ -146,16 +139,6 @@ export default function ExploreScreen() {
         <CuratedSection
           spots={curatedSpots}
           onSpotPress={() => {}}
-          isInItinerary={isInItinerary}
-          onToggleItinerary={handleToggleItinerary}
-        />
-
-        {/* Nearby Places */}
-        <NearbySection
-          spots={nearbySpots}
-          isLoading={isLoading}
-          error={nearbyError}
-          neighborhoodCoords={neighborhoodCoords}
           isInItinerary={isInItinerary}
           onToggleItinerary={handleToggleItinerary}
         />

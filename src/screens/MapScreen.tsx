@@ -69,8 +69,10 @@ export default function MapScreen() {
 
   // Track zoom level for boundaries and sub-neighborhoods
   const [zoomDelta, setZoomDelta] = useState(selectedCity.region.latitudeDelta);
-  const showBoundariesThreshold = 0.15;
-  const showSubNeighborhoodsThreshold = 0.05;
+  // Visibility zoom bands (latitudeDelta). Widened so boundaries appear near the city
+  // overview and sub-neighborhoods stay visible across a much larger zoom range.
+  const showBoundariesThreshold = 0.35;
+  const showSubNeighborhoodsThreshold = 0.15;
 
   const handleRegionChange = useCallback((region: Region) => {
     setShowBoundaries(region.latitudeDelta < showBoundariesThreshold);
