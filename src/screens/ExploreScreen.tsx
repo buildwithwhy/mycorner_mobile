@@ -10,6 +10,7 @@ import { useLocalSpots } from '../hooks/useLocalSpots';
 import { useItinerary } from '../hooks/useItinerary';
 import { CategoryChips } from '../components/explore/CategoryChips';
 import { CuratedSection } from '../components/explore/CuratedSection';
+import { SpotsMiniMap } from '../components/explore/SpotsMiniMap';
 import { NeighborhoodExploreSummary } from '../components/explore/NeighborhoodExploreSummary';
 import { getExploreSummary } from '../data/exploreSummaries';
 import { ItineraryBar } from '../components/explore/ItineraryBar';
@@ -26,6 +27,7 @@ export default function ExploreScreen() {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const { neighborhood } = route.params;
   const [showItinerary, setShowItinerary] = useState(false);
+  const [selectedSpotId, setSelectedSpotId] = useState<string | null>(null);
   const { saveItinerary: persistItinerary } = useItineraries();
   const { showToast } = useToast();
 
@@ -135,12 +137,16 @@ export default function ExploreScreen() {
           <NeighborhoodExploreSummary summary={exploreSummary} />
         )}
 
+        {/* Map of the curated spots */}
+        <SpotsMiniMap spots={curatedSpots} selectedSpotId={selectedSpotId} />
+
         {/* Editor's Picks */}
         <CuratedSection
           spots={curatedSpots}
-          onSpotPress={() => {}}
           isInItinerary={isInItinerary}
           onToggleItinerary={handleToggleItinerary}
+          selectedSpotId={selectedSpotId}
+          onSelectSpot={setSelectedSpotId}
         />
 
         {/* Bottom spacing for itinerary bar */}

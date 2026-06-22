@@ -1,5 +1,5 @@
 import React, { useCallback } from 'react';
-import { View, Text, StyleSheet, FlatList, TouchableOpacity } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { LocalSpot } from '../../types';
 import { COLORS, SPACING, BORDER_RADIUS, FONT_SIZES, SHADOWS } from '../../constants/theme';
@@ -8,92 +8,86 @@ import { SpotTags } from './SpotTags';
 
 interface CuratedSectionProps {
   spots: LocalSpot[];
-  onSpotPress: (spot: LocalSpot) => void;
   isInItinerary: (spotId: string) => boolean;
   onToggleItinerary: (spot: LocalSpot) => void;
+  selectedSpotId?: string | null;
+  onSelectSpot?: (spotId: string) => void;
 }
 
 function CuratedSectionComponent({
   spots,
-  onSpotPress,
   isInItinerary,
   onToggleItinerary,
+  selectedSpotId,
+  onSelectSpot,
 }: CuratedSectionProps) {
-  if (spots.length === 0) {
-    return null;
-  }
-
   const renderItem = useCallback(
-    ({ item }: { item: LocalSpot }) => {
+    (item: LocalSpot) => {
       const inItinerary = isInItinerary(item.id);
+      const isSelected = item.id === selectedSpotId;
       const iconName = CATEGORY_ICONS[item.category] || CATEGORY_ICONS.other;
 
       return (
         <TouchableOpacity
-          style={styles.card}
-          onPress={() => onSpotPress(item)}
+          key={item.id}
+          style={[styles.card, isSelected && styles.cardSelected]}
+          onPress={() => onSelectSpot?.(item.id)}
           activeOpacity={0.8}
         >
-          {/* Category icon badge */}
-          <View style={styles.cardHeader}>
-            <View style={styles.iconBadge}>
-              <Ionicons name={iconName} size={16} color={COLORS.primary} />
-            </View>
-            <TouchableOpacity
-              style={[
-                styles.toggleButton,
-                inItinerary && styles.toggleButtonActive,
-              ]}
-              onPress={() => onToggleItinerary(item)}
-              hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-            >
-              <Ionicons
-                name={inItinerary ? 'checkmark' : 'add'}
-                size={16}
-                color={inItinerary ? COLORS.white : COLORS.primary}
-              />
-            </TouchableOpacity>
+          <View style={styles.iconBadge}>
+            <Ionicons name={iconName} size={18} color={COLORS.primary} />
           </View>
 
-          {/* Name */}
-          <Text style={styles.cardName} numberOfLines={1}>
-            {item.name}
-          </Text>
-
-          {/* Editorial text */}
-          {item.editorial && (
-            <Text style={styles.cardEditorial} numberOfLines={3}>
-              {item.editorial}
+          <View style={styles.cardBody}>
+            <Text style={styles.cardName} numberOfLines={1}>
+              {item.name}
             </Text>
-          )}
+            {item.editorial && (
+              <Text style={styles.cardEditorial} numberOfLines={3}>
+                {item.editorial}
+              </Text>
+            )}
+            <SpotTags tags={item.tags} />
+          </View>
 
-          {/* Tags */}
-          <SpotTags tags={item.tags} />
+          <TouchableOpacity
+            style={[styles.toggleButton, inItinerary && styles.toggleButtonActive]}
+            onPress={() => onToggleItinerary(item)}
+            hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+          >
+            <Ionicons
+              name={inItinerary ? 'checkmark' : 'add'}
+              size={18}
+              color={inItinerary ? COLORS.white : COLORS.primary}
+            />
+          </TouchableOpacity>
         </TouchableOpacity>
       );
     },
-    [isInItinerary, onSpotPress, onToggleItinerary]
+    [isInItinerary, onToggleItinerary, selectedSpotId, onSelectSpot],
   );
 
-  const keyExtractor = useCallback((item: LocalSpot) => item.id, []);
+  if (spots.length === 0) {
+    return (
+      <View style={styles.section}>
+        <View style={styles.sectionHeader}>
+          <Ionicons name="star" size={18} color={COLORS.accent} />
+          <Text style={styles.sectionTitle}>Editor's Picks</Text>
+        </View>
+        <Text style={styles.empty}>No spots in this category yet.</Text>
+      </View>
+    );
+  }
 
   return (
     <View style={styles.section}>
-      {/* Section Header */}
       <View style={styles.sectionHeader}>
         <Ionicons name="star" size={18} color={COLORS.accent} />
         <Text style={styles.sectionTitle}>Editor's Picks</Text>
+        <Text style={styles.count}>{spots.length}</Text>
       </View>
 
-      {/* Horizontal FlatList */}
-      <FlatList
-        data={spots}
-        renderItem={renderItem}
-        keyExtractor={keyExtractor}
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        contentContainerStyle={styles.listContent}
-      />
+      <View style={styles.list}>{spots.map(renderItem)}</View>
     </View>
   );
 }
@@ -116,41 +110,44 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     color: COLORS.gray900,
   },
-  listContent: {
+  count: {
+    fontSize: FONT_SIZES.sm,
+    fontWeight: '600',
+    color: COLORS.gray500,
+  },
+  empty: {
+    paddingHorizontal: SPACING.lg,
+    fontSize: FONT_SIZES.sm,
+    color: COLORS.gray500,
+  },
+  list: {
     paddingHorizontal: SPACING.lg,
     gap: SPACING.md,
   },
   card: {
-    width: 220,
+    flexDirection: 'row',
+    alignItems: 'flex-start',
     backgroundColor: COLORS.white,
     borderRadius: BORDER_RADIUS.md,
     padding: SPACING.md,
+    gap: SPACING.md,
+    borderWidth: 1.5,
+    borderColor: 'transparent',
     ...SHADOWS.medium,
   },
-  cardHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: SPACING.sm,
+  cardSelected: {
+    borderColor: COLORS.accent,
   },
   iconBadge: {
-    width: 32,
-    height: 32,
+    width: 36,
+    height: 36,
     borderRadius: BORDER_RADIUS.round,
     backgroundColor: COLORS.primaryLight,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  toggleButton: {
-    width: 28,
-    height: 28,
-    borderRadius: BORDER_RADIUS.round,
-    backgroundColor: COLORS.primaryLight,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  toggleButtonActive: {
-    backgroundColor: COLORS.primary,
+  cardBody: {
+    flex: 1,
   },
   cardName: {
     fontSize: FONT_SIZES.base,
@@ -164,5 +161,16 @@ const styles = StyleSheet.create({
     color: COLORS.gray600,
     lineHeight: 18,
     marginBottom: SPACING.sm,
+  },
+  toggleButton: {
+    width: 30,
+    height: 30,
+    borderRadius: BORDER_RADIUS.round,
+    backgroundColor: COLORS.primaryLight,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  toggleButtonActive: {
+    backgroundColor: COLORS.primary,
   },
 });
