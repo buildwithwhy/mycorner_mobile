@@ -609,7 +609,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   {
     id: 'curated-ny13-3',
     neighborhoodId: 'ny-13',
-    name: 'Brooklyn Historical Society',
+    name: 'Center for Brooklyn History',
     category: 'museum',
     description: 'Museum of Brooklyn history in a landmark Queen Anne-style building',
     address: '128 Pierrepont Street, Brooklyn, NY 11201',
@@ -4433,7 +4433,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   {
     id: 'curated-ny48-2',
     neighborhoodId: 'ny-47',
-    name: 'Kebab Cafe',
+    name: 'Kabab Cafe',
     category: 'restaurant',
     description: 'Legendary tiny Egyptian restaurant with a no-menu tasting experience from chef Ali',
     address: '25-12 Steinway Street, Astoria, NY 11103',

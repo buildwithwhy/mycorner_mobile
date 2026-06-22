@@ -1657,19 +1657,7 @@ export const londonCuratedSpots: LocalSpot[] = [
     editorial: 'The rooftop terrace is a south London suntrap. Great craft beer selection and a proper community feel.',
     tags: ['pub', 'roof terrace', 'craft beer', 'community'],
   },
-  {
-    id: 'curated-3-9',
-    neighborhoodId: '3',
-    name: 'Federation Coffee Brixton',
-    category: 'cafe',
-    description: 'Specialty coffee and hearty brunch in a buzzy Brixton setting',
-    address: 'Unit 77-78, Brixton Village, SW9 8PS',
-    location: { lat: 51.4614, lng: -0.1128 },
-    source: 'curated',
-    editorial: 'Tuck into the market, find this gem. The avocado toast and flat whites are top-tier.',
-    tags: ['specialty coffee', 'brunch', 'market', 'laptop-friendly'],
-  },
-  {
+    {
     id: 'curated-3-10',
     neighborhoodId: '3',
     name: 'Brixton Blend',
@@ -2216,7 +2204,7 @@ export const londonCuratedSpots: LocalSpot[] = [
   {
     id: 'curated-12-5',
     neighborhoodId: '12',
-    name: 'Dishoom King\'s Wharf',
+    name: 'Dishoom Canary Wharf',
     category: 'restaurant',
     description: 'Bombay cafe chain\'s dockside outpost with spiced chai and naan rolls',
     address: '13 Water Street, London E14 5GX',
@@ -2371,20 +2359,7 @@ export const londonCuratedSpots: LocalSpot[] = [
     editorial: 'The cinnamon buns and sourdough keep the Lordship Lane queue returning every weekend.',
     tags: ['air-conditioned-likely', 'bakery', 'sourdough', 'coffee', 'pastries'],
   },
-  {
-    id: 'curated-13-11',
-    neighborhoodId: '54',
-    name: 'Bean & Hop',
-    category: 'cafe',
-    description: 'Specialty coffee and craft beer in a relaxed Lordship Lane setting',
-    address: '423-425 Garratt Lane, Earlsfield, SW18 4HN',
-    location: { lat: 51.444338, lng: -0.190086 },
-    source: 'curated',
-    editorial: 'Coffee by day, craft beer by evening. A dual-purpose gem that does both brilliantly.',
-    tags: ['specialty coffee', 'craft beer', 'dual purpose', 'relaxed'],
-  },
-
-  // === STRATFORD (id: 14) — additional spots ===
+    // === STRATFORD (id: 14) — additional spots ===
     {
     id: 'curated-14-5',
     neighborhoodId: '14',
@@ -2954,18 +2929,6 @@ export const londonCuratedSpots: LocalSpot[] = [
     tags: ['Japanese', 'sushi', 'omakase', 'quality'],
   },
   {
-    id: 'curated-22-5',
-    neighborhoodId: '22',
-    name: 'Charlotte\'s W5',
-    category: 'restaurant',
-    description: 'Neighbourhood bistro with seasonal European cooking and a lovely garden',
-    address: 'Dickens Yard, W5 2TD',
-    location: { lat: 51.5090, lng: -0.3045 },
-    source: 'curated',
-    editorial: 'A proper neighbourhood restaurant doing things right. The seasonal menu and garden are both lovely.',
-    tags: ['European', 'seasonal', 'garden', 'neighbourhood'],
-  },
-  {
     id: 'curated-22-6',
     neighborhoodId: '22',
     name: 'The Red Lion',
@@ -3520,19 +3483,7 @@ export const londonCuratedSpots: LocalSpot[] = [
     editorial: 'A cracking local with DJs at weekends and a genuinely friendly crowd. Tooting at its best.',
     tags: ['pub', 'craft beer', 'DJs', 'community'],
   },
-  {
-    id: 'curated-30-9',
-    neighborhoodId: '30',
-    name: 'Graveney & Meadow',
-    category: 'cafe',
-    description: 'Specialty coffee and brunch in a bright, modern setting',
-    address: '359 Garratt Lane, SW17 0ND',
-    location: { lat: 51.4303, lng: -0.1720 },
-    source: 'curated',
-    editorial: 'Tooting\'s best specialty coffee. The brunch menu is creative and the setting is bright and modern.',
-    tags: ['specialty coffee', 'brunch', 'modern', 'bright'],
-  },
-  {
+    {
     id: 'curated-30-10',
     neighborhoodId: '30',
     name: 'Brickwood Tooting',
@@ -4175,20 +4126,7 @@ export const londonCuratedSpots: LocalSpot[] = [
     editorial: 'Fresh sourdough and flaky pastries daily. The smell alone is enough to draw you in.',
     tags: ['bakery', 'sourdough', 'pastries', 'artisan'],
   },
-  {
-    id: 'curated-40-11',
-    neighborhoodId: '40',
-    name: 'Antenna Cafe',
-    category: 'cafe',
-    description: 'Community cafe and gallery with specialty coffee and events',
-    address: '7 Haynes Lane, SE19 3AN',
-    location: { lat: 51.4178, lng: -0.0770 },
-    source: 'curated',
-    editorial: 'Coffee, art, and community events in one space. The perfect Crystal Palace hangout.',
-    tags: ['coffee', 'art gallery', 'community', 'events'],
-  },
-
-  // === CANADA WATER (id: 41) ===
+    // === CANADA WATER (id: 41) ===
   {
     id: 'curated-41-3',
     neighborhoodId: '43',
@@ -4535,19 +4473,7 @@ export const londonCuratedSpots: LocalSpot[] = [
     editorial: 'Polished brasserie cooking in the heart of Blackheath village. Reliable and always buzzing.',
     tags: ['brasserie', 'British', 'European', 'all-day'],
   },
-  {
-    id: 'curated-46-2',
-    neighborhoodId: '46',
-    name: 'Buenos Aires Cafe',
-    category: 'restaurant',
-    description: 'Argentinian steakhouse with prime cuts, empanadas, and South American wines',
-    address: '17 Royal Parade, Blackheath, London SE3 0TL',
-    location: { lat: 51.467166, lng: 0.007254 },
-    source: 'curated',
-    editorial: 'Sizzling steaks cooked over a proper grill. The empanadas are the perfect starter.',
-    tags: ['Argentinian', 'steak', 'empanadas', 'wine'],
-  },
-  {
+    {
     id: 'curated-46-4',
     neighborhoodId: '46',
     name: 'The Hare & Billet',
@@ -5081,19 +5007,7 @@ export const londonCuratedSpots: LocalSpot[] = [
   },
 
   // === EAST PUTNEY (id: 55) ===
-    {
-    id: 'curated-55-2',
-    neighborhoodId: '55',
-    name: 'Pizza Express Putney',
-    category: 'restaurant',
-    description: 'Dependable Italian chain in a lovely Putney spot with riverside proximity',
-    address: '144 Upper Richmond Road, SW15 2SW',
-    location: { lat: 51.4608, lng: -0.2090 },
-    source: 'curated',
-    editorial: 'A reliable spot for pizza and dough balls before a walk along the Thames. Always delivers.',
-    tags: ['air-conditioned-likely', 'pizza', 'Italian', 'reliable', 'family-friendly'],
-  },
-  {
+      {
     id: 'curated-55-4',
     neighborhoodId: '55',
     name: 'The Bricklayer\'s Arms',
@@ -5182,7 +5096,7 @@ export const londonCuratedSpots: LocalSpot[] = [
   {
     id: 'curated-56-5',
     neighborhoodId: '56',
-    name: 'The EDT',
+    name: 'East Dulwich Tavern',
     category: 'bar',
     description: 'East Dulwich Tavern — big pub with DJs, rooftop space, and a fun weekend atmosphere',
     address: '1 Lordship Lane, SE22 8EW',
