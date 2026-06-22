@@ -46,7 +46,7 @@ function callDalle(scene) {
       headers: { "Content-Type": "application/json", "Authorization": `Bearer ${KEY}`, "Content-Length": Buffer.byteLength(body) },
     }, res => {
       let d = ""; res.on("data", c => d += c); res.on("end", async () => {
-        if (res.statusCode === 429) return reject(Object.assign(new Error("rate limited"), { retry: true }));
+        if (res.statusCode === 429 || res.statusCode >= 500) return reject(Object.assign(new Error(`transient ${res.statusCode}`), { retry: true }));
         if (res.statusCode !== 200) return reject(new Error(`API ${res.statusCode}: ${d.slice(0, 300)}`));
         try {
           const item = JSON.parse(d).data[0];
