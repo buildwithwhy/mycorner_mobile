@@ -304,20 +304,7 @@ export const londonCuratedSpots: LocalSpot[] = [
     editorial: 'Summer BBQs, winter walks, and the best outdoor swimming pool in East London.',
     tags: ['lido', 'BBQ', 'green space', 'summer'],
   },
-  {
-    id: 'curated-26-3',
-    neighborhoodId: '50',
-    name: 'Climpson & Sons',
-    category: 'cafe',
-    description: 'Third-wave coffee roastery with a cult following',
-    address: '67 Broadway Market, E8 4PH',
-    location: { lat: 51.5372, lng: -0.0611 },
-    source: 'curated',
-    editorial: 'Hackney\'s original specialty coffee spot. The roastery next door does tours.',
-    tags: ['coffee', 'specialty', 'roastery'],
-  },
-
-  // === CLAPHAM (id: 2) ===
+    // === CLAPHAM (id: 2) ===
   {
     id: 'curated-2-1',
     neighborhoodId: '37',
@@ -1768,31 +1755,7 @@ export const londonCuratedSpots: LocalSpot[] = [
     editorial: 'The rooftop is the place to be. DJs on weekends, great burgers, and a proper Camden atmosphere.',
     tags: ['air-conditioned', 'pub', 'rooftop', 'DJs', 'Camden Lock'],
   },
-  {
-    id: 'curated-4-9',
-    neighborhoodId: '44',
-    name: 'The Fields Beneath',
-    category: 'cafe',
-    description: 'Tiny specialty coffee shop tucked under the railway arches at Kentish Town West',
-    address: '52a Prince of Wales Road, NW5 3LN',
-    location: { lat: 51.5465, lng: -0.1500 },
-    source: 'curated',
-    editorial: 'Possibly the smallest cafe in London and definitely one of the best. Exceptional filter coffee.',
-    tags: ['specialty coffee', 'tiny', 'filter coffee', 'railway arch'],
-  },
-  {
-    id: 'curated-4-10',
-    neighborhoodId: '44',
-    name: 'Greenberry Cafe',
-    category: 'cafe',
-    description: 'Cosy neighbourhood cafe on Regent\'s Park Road with excellent pastries',
-    address: '101 Regent\'s Park Road, NW1 8UR',
-    location: { lat: 51.5408, lng: -0.1527 },
-    source: 'curated',
-    editorial: 'Primrose Hill locals guard this one jealously. The cakes are wonderful and the vibe is lovely.',
-    tags: ['coffee', 'pastries', 'Primrose Hill', 'neighbourhood'],
-  },
-  {
+      {
     id: 'curated-4-11',
     neighborhoodId: '39',
     name: 'Monocle Cafe',
@@ -1830,20 +1793,7 @@ export const londonCuratedSpots: LocalSpot[] = [
     editorial: 'Tucked away from the tourist trail with real ales and stunning river views. A Greenwich secret.',
     tags: ['pub', 'riverside', 'real ales', 'Georgian'],
   },
-  {
-    id: 'curated-5-12',
-    neighborhoodId: '5',
-    name: 'Paul Rhodes Bakery',
-    category: 'cafe',
-    description: 'Artisan bakery and cafe with award-winning bread and pastries',
-    address: '37 King William Walk, SE10 9HU',
-    location: { lat: 51.4810, lng: -0.0092 },
-    source: 'curated',
-    editorial: 'The sourdough and pastries are baked fresh daily. A perfect pitstop between museum and market.',
-    tags: ['bakery', 'pastries', 'artisan', 'sourdough'],
-  },
-
-  // === NOTTING HILL (id: 6) — additional spots ===
+    // === NOTTING HILL (id: 6) — additional spots ===
   {
     id: 'curated-6-4',
     neighborhoodId: '6',
@@ -2212,20 +2162,7 @@ export const londonCuratedSpots: LocalSpot[] = [
     editorial: 'The cinnamon buns and sourdough loaves fly off the shelves. Get there early.',
     tags: ['bakery', 'pastries', 'sourdough', 'coffee'],
   },
-  {
-    id: 'curated-10-12',
-    neighborhoodId: '2',
-    name: 'Story Coffee Wimbledon',
-    category: 'cafe',
-    description: 'Independent specialty coffee shop with a warm neighbourhood feel',
-    address: '115 St John\'s Hill, Battersea, London SW11 1SD',
-    location: { lat: 51.461038, lng: -0.174396 },
-    source: 'curated',
-    editorial: 'Proper specialty coffee and a friendly team. A welcome escape from the chain cafes on the Broadway.',
-    tags: ['specialty coffee', 'independent', 'neighbourhood', 'friendly'],
-  },
-
-  // === DALSTON (id: 11) — additional spots ===
+    // === DALSTON (id: 11) — additional spots ===
   {
     id: 'curated-11-5',
     neighborhoodId: '11',
@@ -2448,19 +2385,7 @@ export const londonCuratedSpots: LocalSpot[] = [
   },
 
   // === STRATFORD (id: 14) — additional spots ===
-  {
-    id: 'curated-14-4',
-    neighborhoodId: '14',
-    name: 'The Cow',
-    category: 'restaurant',
-    description: 'Popular pizza and craft beer spot in the Olympic Park',
-    address: 'Chestnut Plaza, Westfield Stratford City, E20 1GL',
-    location: { lat: 51.542602, lng: -0.008067 },
-    source: 'curated',
-    editorial: 'Good pizza, good beer, and a great location in Here East. A proper post-park refuel.',
-    tags: ['pizza', 'craft beer', 'Olympic Park', 'casual'],
-  },
-  {
+    {
     id: 'curated-14-5',
     neighborhoodId: '14',
     name: 'Signorelli\'s Deli',
@@ -2534,19 +2459,7 @@ export const londonCuratedSpots: LocalSpot[] = [
     editorial: 'The pappardelle with beef shin ragu is one of the great pasta dishes in London. Book or walk in early.',
     tags: ['Italian', 'pasta', 'charcoal grill', 'must-try'],
   },
-  {
-    id: 'curated-15-6',
-    neighborhoodId: '49',
-    name: 'The Drapers Arms',
-    category: 'bar',
-    description: 'Elegant Georgian gastropub with an acclaimed upstairs dining room',
-    address: '44 Barnsbury Street, N1 1ER',
-    location: { lat: 51.5415, lng: -0.1067 },
-    source: 'curated',
-    editorial: 'One of London\'s finest gastropubs. The Georgian townhouse setting and the cooking are both exceptional.',
-    tags: ['gastropub', 'Georgian', 'dining room', 'wine list'],
-  },
-  {
+    {
     id: 'curated-15-7',
     neighborhoodId: '49',
     name: 'The Albion',
@@ -2744,19 +2657,7 @@ export const londonCuratedSpots: LocalSpot[] = [
     editorial: 'The wine list is exceptional and the food matches it perfectly. An East London date-night essential.',
     tags: ['air-conditioned', 'natural wine', 'Mediterranean', 'date night', 'small plates'],
   },
-  {
-    id: 'curated-18-5',
-    neighborhoodId: '50',
-    name: 'Bistrotheque',
-    category: 'restaurant',
-    description: 'Warehouse restaurant with modern French-British cooking and a famous weekend brunch',
-    address: '23-27 Wadeson Street, E2 9DR',
-    location: { lat: 51.5328, lng: -0.0558 },
-    source: 'curated',
-    editorial: 'The brunch is legendary, the piano bar is fabulous, and the hidden location adds to the magic.',
-    tags: ['air-conditioned', 'brunch', 'French', 'warehouse', 'piano bar'],
-  },
-  {
+    {
     id: 'curated-18-6',
     neighborhoodId: '1',
     name: 'Poppies',
@@ -3324,20 +3225,7 @@ export const londonCuratedSpots: LocalSpot[] = [
     editorial: 'The sourdough is some of London\'s finest, baked in a railway arch. Take a class if you can.',
     tags: ['bakery', 'sourdough', 'organic', 'baking classes'],
   },
-  {
-    id: 'curated-26-11',
-    neighborhoodId: '50',
-    name: 'Pavilion Bakery',
-    category: 'cafe',
-    description: 'Artisan bakery on Broadway Market with exceptional pastries',
-    address: '18 Broadway Market, E8 4QJ',
-    location: { lat: 51.5368, lng: -0.0608 },
-    source: 'curated',
-    editorial: 'The cinnamon buns are legendary — get there early on Saturday before they sell out.',
-    tags: ['bakery', 'pastries', 'cinnamon buns', 'Broadway Market'],
-  },
-
-  // === FULHAM (id: 27) — additional spots ===
+    // === FULHAM (id: 27) — additional spots ===
   {
     id: 'curated-27-4',
     neighborhoodId: '27',
@@ -3990,20 +3878,7 @@ export const londonCuratedSpots: LocalSpot[] = [
     editorial: 'Vintage teacups, homemade cakes, and a charmingly eccentric atmosphere. Pure Stokey.',
     tags: ['tea', 'homemade cakes', 'vintage', 'quirky'],
   },
-  {
-    id: 'curated-35-11',
-    neighborhoodId: '1',
-    name: 'Allpress Espresso Dalston',
-    category: 'cafe',
-    description: 'New Zealand roastery serving exceptional coffee near Stoke Newington',
-    address: '58 Redchurch Street, London E2 7DP (Shoreditch) - real Allpress espresso bar, but in Shoreditch not Dalston and not Stoke Newington',
-    location: { lat: 51.524401, lng: -0.07426 },
-    source: 'curated',
-    editorial: 'The flat whites are some of the best in north-east London. A coffee purist\'s favourite.',
-    tags: ['specialty coffee', 'flat white', 'roastery', 'New Zealand'],
-  },
-
-  // === FOREST HILL (id: 36) — additional spots ===
+    // === FOREST HILL (id: 36) — additional spots ===
   {
     id: 'curated-36-4',
     neighborhoodId: '36',
@@ -4078,19 +3953,7 @@ export const londonCuratedSpots: LocalSpot[] = [
     editorial: 'MasterChef winner Tim Anderson\'s Japanese comfort food. The ramen and karaage chicken are superb.',
     tags: ['Japanese', 'ramen', 'MasterChef', 'soul food'],
   },
-  {
-    id: 'curated-37-6',
-    neighborhoodId: '37',
-    name: 'Bistro Union',
-    category: 'restaurant',
-    description: 'Relaxed neighbourhood bistro with seasonal British cooking on Abbeville Road',
-    address: '40 Abbeville Road, SW4 9NG',
-    location: { lat: 51.4530, lng: -0.1348 },
-    source: 'curated',
-    editorial: 'Seasonal British cooking with a relaxed neighbourhood feel. The set menu is excellent value.',
-    tags: ['British', 'bistro', 'seasonal', 'set menu'],
-  },
-  {
+    {
     id: 'curated-37-7',
     neighborhoodId: '37',
     name: 'The Clapham North',
@@ -4438,19 +4301,7 @@ export const londonCuratedSpots: LocalSpot[] = [
     editorial: 'The wood-fired pizzas are crispy and generous. A Rotherhithe date-night staple for good reason.',
     tags: ['Italian', 'pizza', 'pasta', 'date night'],
   },
-  {
-    id: 'curated-43-4',
-    neighborhoodId: '43',
-    name: 'The Mayflower Pub',
-    category: 'bar',
-    description: 'One of London\'s oldest riverside pubs with a timber jetty bar over the Thames',
-    address: '117 Rotherhithe Street, SE16 4NF',
-    location: { lat: 51.5002, lng: -0.0497 },
-    source: 'curated',
-    editorial: 'Step onto the back jetty, Thames water lapping below. One of the most atmospheric pubs in London.',
-    tags: ['pub', 'historic', 'Thames', 'jetty'],
-  },
-  {
+    {
     id: 'curated-43-5',
     neighborhoodId: '43',
     name: 'The Angel',
@@ -4770,31 +4621,7 @@ export const londonCuratedSpots: LocalSpot[] = [
     editorial: 'Dining in a Baroque masterpiece with house-brewed beers. The setting alone is extraordinary.',
     tags: ['brewery', 'British', 'historic setting', 'microbrewery'],
   },
-  {
-    id: 'curated-47-2',
-    neighborhoodId: '5',
-    name: 'Goddards at Greenwich',
-    category: 'restaurant',
-    description: 'Legendary pie and mash shop serving traditional East London fare since 1890',
-    address: '22 King William Walk, SE10 9HU',
-    location: { lat: 51.4820, lng: -0.0090 },
-    source: 'curated',
-    editorial: 'Pie, mash, and liquor the old-fashioned way. A Greenwich institution that\'s been here since 1890.',
-    tags: ['pie and mash', 'traditional', 'institution', 'British'],
-  },
-  {
-    id: 'curated-47-4',
-    neighborhoodId: '5',
-    name: 'The Trafalgar Tavern',
-    category: 'bar',
-    description: 'Grand riverside pub with Regency architecture, real ales, and Thames views',
-    address: 'Park Row, SE10 9NW',
-    location: { lat: 51.4840, lng: -0.0047 },
-    source: 'curated',
-    editorial: 'Dickens drank here and the Thames views haven\'t changed. Grand, historic, and unmissable.',
-    tags: ['pub', 'historic', 'riverside', 'Regency'],
-  },
-  {
+      {
     id: 'curated-47-5',
     neighborhoodId: '5',
     name: 'The Cutty Sark Pub',
@@ -5140,79 +4967,7 @@ export const londonCuratedSpots: LocalSpot[] = [
   },
 
   // === OLYMPIC PARK (id: 52) ===
-  {
-    id: 'curated-52-1',
-    neighborhoodId: '52',
-    name: 'Barge East',
-    category: 'restaurant',
-    description: 'Restaurant aboard a 120-year-old Dutch barge with seasonal tasting menus',
-    address: 'River Lee, Sweetwater Mooring, White Post Lane, E9 5EN',
-    location: { lat: 51.5470, lng: -0.0270 },
-    source: 'curated',
-    editorial: 'Dining on a Dutch barge with kitchen-garden ingredients. Utterly unique and wonderfully inventive.',
-    tags: ['tasting menu', 'barge', 'seasonal', 'unique'],
-  },
-  {
-    id: 'curated-52-2',
-    neighborhoodId: '52',
-    name: 'Crate Brewery & Pizzeria',
-    category: 'restaurant',
-    description: 'Canal-side brewery with wood-fired pizzas and house-brewed beers in a converted warehouse',
-    address: 'Unit 7, The White Building, Queen\'s Yard, E9 5EN',
-    location: { lat: 51.5465, lng: -0.0278 },
-    source: 'curated',
-    editorial: 'Pizza, craft beer, and a canal view. It doesn\'t get more Hackney Wick than this.',
-    tags: ['brewery', 'pizza', 'canal-side', 'craft beer'],
-  },
-  {
-    id: 'curated-52-3',
-    neighborhoodId: '7',
-    name: 'Randy\'s Wing Bar',
-    category: 'restaurant',
-    description: 'Korean-inspired chicken wings and craft beers in a vibrant Hackney Wick setting',
-    address: '28 East Bay Lane, Here East, Queen Elizabeth Olympic Park, London E15 2GW',
-    location: { lat: 51.545333, lng: -0.021666 },
-    source: 'curated',
-    editorial: 'Sticky, spicy wings that are worth getting messy for. The craft beer pairing is spot on.',
-    tags: ['wings', 'Korean', 'craft beer', 'casual'],
-  },
-  {
-    id: 'curated-52-4',
-    neighborhoodId: '52',
-    name: 'Number 90 Bar & Kitchen',
-    category: 'bar',
-    description: 'Multi-level canal-side bar with cocktails, live music, and a roof terrace',
-    address: '90 Main Yard, Wallis Road, E9 5LN',
-    location: { lat: 51.5462, lng: -0.0265 },
-    source: 'curated',
-    editorial: 'Multiple floors of fun. The roof terrace overlooking the canal is the place to be in summer.',
-    tags: ['cocktails', 'roof terrace', 'canal-side', 'live music'],
-  },
-  {
-    id: 'curated-52-5',
-    neighborhoodId: '52',
-    name: 'The Lord Napier Star',
-    category: 'bar',
-    description: 'Iconic graffiti-covered pub in Hackney Wick with DJs, art, and craft beer',
-    address: '25 White Post Lane, E9 5ER',
-    location: { lat: 51.5468, lng: -0.0275 },
-    source: 'curated',
-    editorial: 'The most photographed pub in East London. Inside, the art, DJs, and atmosphere are just as good.',
-    tags: ['pub', 'street art', 'DJs', 'iconic'],
-  },
-  {
-    id: 'curated-52-6',
-    neighborhoodId: '52',
-    name: 'Howling Hops Tank Bar',
-    category: 'bar',
-    description: 'Brewery taproom serving beer straight from the tank in a Queen\'s Yard warehouse',
-    address: 'Unit 9A, Queen\'s Yard, E9 5EN',
-    location: { lat: 51.5463, lng: -0.0280 },
-    source: 'curated',
-    editorial: 'Beer doesn\'t get fresher than straight from the tank. The industrial setting is pure Hackney Wick.',
-    tags: ['brewery', 'taproom', 'tank-fresh', 'industrial'],
-  },
-  {
+              {
     id: 'curated-52-7',
     neighborhoodId: '7',
     name: 'Timber Cafe',
@@ -5288,19 +5043,7 @@ export const londonCuratedSpots: LocalSpot[] = [
     editorial: 'Consistently excellent gastropub fare. The seasonal menu and wine list are a cut above.',
     tags: ['gastropub', 'seasonal', 'British', 'wine'],
   },
-  {
-    id: 'curated-54-2',
-    neighborhoodId: '54',
-    name: 'Chez Bruce',
-    category: 'restaurant',
-    description: 'Acclaimed neighbourhood restaurant with French-Mediterranean cooking and a legendary cheese trolley',
-    address: '2 Bellevue Road, SW17 7EG',
-    location: { lat: 51.4465, lng: -0.1822 },
-    source: 'curated',
-    editorial: 'The cheese trolley is legendary and the cooking is never less than superb. A London classic.',
-    tags: ['air-conditioned-likely', 'French', 'Mediterranean', 'cheese trolley', 'acclaimed'],
-  },
-  {
+    {
     id: 'curated-54-3',
     neighborhoodId: '16',
     name: 'Nando\'s Southfields',
@@ -5350,19 +5093,7 @@ export const londonCuratedSpots: LocalSpot[] = [
   },
 
   // === EAST PUTNEY (id: 55) ===
-  {
-    id: 'curated-55-1',
-    neighborhoodId: '37',
-    name: 'Knife',
-    category: 'restaurant',
-    description: 'Intimate neighbourhood restaurant with modern British small plates and natural wines',
-    address: '160 Clapham Park Road, London SW4 7DE',
-    location: { lat: 51.459477, lng: -0.131524 },
-    source: 'curated',
-    editorial: 'Small plates packed with flavour in an intimate neighbourhood setting. The wine list is excellent.',
-    tags: ['small plates', 'modern British', 'natural wine', 'intimate'],
-  },
-  {
+    {
     id: 'curated-55-2',
     neighborhoodId: '55',
     name: 'Pizza Express Putney',
@@ -5386,19 +5117,7 @@ export const londonCuratedSpots: LocalSpot[] = [
     editorial: 'Hidden down a side street with a fire pit in the garden. A Putney gem the locals guard jealously.',
     tags: ['pub', 'Victorian', 'fire pit', 'hidden gem'],
   },
-  {
-    id: 'curated-55-5',
-    neighborhoodId: '55',
-    name: 'The Half Moon',
-    category: 'bar',
-    description: 'Legendary live music pub where the Rolling Stones and U2 once played',
-    address: '93 Lower Richmond Road, SW15 1EU',
-    location: { lat: 51.4618, lng: -0.2148 },
-    source: 'curated',
-    editorial: 'One of London\'s most storied music venues. The Stones played here. That says it all.',
-    tags: ['pub', 'live music', 'legendary', 'historic'],
-  },
-  {
+    {
     id: 'curated-55-6',
     neighborhoodId: '55',
     name: 'The Arab Boy',
@@ -5508,32 +5227,7 @@ export const londonCuratedSpots: LocalSpot[] = [
     editorial: 'The brunches are enormous and the coffee is excellent. An East Dulwich institution for good reason.',
     tags: ['brunch', 'specialty coffee', 'institution', 'friendly'],
   },
-  {
-    id: 'curated-56-8',
-    neighborhoodId: '56',
-    name: 'Gail\'s Bakery East Dulwich',
-    category: 'cafe',
-    description: 'Artisan bakery cafe with sourdough, pastries, and brunch on Lordship Lane',
-    address: '1 Zenoria St, East Dulwich, SE22 8HP',
-    location: { lat: 51.460245, lng: -0.075584 },
-    source: 'curated',
-    editorial: 'The sourdough is superb and the pastries disappear fast. A Lordship Lane weekend essential.',
-    tags: ['bakery', 'sourdough', 'pastries', 'brunch'],
-  },
-  {
-    id: 'curated-56-9',
-    neighborhoodId: '2',
-    name: 'Story Coffee',
-    category: 'cafe',
-    description: 'Minimalist specialty coffee shop with single-origin filter and house-baked treats',
-    address: '115 St John\'s Hill, London SW11 1SZ',
-    location: { lat: 51.461038, lng: -0.174396 },
-    source: 'curated',
-    editorial: 'Clean, focused coffee in a minimalist setting. The filter coffee programme is consistently superb.',
-    tags: ['specialty coffee', 'filter', 'minimalist', 'single-origin'],
-  },
-
-  // === HERNE HILL (id: 57) ===
+      // === HERNE HILL (id: 57) ===
   {
     id: 'curated-57-1',
     neighborhoodId: '57',
@@ -5594,19 +5288,7 @@ export const londonCuratedSpots: LocalSpot[] = [
     editorial: 'A pub with its own brewery and pizza oven in the garden. Family-friendly and always lively.',
     tags: ['pub', 'microbrewery', 'pizza', 'garden'],
   },
-  {
-    id: 'curated-57-7',
-    neighborhoodId: '75',
-    name: 'Lumberjack Cafe',
-    category: 'cafe',
-    description: 'Rustic brunch cafe with hearty portions, specialty coffee, and a cabin-like feel',
-    address: '70 Camberwell Church Street, SE5 8QZ',
-    location: { lat: 51.473458, lng: -0.088246 },
-    source: 'curated',
-    editorial: 'Big, hearty brunches in a cosy cabin setting. The pancakes are stacked high and the coffee is strong.',
-    tags: ['brunch', 'hearty', 'coffee', 'rustic'],
-  },
-  {
+    {
     id: 'curated-57-8',
     neighborhoodId: '57',
     name: 'Herne Hill Books & Coffee',
@@ -5742,19 +5424,7 @@ export const londonCuratedSpots: LocalSpot[] = [
     editorial: 'A proper corner local where everyone knows each other. Real ales and no airs.',
     tags: ['pub', 'real ale', 'traditional', 'community'],
   },
-  {
-    id: 'curated-59-5',
-    neighborhoodId: '59',
-    name: 'The Village Pub',
-    category: 'bar',
-    description: 'Friendly local with craft beers, live music, and a relaxed garden',
-    address: '31 Orford Road, Walthamstow, E17 9NL',
-    location: { lat: 51.582655, lng: -0.011773 },
-    source: 'curated',
-    editorial: 'Live music, craft beers, and a proper garden. Everything you want from a neighbourhood pub.',
-    tags: ['pub', 'live music', 'craft beer', 'garden'],
-  },
-  {
+    {
     id: 'curated-59-6',
     neighborhoodId: '58',
     name: 'Exale Brewing Taproom',
@@ -5778,19 +5448,7 @@ export const londonCuratedSpots: LocalSpot[] = [
     editorial: 'The coffee that kick-started Wood Street\'s revival. Still the best espresso on the road.',
     tags: ['specialty coffee', 'roastery', 'creative scene', 'espresso'],
   },
-  {
-    id: 'curated-59-8',
-    neighborhoodId: '59',
-    name: 'Eat17 Spar',
-    category: 'cafe',
-    description: 'Deli-cafe inside a reinvented corner shop with specialty coffee and fresh food',
-    address: '24-26 Orford Road, Walthamstow, E17 9NJ',
-    location: { lat: 51.582574, lng: -0.012873 },
-    source: 'curated',
-    editorial: 'More than just a corner shop. The deli counter and coffee make this a daily destination.',
-    tags: ['deli', 'coffee', 'corner shop', 'neighbourhood'],
-  },
-  {
+    {
     id: 'curated-41-8',
     neighborhoodId: '41',
     name: 'Corner Corner',
@@ -6817,31 +6475,7 @@ export const londonCuratedSpots: LocalSpot[] = [
     source: 'curated',
     tags: ['coffee', 'chelsea'],
   },
-  {
-    id: 'curated-72-1',
-    neighborhoodId: '72',
-    name: 'The Mayflower',
-    category: 'restaurant',
-    description: 'Thames-side pub with small bar, upstairs restaurant and tables on wooden deck overlooking the river.',
-    address: '117 Rotherhithe St, London SE16 4NF, UK',
-    location: { lat: 51.501840, lng: -0.053617 },
-    source: 'curated',
-    editorial: 'Thames-side pub with small bar, upstairs restaurant and tables on wooden deck overlooking the river.',
-    tags: ['dining', 'wapping'],
-  },
-  {
-    id: 'curated-72-2',
-    neighborhoodId: '72',
-    name: 'The Angel',
-    category: 'restaurant',
-    description: 'Victorian pub with river views from ground floor bar, upstairs lounge and small outside balcony.',
-    address: '101 Bermondsey Wall E, London SE16 4NB, UK',
-    location: { lat: 51.500658, lng: -0.059048 },
-    source: 'curated',
-    editorial: 'Victorian pub with river views from ground floor bar, upstairs lounge and small outside balcony.',
-    tags: ['dining', 'wapping'],
-  },
-  {
+      {
     id: 'curated-72-3',
     neighborhoodId: '72',
     name: 'Il Bordello',

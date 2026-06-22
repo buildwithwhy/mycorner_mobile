@@ -248,12 +248,6 @@ export const londonExploreSummaries: Record<string, ExploreSummary> = {
       'Canada Water is reinventing itself around the striking library and old dock basin. The Jubilee line gets you to Canary Wharf in two minutes, and the emerging town centre adds new cafes and shops every month.',
     highlightChips: ['Canada Water Library', 'Jubilee line', 'Dock basin', 'New town centre'],
   },
-  // 42 - Surrey Quays (parent: Bermondsey)
-  '42': {
-    blurb:
-      'Surrey Quays wraps around the old timber docks — now a peaceful waterside walk and ecological park. The big retail park covers everyday needs, but the real charm is the quiet dockside strolls.',
-    highlightChips: ['Surrey Water', 'Ecological park', 'Waterside walks', 'Retail park'],
-  },
   // 43 - Rotherhithe (parent: Bermondsey)
   '43': {
     blurb:
@@ -277,12 +271,6 @@ export const londonExploreSummaries: Record<string, ExploreSummary> = {
     blurb:
       'Blackheath is one of south-east London\'s most desirable villages — the wide open heath is perfect for kite flying, and the village centre has excellent independent restaurants, a bookshop, and weekend farmers market.',
     highlightChips: ['The heath', 'Village restaurants', 'Farmers market', 'Georgian terraces'],
-  },
-  // 47 - Cutty Sark (parent: Greenwich)
-  '47': {
-    blurb:
-      'The Cutty Sark area is the beating heart of maritime Greenwich — the restored clipper ship, the foot tunnel under the Thames, the covered market, and the grand approach to the Old Royal Naval College.',
-    highlightChips: ['Cutty Sark ship', 'Greenwich Market', 'Foot tunnel', 'Naval College'],
   },
   // 48 - Highbury (parent: Islington)
   '48': {
@@ -313,12 +301,6 @@ export const londonExploreSummaries: Record<string, ExploreSummary> = {
     blurb:
       'Queen Elizabeth Olympic Park is east London\'s green lung — the Velodrome, London Stadium, and Aquatics Centre sit alongside wildflower meadows, playgrounds, and the Orbit tower with its record-breaking slide.',
     highlightChips: ['Velodrome', 'London Stadium', 'Orbit slide', 'Wildflower meadows'],
-  },
-  // 53 - Maryland (parent: Stratford)
-  '53': {
-    blurb:
-      'Maryland is a quiet residential pocket with its own Elizabeth line station, giving it direct connections to the West End and Heathrow. It\'s more affordable than central Stratford and just a short walk from the Olympic Park.',
-    highlightChips: ['Elizabeth line', 'Affordable living', 'Local shops', 'Olympic Park access'],
   },
   // 54 - Southfields (parent: Wandsworth)
   '54': {

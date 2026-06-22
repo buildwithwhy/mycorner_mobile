@@ -128,19 +128,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
     editorial: 'Dog run, chess tables, and the best people-watching in the city. Pure East Village.',
     tags: ['park', 'dogs', 'people-watching', 'historic'],
   },
-  {
-    id: 'curated-ny7-2',
-    neighborhoodId: 'ny-7',
-    name: 'Veselka',
-    category: 'restaurant',
-    description: 'Beloved 24-hour Ukrainian diner serving pierogies since 1954',
-    address: '144 2nd Avenue, NY 10003',
-    location: { lat: 40.7290, lng: -73.9875 },
-    source: 'curated',
-    editorial: 'Borscht and pierogies at 2am. A New York rite of passage.',
-    tags: ['Ukrainian', 'late-night', 'classic', 'diner'],
-  },
-  {
+    {
     id: 'curated-ny7-3',
     neighborhoodId: 'ny-7',
     name: 'St. Marks Place',
@@ -1202,19 +1190,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
     editorial: 'A proper neighborhood bar with 40+ taps and zero pretension. The UWS living room.',
     tags: ['beer', 'sports', 'casual', 'draft beer'],
   },
-  {
-    id: 'curated-ny1-10',
-    neighborhoodId: 'ny-32',
-    name: 'Hungarian Pastry Shop',
-    category: 'cafe',
-    description: 'Old-world cafe near Columbia with pastries, coffee, and a studious vibe',
-    address: '1030 Amsterdam Avenue, NY 10025',
-    location: { lat: 40.8028, lng: -73.9659 },
-    source: 'curated',
-    editorial: 'Cash only, no Wi-Fi, and perfect for it. The best place to read a book on the UWS.',
-    tags: ['pastries', 'coffee', 'old-world', 'cash only'],
-  },
-  {
+    {
     id: 'curated-ny1-11',
     neighborhoodId: 'ny-1',
     name: 'Irving Farm New York',
@@ -1278,19 +1254,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
 
   // === GREENWICH VILLAGE (id: ny-3) — additional spots ===
-  {
-    id: 'curated-ny3-4',
-    neighborhoodId: 'ny-35',
-    name: 'I Sodi',
-    category: 'restaurant',
-    description: 'Tiny, no-reservations Tuscan restaurant with a devoted following',
-    address: '105 Christopher Street, NY 10014',
-    location: { lat: 40.7339, lng: -74.0029 },
-    source: 'curated',
-    editorial: 'The cacio e pepe here is transcendent. Prepare to wait, but it will be worth every minute.',
-    tags: ['Italian', 'Tuscan', 'pasta', 'intimate'],
-  },
-  {
+    {
     id: 'curated-ny3-5',
     neighborhoodId: 'ny-3',
     name: 'Minetta Tavern',
@@ -1302,19 +1266,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
     editorial: 'The Black Label Burger is one of the best in the world. Yes, it lives up to the hype.',
     tags: ['French', 'burgers', 'historic', 'date night'],
   },
-  {
-    id: 'curated-ny3-6',
-    neighborhoodId: 'ny-3',
-    name: 'Dante',
-    category: 'bar',
-    description: 'Historic bar reborn as a world-class cocktail destination, famed for its negronis',
-    address: '79-81 MacDougal Street, NY 10012',
-    location: { lat: 40.7300, lng: -73.9995 },
-    source: 'curated',
-    editorial: 'Named the best bar in the world and the negroni menu proves it. A Village icon.',
-    tags: ['cocktails', 'negroni', 'historic', 'world-class'],
-  },
-  {
+    {
     id: 'curated-ny3-7',
     neighborhoodId: 'ny-3',
     name: 'Vol de Nuit',
@@ -1326,19 +1278,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
     editorial: 'Belgian beers, mussels, and a secret garden patio. A Village sleeper hit.',
     tags: ['Belgian beer', 'garden', 'mussels', 'hidden gem'],
   },
-  {
-    id: 'curated-ny3-8',
-    neighborhoodId: 'ny-3',
-    name: 'Stumptown Coffee Roasters',
-    category: 'cafe',
-    description: 'Portland-born specialty roaster with a cozy Greenwich Village outpost',
-    address: '30 W 8th Street, NY 10011',
-    location: { lat: 40.7323, lng: -73.9969 },
-    source: 'curated',
-    editorial: 'Some of the best espresso in the Village. The cold brew on nitro is dangerously good.',
-    tags: ['coffee', 'specialty', 'espresso', 'cozy'],
-  },
-  {
+    {
     id: 'curated-ny3-9',
     neighborhoodId: 'ny-3',
     name: 'Caffe Reggio',
@@ -1658,19 +1598,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
     editorial: 'Light or dark? That\'s the only question. Sawdust floors, history on the walls, pure NYC.',
     tags: ['historic', 'oldest bar', 'beer', 'classic NYC'],
   },
-  {
-    id: 'curated-ny7-9',
-    neighborhoodId: 'ny-7',
-    name: 'Abraço',
-    category: 'cafe',
-    description: 'Tiny espresso bar with some of the best coffee and olive oil cake in the city',
-    address: '81 E 7th Street, NY 10003',
-    location: { lat: 40.7271, lng: -73.9849 },
-    source: 'curated',
-    editorial: 'Standing room only, but the cortado and olive oil cake are worth every awkward elbow.',
-    tags: ['espresso', 'olive oil cake', 'tiny', 'must-try'],
-  },
-  {
+    {
     id: 'curated-ny7-10',
     neighborhoodId: 'ny-37',
     name: 'B Cup Cafe',
@@ -1732,19 +1660,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
     editorial: 'Cheap beer, wood paneling, and a couch that looks like your grandma\'s. Brilliantly weird.',
     tags: ['dive bar', 'cheap', 'quirky', 'retro'],
   },
-  {
-    id: 'curated-ny8-9',
-    neighborhoodId: 'ny-35',
-    name: 'Devoción',
-    category: 'cafe',
-    description: 'Colombian specialty roaster with a stunning greenhouse-style cafe',
-    address: '25 E 20th St, New York, NY 10003 (Flatiron, not Lower East Side)',
-    location: { lat: 40.739125, lng: -73.98911 },
-    source: 'curated',
-    editorial: 'The most photogenic cafe on the LES. Colombian beans roasted within days of harvest.',
-    tags: ['coffee', 'Colombian', 'beautiful space', 'specialty'],
-  },
-  {
+    {
     id: 'curated-ny8-10',
     neighborhoodId: 'ny-8',
     name: 'Russ & Daughters Cafe',
@@ -2500,20 +2416,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
     editorial: 'A cozy neighborhood cocktail spot with real bartending chops. No crowds, just great drinks.',
     tags: ['cocktails', 'neighborhood bar', 'cozy', 'curated'],
   },
-  {
-    id: 'curated-ny20-10',
-    neighborhoodId: 'ny-20',
-    name: 'Cafe Rue Dix',
-    category: 'cafe',
-    description: 'Senegalese-French cafe with excellent coffee, pastries, and West African brunch',
-    address: '1451 Bedford Avenue, Brooklyn, NY 11216',
-    location: { lat: 40.6744, lng: -73.9530 },
-    source: 'curated',
-    editorial: 'French pastries meet Senegalese flavors. The thieboudienne at brunch is extraordinary.',
-    tags: ['Senegalese', 'French', 'brunch', 'coffee'],
-  },
-
-  // === ASTORIA (id: ny-21) — additional spots ===
+    // === ASTORIA (id: ny-21) — additional spots ===
   {
     id: 'curated-ny21-4',
     neighborhoodId: 'ny-47',
@@ -2538,19 +2441,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
     editorial: 'Elegant Greek seafood that rivals anything on the islands. The whole branzino is flawless.',
     tags: ['Greek', 'seafood', 'upscale', 'refined'],
   },
-  {
-    id: 'curated-ny21-6',
-    neighborhoodId: 'ny-47',
-    name: 'The Bonnie',
-    category: 'bar',
-    description: 'Stylish cocktail bar with creative drinks and a seasonal outdoor patio',
-    address: '29-12 23rd Avenue, Astoria, NY 11105',
-    location: { lat: 40.7747, lng: -73.9158 },
-    source: 'curated',
-    editorial: 'The best cocktails in Astoria with a patio to match. Creative drinks, warm service.',
-    tags: ['cocktails', 'patio', 'creative', 'stylish'],
-  },
-  {
+    {
     id: 'curated-ny21-7',
     neighborhoodId: 'ny-47',
     name: 'Bohemian Hall & Beer Garden',
@@ -3452,19 +3343,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
     editorial: 'The best cocktail bar in the upper reaches of the UES. Warm lighting, thoughtful drinks, great crowd.',
     tags: ['cocktails', 'stylish', 'neighborhood bar', 'date night'],
   },
-  {
-    id: 'curated-ny33-5',
-    neighborhoodId: 'ny-33',
-    name: 'Auction House',
-    category: 'bar',
-    description: 'Candlelit lounge with antique decor, plush seating, and expertly mixed cocktails',
-    address: '300 E 89th Street, New York, NY 10128',
-    location: { lat: 40.7798, lng: -73.9497 },
-    source: 'curated',
-    editorial: 'Velvet couches, candlelight, and strong drinks. The most atmospheric bar on the Upper East Side.',
-    tags: ['cocktails', 'lounge', 'candlelit', 'romantic', 'date night'],
-  },
-  {
+    {
     id: 'curated-ny33-6',
     neighborhoodId: 'ny-33',
     name: 'Jones Wood Foundry',
@@ -3507,19 +3386,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
     tags: ['sushi', 'omakase', 'Japanese', 'date night'],
   },
   // --- Bars ---
-  {
-    id: 'curated-ny34-4',
-    neighborhoodId: 'ny-34',
-    name: 'Bemelmans Bar',
-    category: 'bar',
-    description: 'Legendary Art Deco cocktail bar in The Carlyle with live piano and murals',
-    address: '35 E 76th Street, New York, NY 10021',
-    location: { lat: 40.7744, lng: -73.9632 },
-    source: 'curated',
-    editorial: 'There is no more glamorous bar in New York. The Bemelmans murals, the live jazz, the martinis. Iconic.',
-    tags: ['cocktails', 'iconic', 'live music', 'Art Deco', 'glamorous'],
-  },
-  {
+    {
     id: 'curated-ny34-5',
     neighborhoodId: 'ny-34',
     name: 'Bar Italia',
@@ -3804,19 +3671,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
     tags: ['Greek', 'refined', 'seasonal', 'beautiful space'],
   },
   // --- Bars ---
-  {
-    id: 'curated-ny37-4',
-    neighborhoodId: 'ny-37',
-    name: 'Death & Co',
-    category: 'bar',
-    description: 'Pioneering craft cocktail bar that helped launch the modern cocktail renaissance',
-    address: '433 E 6th Street, New York, NY 10009',
-    location: { lat: 40.7255, lng: -73.9833 },
-    source: 'curated',
-    editorial: 'One of the most important cocktail bars in America. Dark, intimate, and every drink is a revelation.',
-    tags: ['cocktails', 'craft', 'pioneering', 'dark and intimate'],
-  },
-  // --- Cafes ---
+    // --- Cafes ---
   {
     id: 'curated-ny37-7',
     neighborhoodId: 'ny-37',
@@ -3858,31 +3713,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
     editorial: 'Pierogies at 3 AM is a rite of passage. Seventy years of feeding the neighborhood and still going strong.',
     tags: ['Ukrainian', '24-hour', 'pierogies', 'iconic', 'diner'],
   },
-  {
-    id: 'curated-ny38-2',
-    neighborhoodId: 'ny-7',
-    name: 'Momofuku Noodle Bar',
-    category: 'restaurant',
-    description: 'David Chang\'s original ramen shop that sparked a culinary empire',
-    address: '171 1st Avenue, New York, NY 10003',
-    location: { lat: 40.7294, lng: -73.9843 },
-    source: 'curated',
-    editorial: 'Where it all started for David Chang. The pork buns remain essential eating.',
-    tags: ['ramen', 'pork buns', 'iconic', 'Asian-American'],
-  },
-  {
-    id: 'curated-ny38-3',
-    neighborhoodId: 'ny-41',
-    name: 'Hanon',
-    category: 'restaurant',
-    description: 'Japanese izakaya with yakitori, small plates, and sake on St. Marks Place',
-    address: '436 Union Ave, Brooklyn, NY 11211',
-    location: { lat: 40.713458, lng: -73.951295 },
-    source: 'curated',
-    editorial: 'Yakitori smoke, cold sake, and izakaya energy. The heart of Little Tokyo on St. Marks.',
-    tags: ['Japanese', 'izakaya', 'yakitori', 'sake'],
-  },
-  // --- Bars ---
+      // --- Bars ---
   {
     id: 'curated-ny38-4',
     neighborhoodId: 'ny-7',
@@ -4131,19 +3962,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
     editorial: 'No printed menu — the waiter scribbles the day\'s offerings on your paper tablecloth. A Brooklyn institution.',
     tags: ['American', 'daily menu', 'iconic', 'farm-to-table'],
   },
-  {
-    id: 'curated-ny41-3',
-    neighborhoodId: 'ny-11',
-    name: 'Peter Luger Steak House',
-    category: 'restaurant',
-    description: 'Legendary no-nonsense steakhouse that has been serving porterhouse since 1887',
-    address: '178 Broadway, Brooklyn, NY 11211',
-    location: { lat: 40.7099, lng: -73.9624 },
-    source: 'curated',
-    editorial: 'Cash only, no frills, the best porterhouse in New York. Period. End of discussion.',
-    tags: ['steakhouse', 'legendary', 'porterhouse', 'cash only', 'since 1887'],
-  },
-  // --- Bars ---
+    // --- Bars ---
   {
     id: 'curated-ny41-4',
     neighborhoodId: 'ny-41',
@@ -4156,19 +3975,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
     editorial: 'A beautiful room with drinks to match. The old-world elegance feels earned, not affected.',
     tags: ['cocktails', 'vintage', 'elegant', 'date night'],
   },
-  {
-    id: 'curated-ny41-6',
-    neighborhoodId: 'ny-11',
-    name: 'Maison Premiere',
-    category: 'bar',
-    description: 'New Orleans-inspired oyster bar and absinthe den with a lush garden patio',
-    address: '298 Bedford Avenue, Brooklyn, NY 11249',
-    location: { lat: 40.7137, lng: -73.9611 },
-    source: 'curated',
-    editorial: 'Absinthe, oysters, and a garden that makes you forget you are in Brooklyn. Absolutely magical.',
-    tags: ['oysters', 'absinthe', 'New Orleans', 'garden patio'],
-  },
-  // --- Cafes ---
+    // --- Cafes ---
   {
     id: 'curated-ny41-7',
     neighborhoodId: 'ny-11',
@@ -4198,19 +4005,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   // === EAST WILLIAMSBURG (id: ny-42) — sub-neighborhood of Williamsburg ===
   // ============================================================
   // --- Restaurants ---
-  {
-    id: 'curated-ny42-1',
-    neighborhoodId: 'ny-42',
-    name: 'Roberta\'s',
-    category: 'restaurant',
-    description: 'Legendary wood-fired pizza spot in a converted warehouse with a huge outdoor area',
-    address: '261 Moore Street, Brooklyn, NY 11206',
-    location: { lat: 40.7050, lng: -73.9335 },
-    source: 'curated',
-    editorial: 'The pizza that launched a thousand Brooklyn dreams. The Bee Sting pie is essential.',
-    tags: ['pizza', 'wood-fired', 'legendary', 'outdoor dining'],
-  },
-  {
+    {
     id: 'curated-ny42-2',
     neighborhoodId: 'ny-16',
     name: 'Bunna Cafe',
@@ -4485,20 +4280,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
     tags: ['classic cocktails', 'pre-Prohibition', 'cozy', 'craft'],
   },
   // --- Cafes ---
-  {
-    id: 'curated-ny45-8',
-    neighborhoodId: 'ny-42',
-    name: 'Sey Coffee',
-    category: 'cafe',
-    description: 'Minimalist specialty roaster with an obsessive focus on quality and sourcing',
-    address: '18 Grattan Street, Brooklyn, NY 11206',
-    location: { lat: 40.7060, lng: -73.9373 },
-    source: 'curated',
-    editorial: 'Some of the most thoughtfully sourced and roasted coffee in New York. The space is as clean as the flavors.',
-    tags: ['specialty coffee', 'minimalist', 'single-origin', 'roaster'],
-  },
-
-  // ============================================================
+    // ============================================================
   // === WEEKSVILLE (id: ny-46) — sub-neighborhood of Crown Heights ===
   // ============================================================
   // --- Restaurants ---
@@ -4545,19 +4327,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   // === DITMARS (id: ny-47) — sub-neighborhood of Astoria ===
   // ============================================================
   // --- Restaurants ---
-  {
-    id: 'curated-ny47-1',
-    neighborhoodId: 'ny-48',
-    name: 'Taverna Kyclades',
-    category: 'restaurant',
-    description: 'Legendary Greek seafood restaurant with grilled fish, octopus, and long lines',
-    address: '36-01 Ditmars Blvd, Astoria, NY 11105',
-    location: { lat: 40.774459, lng: -73.907867 },
-    source: 'curated',
-    editorial: 'The grilled bronzino is legendary and the fried calamari is perfect. Get there early or prepare to wait.',
-    tags: ['Greek', 'seafood', 'grilled fish', 'legendary'],
-  },
-  {
+    {
     id: 'curated-ny47-2',
     neighborhoodId: 'ny-47',
     name: 'The Bonnie',
@@ -4619,19 +4389,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
     tags: ['Italian wine', 'aperitivo', 'wine bar', 'salumi'],
   },
   // --- Cafes ---
-  {
-    id: 'curated-ny47-7',
-    neighborhoodId: 'ny-47',
-    name: 'Mighty Oak Roasters',
-    category: 'cafe',
-    description: 'Local Astoria roaster with a Ditmars cafe serving single-origin coffees',
-    address: '28-01 24th Ave, Astoria, NY 11102',
-    location: { lat: 40.773509, lng: -73.916886 },
-    source: 'curated',
-    editorial: 'Astoria-roasted beans with real care behind every cup. The single-origin options rotate and always impress.',
-    tags: ['local roaster', 'single-origin', 'Astoria-born', 'quality'],
-  },
-  {
+    {
     id: 'curated-ny47-8',
     neighborhoodId: 'ny-21',
     name: 'Madame Sousou',
@@ -4697,19 +4455,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
     tags: ['Palestinian', 'hummus', 'falafel', 'grilled meats'],
   },
   // --- Bars ---
-  {
-    id: 'curated-ny48-4',
-    neighborhoodId: 'ny-47',
-    name: 'The Bonnie',
-    category: 'bar',
-    description: 'Craft cocktails and seasonal drinks in a welcoming neighborhood setting',
-    address: '29-12 23rd Avenue, Astoria, NY 11105',
-    location: { lat: 40.7738, lng: -73.9160 },
-    source: 'curated',
-    editorial: 'Thoughtful cocktails served by bartenders who genuinely care. A class act in Astoria.',
-    tags: ['cocktails', 'seasonal', 'welcoming', 'craft'],
-  },
-  {
+    {
     id: 'curated-ny48-5',
     neighborhoodId: 'ny-48',
     name: 'Albatross Bar',
@@ -4813,36 +4559,11 @@ export const newYorkCuratedSpots: LocalSpot[] = [
     editorial: 'The original LIC coffee shop. Still roasting, still excellent, still the neighborhood favorite.',
     tags: ['local roaster', 'specialty coffee', 'LIC original', 'loyal following'],
   },
-  {
-    id: 'curated-ny49-9',
-    neighborhoodId: 'ny-49',
-    name: 'Blend on the Water',
-    category: 'cafe',
-    description: 'Waterfront cafe with coffee, smoothies, and views of the East River and Manhattan',
-    address: '45-40 Center Blvd, Long Island City, NY 11109',
-    location: { lat: 40.748074, lng: -73.957013 },
-    source: 'curated',
-    editorial: 'Coffee with a waterfront view. Grab a smoothie and watch the East River ferries glide by.',
-    tags: ['waterfront', 'coffee', 'smoothies', 'views'],
-  },
-
-  // ============================================================
+    // ============================================================
   // === COURT SQUARE (id: ny-50) — sub-neighborhood of Long Island City ===
   // ============================================================
   // --- Restaurants ---
-  {
-    id: 'curated-ny50-1',
-    neighborhoodId: 'ny-49',
-    name: 'Casa Enrique',
-    category: 'restaurant',
-    description: 'Michelin-starred Mexican restaurant with mole, enchiladas, and homemade tortillas',
-    address: '5-48 49th Avenue, Long Island City, NY 11101',
-    location: { lat: 40.7425, lng: -73.9560 },
-    source: 'curated',
-    editorial: 'A Michelin star for mole and enchiladas. The most rewarding Mexican food in the five boroughs.',
-    tags: ['Mexican', 'Michelin-starred', 'mole', 'homemade tortillas'],
-  },
-  {
+    {
     id: 'curated-ny50-3',
     neighborhoodId: 'ny-49',
     name: 'Cyclo',
