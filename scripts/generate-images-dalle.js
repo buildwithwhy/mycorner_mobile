@@ -2,7 +2,7 @@
 /**
  * Neighborhood image generator using OpenAI DALL-E 3 — the same engine/style as the existing
  * neighborhood illustrations, so new ones match the set. Writes 1024x1024 .webp straight into
- * src/assets/neighborhood-images/ and updates src/utils/neighborhoodImages.ts.
+ * src/assets/neighborhood-images/ and wires them into src/assets/neighborhood-images/index.ts.
  *
  * Usage (key lives in .env):
  *   node scripts/generate-images-dalle.js --dry-run     # list targets, no API calls
@@ -13,12 +13,11 @@
  */
 const fs = require("fs"), https = require("https"), path = require("path");
 const sharp = require("sharp");
-const { TARGETS, STYLE } = require("./image-targets");
+const { TARGETS, STYLE, updateImageMap } = require("./image-targets");
 
 const ENV = fs.readFileSync(path.join(__dirname, "..", ".env"), "utf8");
 const KEY = (ENV.match(/OPENAI_API_KEY=(.+)/) || [])[1] && ENV.match(/OPENAI_API_KEY=(.+)/)[1].trim();
 const OUT = path.join(__dirname, "..", "src", "assets", "neighborhood-images");
-const MAP = path.join(__dirname, "..", "src", "utils", "neighborhoodImages.ts");
 
 const args = process.argv.slice(2);
 const dryRun = args.includes("--dry-run");
@@ -84,14 +83,5 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     }
     await sleep(3000); // stay under DALL-E 3 rate limits
   }
-  if (done.length && !dryRun) {
-    let src = fs.readFileSync(MAP, "utf8");
-    const lines = done.filter(([id]) => !new RegExp(`"${id}":`).test(src)).map(([id, file]) => `  "${id}": "${file}",`);
-    if (lines.length) {
-      const i = src.indexOf("\n};"); // closing brace of the neighborhoodImageMap object (first object in the file)
-      const head = src.slice(0, i).replace(/("[^"]*")\s*$/, "$1,"); // ensure last existing entry has a comma
-      src = head + "\n" + lines.join("\n") + src.slice(i);
-      fs.writeFileSync(MAP, src); console.log(`updated neighborhoodImages.ts (+${lines.length})`);
-    }
-  }
+  if (done.length && !dryRun) { const n = updateImageMap(done); if (n) console.log(`wired ${n} new image(s) into index.ts`); }
 })();

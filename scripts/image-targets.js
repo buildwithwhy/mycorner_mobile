@@ -75,4 +75,19 @@ const TARGETS = {
   "79": ["kings-cross", "A regenerated district behind two grand Victorian railway stations, a fountain square with dancing water jets, canalside steps and modern buildings, crowds of small figures, vibrant."],
 };
 
-module.exports = { STYLE, TARGETS };
+// Wire generated images into the REAL asset map the app uses
+// (src/assets/neighborhood-images/index.ts — getNeighborhoodImage). Adds an inline
+// require() per new id before the map's closing brace. NOTE: src/utils/neighborhoodImages.ts
+// is NOT used by the app — don't write there.
+function updateImageMap(done) {
+  const fs = require("fs"), path = require("path");
+  const f = path.join(__dirname, "..", "src", "assets", "neighborhood-images", "index.ts");
+  let src = fs.readFileSync(f, "utf8");
+  const lines = done.filter(([id]) => !new RegExp(`'${id}':`).test(src)).map(([id, file]) => `  '${id}': require('./${file}.webp'),`);
+  if (!lines.length) return 0;
+  src = src.replace(/\n};\n\nexport const getNeighborhoodImage/, "\n" + lines.join("\n") + "\n};\n\nexport const getNeighborhoodImage");
+  fs.writeFileSync(f, src);
+  return lines.length;
+}
+
+module.exports = { STYLE, TARGETS, updateImageMap };
