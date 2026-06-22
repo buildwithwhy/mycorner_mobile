@@ -118,7 +118,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   // === EAST VILLAGE (id: ny-7) ===
   {
     id: 'curated-ny7-1',
-    neighborhoodId: 'ny-7',
+    neighborhoodId: 'ny-37',
     name: 'Tompkins Square Park',
     category: 'park',
     description: 'Historic park at the heart of the East Village counterculture scene',
@@ -156,7 +156,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   // === WILLIAMSBURG (id: ny-11) ===
   {
     id: 'curated-ny11-1',
-    neighborhoodId: 'ny-11',
+    neighborhoodId: 'ny-41',
     name: 'Smorgasburg',
     category: 'market',
     description: 'Brooklyn\'s legendary open-air food market with 100+ vendors',
@@ -220,7 +220,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   // === PARK SLOPE (id: ny-14) ===
   {
     id: 'curated-ny14-1',
-    neighborhoodId: 'ny-14',
+    neighborhoodId: 'ny-44',
     name: 'Prospect Park',
     category: 'park',
     description: 'Brooklyn\'s answer to Central Park, designed by Olmsted and Vaux',
@@ -232,7 +232,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny14-2',
-    neighborhoodId: 'ny-14',
+    neighborhoodId: 'ny-20',
     name: 'Brooklyn Botanic Garden',
     category: 'park',
     description: '52-acre garden famous for its cherry blossom festival and Japanese garden',
@@ -244,7 +244,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny14-3',
-    neighborhoodId: 'ny-14',
+    neighborhoodId: 'ny-43',
     name: 'Al di Là Trattoria',
     category: 'restaurant',
     description: 'Beloved Northern Italian restaurant that helped define the Slope\'s food scene',
@@ -270,7 +270,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny21-2',
-    neighborhoodId: 'ny-21',
+    neighborhoodId: 'ny-47',
     name: 'Astoria Park',
     category: 'park',
     description: 'Waterfront park with pool, tennis courts, and stunning bridge views',
@@ -282,7 +282,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny21-3',
-    neighborhoodId: 'ny-21',
+    neighborhoodId: 'ny-48',
     name: 'Taverna Kyclades',
     category: 'restaurant',
     description: 'Legendary Greek seafood restaurant — always a queue, always worth it',
@@ -320,7 +320,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny1-3',
-    neighborhoodId: 'ny-1',
+    neighborhoodId: 'ny-32',
     name: 'Riverside Park',
     category: 'park',
     description: 'Scenic waterfront park stretching along the Hudson with gardens and trails',
@@ -370,7 +370,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny2-3',
-    neighborhoodId: 'ny-2',
+    neighborhoodId: 'ny-34',
     name: 'The Frick Collection',
     category: 'museum',
     description: 'Intimate art museum housed in a stunning Gilded Age mansion',
@@ -382,7 +382,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny2-4',
-    neighborhoodId: 'ny-2',
+    neighborhoodId: 'ny-33',
     name: 'Carl Schurz Park',
     category: 'park',
     description: 'Charming riverside park with East River promenade and Gracie Mansion',
@@ -684,7 +684,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny16-2',
-    neighborhoodId: 'ny-16',
+    neighborhoodId: 'ny-42',
     name: 'Roberta\'s',
     category: 'restaurant',
     description: 'Legendary pizza joint in a converted garage that helped put Bushwick on the map',
@@ -850,7 +850,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny22-2',
-    neighborhoodId: 'ny-22',
+    neighborhoodId: 'ny-49',
     name: 'Gantry Plaza State Park',
     category: 'park',
     description: 'Waterfront park with iconic Pepsi-Cola sign and Manhattan skyline views',
@@ -876,7 +876,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny23-2',
-    neighborhoodId: 'ny-23',
+    neighborhoodId: 'ny-25',
     name: 'Flushing Meadows-Corona Park',
     category: 'park',
     description: 'Massive park home to the Unisphere, site of two World\'s Fairs',
@@ -1204,7 +1204,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny1-10',
-    neighborhoodId: 'ny-1',
+    neighborhoodId: 'ny-32',
     name: 'Hungarian Pastry Shop',
     category: 'cafe',
     description: 'Old-world cafe near Columbia with pastries, coffee, and a studious vibe',
@@ -1230,7 +1230,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   // === UPPER EAST SIDE (id: ny-2) — additional spots ===
   {
     id: 'curated-ny2-6',
-    neighborhoodId: 'ny-2',
+    neighborhoodId: 'ny-34',
     name: 'JG Melon',
     category: 'restaurant',
     description: 'Legendary no-frills burger joint beloved by Upper East Siders since 1972',
@@ -1242,7 +1242,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny2-8',
-    neighborhoodId: 'ny-2',
+    neighborhoodId: 'ny-34',
     name: 'Bemelmans Bar',
     category: 'bar',
     description: 'Iconic cocktail bar in The Carlyle with whimsical Madeline murals',
@@ -1254,7 +1254,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny2-9',
-    neighborhoodId: 'ny-2',
+    neighborhoodId: 'ny-33',
     name: 'Auction House',
     category: 'bar',
     description: 'Candlelit cocktail lounge with velvet seating and a Victorian parlor feel',
@@ -1266,7 +1266,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny2-10',
-    neighborhoodId: 'ny-2',
+    neighborhoodId: 'ny-33',
     name: 'The Penrose',
     category: 'bar',
     description: 'Stylish neighborhood bar with craft cocktails and a lively brunch scene',
@@ -1280,7 +1280,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   // === GREENWICH VILLAGE (id: ny-3) — additional spots ===
   {
     id: 'curated-ny3-4',
-    neighborhoodId: 'ny-3',
+    neighborhoodId: 'ny-35',
     name: 'I Sodi',
     category: 'restaurant',
     description: 'Tiny, no-reservations Tuscan restaurant with a devoted following',
@@ -1390,7 +1390,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny4-7',
-    neighborhoodId: 'ny-4',
+    neighborhoodId: 'ny-5',
     name: 'Ear Inn',
     category: 'bar',
     description: 'One of NYC\'s oldest bars, operating since 1817 in a Federal-style townhouse',
@@ -1562,7 +1562,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny6-9',
-    neighborhoodId: 'ny-6',
+    neighborhoodId: 'ny-35',
     name: 'Peter McManus Cafe',
     category: 'bar',
     description: 'Family-owned since 1936, one of NYC\'s oldest continuously run bars',
@@ -1586,7 +1586,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny6-12',
-    neighborhoodId: 'ny-6',
+    neighborhoodId: 'ny-35',
     name: 'Blank Street Coffee',
     category: 'cafe',
     description: 'Minimalist micro-cafe with fast, affordable specialty coffee',
@@ -1612,7 +1612,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny7-5',
-    neighborhoodId: 'ny-7',
+    neighborhoodId: 'ny-41',
     name: 'Hanon',
     category: 'restaurant',
     description: 'Intimate Korean-Japanese restaurant with inventive tasting menus',
@@ -1624,7 +1624,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny7-6',
-    neighborhoodId: 'ny-7',
+    neighborhoodId: 'ny-37',
     name: 'Death & Co',
     category: 'bar',
     description: 'Pioneering craft cocktail bar that helped define modern mixology',
@@ -1636,7 +1636,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny7-7',
-    neighborhoodId: 'ny-7',
+    neighborhoodId: 'ny-37',
     name: 'Amor y Amargo',
     category: 'bar',
     description: 'Tiny bitters-focused bar with inventive amaro cocktails and no beer or wine',
@@ -1648,7 +1648,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny7-8',
-    neighborhoodId: 'ny-7',
+    neighborhoodId: 'ny-36',
     name: 'McSorley\'s Old Ale House',
     category: 'bar',
     description: 'NYC\'s oldest bar, pouring since 1854 with only two beer options: light or dark',
@@ -1672,7 +1672,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny7-10',
-    neighborhoodId: 'ny-7',
+    neighborhoodId: 'ny-37',
     name: 'B Cup Cafe',
     category: 'cafe',
     description: 'Charming Thai-inspired cafe with bubble tea and Thai iced coffee',
@@ -1734,7 +1734,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny8-9',
-    neighborhoodId: 'ny-8',
+    neighborhoodId: 'ny-35',
     name: 'Devoción',
     category: 'cafe',
     description: 'Colombian specialty roaster with a stunning greenhouse-style cafe',
@@ -1772,7 +1772,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny9-6',
-    neighborhoodId: 'ny-9',
+    neighborhoodId: 'ny-40',
     name: 'Harlem Hops',
     category: 'bar',
     description: 'Harlem\'s first Black-owned beer bar with an outstanding craft selection',
@@ -1882,7 +1882,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny10-10',
-    neighborhoodId: 'ny-10',
+    neighborhoodId: 'ny-34',
     name: 'Little Collins',
     category: 'cafe',
     description: 'Australian-style cafe with exceptional flat whites and brunch',
@@ -1908,7 +1908,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   // === WILLIAMSBURG (id: ny-11) — additional spots ===
   {
     id: 'curated-ny11-4',
-    neighborhoodId: 'ny-11',
+    neighborhoodId: 'ny-41',
     name: 'Lilia',
     category: 'restaurant',
     description: 'Missy Robbins\' celebrated Italian restaurant with handmade pasta in a former auto body shop',
@@ -1944,7 +1944,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny11-7',
-    neighborhoodId: 'ny-11',
+    neighborhoodId: 'ny-41',
     name: 'Westlight',
     category: 'bar',
     description: 'Rooftop bar on the 22nd floor of The William Vale with stunning panoramic views',
@@ -2054,7 +2054,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny12-9',
-    neighborhoodId: 'ny-12',
+    neighborhoodId: 'ny-17',
     name: 'Grand Army Bar',
     category: 'bar',
     description: 'Award-winning cocktail bar with a raw bar and a literary speakeasy feel',
@@ -2092,7 +2092,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   // === BROOKLYN HEIGHTS (id: ny-13) — additional spots ===
   {
     id: 'curated-ny13-4',
-    neighborhoodId: 'ny-13',
+    neighborhoodId: 'ny-12',
     name: 'River Café',
     category: 'restaurant',
     description: 'Iconic fine dining restaurant on a barge beneath the Brooklyn Bridge',
@@ -2166,7 +2166,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny14-11',
-    neighborhoodId: 'ny-14',
+    neighborhoodId: 'ny-44',
     name: 'Southside Coffee',
     category: 'cafe',
     description: 'Friendly neighborhood cafe with outdoor seating and dependable brews',
@@ -2218,7 +2218,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny16-5',
-    neighborhoodId: 'ny-16',
+    neighborhoodId: 'ny-24',
     name: 'Birria-Landia',
     category: 'restaurant',
     description: 'Street-side birria taco stand that became a citywide sensation',
@@ -2254,7 +2254,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny16-9',
-    neighborhoodId: 'ny-16',
+    neighborhoodId: 'ny-42',
     name: 'Sey Coffee',
     category: 'cafe',
     description: 'Award-winning specialty roaster with a minimalist industrial space',
@@ -2516,7 +2516,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   // === ASTORIA (id: ny-21) — additional spots ===
   {
     id: 'curated-ny21-4',
-    neighborhoodId: 'ny-21',
+    neighborhoodId: 'ny-47',
     name: 'Vesta Trattoria',
     category: 'restaurant',
     description: 'Farm-to-table Italian restaurant with handmade pasta and a warm atmosphere',
@@ -2540,7 +2540,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny21-6',
-    neighborhoodId: 'ny-21',
+    neighborhoodId: 'ny-47',
     name: 'The Bonnie',
     category: 'bar',
     description: 'Stylish cocktail bar with creative drinks and a seasonal outdoor patio',
@@ -2552,7 +2552,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny21-7',
-    neighborhoodId: 'ny-21',
+    neighborhoodId: 'ny-47',
     name: 'Bohemian Hall & Beer Garden',
     category: 'bar',
     description: 'NYC\'s oldest beer garden, open since 1919 with a massive outdoor space',
@@ -2576,7 +2576,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny21-9',
-    neighborhoodId: 'ny-21',
+    neighborhoodId: 'ny-47',
     name: 'Mighty Oak Roasters',
     category: 'cafe',
     description: 'Local specialty roaster with a bright Astoria cafe and excellent brews',
@@ -2602,7 +2602,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   // === LONG ISLAND CITY (id: ny-22) — additional spots ===
   {
     id: 'curated-ny22-5',
-    neighborhoodId: 'ny-22',
+    neighborhoodId: 'ny-49',
     name: 'Casa Enrique',
     category: 'restaurant',
     description: 'Michelin-starred Mexican restaurant with authentic Chiapas-style cooking',
@@ -2614,7 +2614,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny22-6',
-    neighborhoodId: 'ny-22',
+    neighborhoodId: 'ny-49',
     name: 'Manducatis Rustica',
     category: 'restaurant',
     description: 'Family-run Italian pizzeria with a brick oven and a charming backyard',
@@ -2638,7 +2638,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny22-9',
-    neighborhoodId: 'ny-22',
+    neighborhoodId: 'ny-49',
     name: 'LIC Bar',
     category: 'bar',
     description: 'Neighborhood bar with live music, cheap drinks, and a lively back garden',
@@ -2662,7 +2662,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny22-12',
-    neighborhoodId: 'ny-22',
+    neighborhoodId: 'ny-49',
     name: 'Blend on the Water',
     category: 'cafe',
     description: 'Waterfront cafe and restaurant with views of the Manhattan skyline',
@@ -2676,7 +2676,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   // === FLUSHING (id: ny-23) — additional spots ===
   {
     id: 'curated-ny23-6',
-    neighborhoodId: 'ny-23',
+    neighborhoodId: 'ny-10',
     name: 'Pocha 32',
     category: 'bar',
     description: 'Korean late-night bar and eatery serving soju cocktails and fried chicken',
@@ -2822,7 +2822,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny24-11',
-    neighborhoodId: 'ny-24',
+    neighborhoodId: 'ny-55',
     name: 'La Cabana Salvadorena',
     category: 'cafe',
     description: 'Salvadoran bakery and cafe with pupusas and strong Central American coffee',
@@ -2898,7 +2898,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny26-6',
-    neighborhoodId: 'ny-26',
+    neighborhoodId: 'ny-55',
     name: 'La Rosa Fine Foods',
     category: 'restaurant',
     description: 'Italian deli and restaurant with homemade pasta and classic sandwiches',
@@ -3070,7 +3070,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny28-7',
-    neighborhoodId: 'ny-28',
+    neighborhoodId: 'ny-27',
     name: 'The Bronx Alehouse',
     category: 'bar',
     description: 'Craft beer bar near Fordham University with rotating local taps',
@@ -3156,7 +3156,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny29-7',
-    neighborhoodId: 'ny-29',
+    neighborhoodId: 'ny-30',
     name: 'Richmond Republic',
     category: 'bar',
     description: 'Stylish bar with creative cocktails and a strong local beer selection',
@@ -3261,7 +3261,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   // --- Cafes ---
   {
     id: 'curated-ny31-7',
-    neighborhoodId: 'ny-31',
+    neighborhoodId: 'ny-1',
     name: 'Irving Farm Coffee Roasters',
     category: 'cafe',
     description: 'Local craft coffee roaster with a cozy Upper West Side outpost',
@@ -3273,7 +3273,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny31-8',
-    neighborhoodId: 'ny-31',
+    neighborhoodId: 'ny-10',
     name: 'Culture Espresso',
     category: 'cafe',
     description: 'Specialty espresso bar known for its precision-brewed coffee and cookies',
@@ -3314,7 +3314,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny32-2',
-    neighborhoodId: 'ny-32',
+    neighborhoodId: 'ny-9',
     name: 'Pisticci',
     category: 'restaurant',
     description: 'Warm neighborhood Italian with a candlelit back garden and homemade pasta',
@@ -3363,7 +3363,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny32-6',
-    neighborhoodId: 'ny-32',
+    neighborhoodId: 'ny-1',
     name: 'The Gin Mill',
     category: 'bar',
     description: 'Classic UWS bar with a strong whiskey collection and late-night hours',
@@ -3479,7 +3479,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   // --- Cafes ---
   {
     id: 'curated-ny33-8',
-    neighborhoodId: 'ny-33',
+    neighborhoodId: 'ny-2',
     name: 'Cafe Sabarsky',
     category: 'cafe',
     description: 'Viennese cafe inside the Neue Galerie with strudel, torte, and Viennese coffee',
@@ -3648,7 +3648,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny35-6',
-    neighborhoodId: 'ny-35',
+    neighborhoodId: 'ny-3',
     name: 'Dante',
     category: 'bar',
     description: 'Historic cafe turned world-renowned cocktail bar, famous for its negroni variations',
@@ -3661,7 +3661,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   // --- Cafes ---
   {
     id: 'curated-ny35-7',
-    neighborhoodId: 'ny-35',
+    neighborhoodId: 'ny-3',
     name: 'Stumptown Coffee Roasters',
     category: 'cafe',
     description: 'Portland-born third-wave coffee roaster with a cozy West Village location',
@@ -3739,7 +3739,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny36-6',
-    neighborhoodId: 'ny-36',
+    neighborhoodId: 'ny-7',
     name: 'Cathedrale',
     category: 'bar',
     description: 'Dramatic bar and brasserie with soaring ceilings and statement cocktails',
@@ -3764,7 +3764,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny36-9',
-    neighborhoodId: 'ny-36',
+    neighborhoodId: 'ny-35',
     name: 'Jack\'s Stir Brew Coffee',
     category: 'cafe',
     description: 'Organic fair-trade coffee roaster with a loyal downtown following',
@@ -3781,7 +3781,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   // --- Restaurants ---
   {
     id: 'curated-ny37-2',
-    neighborhoodId: 'ny-37',
+    neighborhoodId: 'ny-7',
     name: 'Abraço',
     category: 'restaurant',
     description: 'Tiny counter-service spot with olive oil cake, pressed sandwiches, and espresso',
@@ -3831,7 +3831,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny37-8',
-    neighborhoodId: 'ny-37',
+    neighborhoodId: 'ny-8',
     name: 'Cafe Forgot',
     category: 'cafe',
     description: 'Charming Alphabet City cafe with vintage decor, good pastries, and natural wine',
@@ -3848,7 +3848,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   // --- Restaurants ---
   {
     id: 'curated-ny38-1',
-    neighborhoodId: 'ny-38',
+    neighborhoodId: 'ny-7',
     name: 'Veselka',
     category: 'restaurant',
     description: 'Iconic 24-hour Ukrainian diner that has fueled the East Village since 1954',
@@ -3860,7 +3860,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny38-2',
-    neighborhoodId: 'ny-38',
+    neighborhoodId: 'ny-7',
     name: 'Momofuku Noodle Bar',
     category: 'restaurant',
     description: 'David Chang\'s original ramen shop that sparked a culinary empire',
@@ -3872,7 +3872,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny38-3',
-    neighborhoodId: 'ny-38',
+    neighborhoodId: 'ny-41',
     name: 'Hanon',
     category: 'restaurant',
     description: 'Japanese izakaya with yakitori, small plates, and sake on St. Marks Place',
@@ -3885,7 +3885,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   // --- Bars ---
   {
     id: 'curated-ny38-4',
-    neighborhoodId: 'ny-38',
+    neighborhoodId: 'ny-7',
     name: 'Please Don\'t Tell (PDT)',
     category: 'bar',
     description: 'Speakeasy cocktail bar entered through a phone booth inside Crif Dogs',
@@ -3897,7 +3897,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny38-5',
-    neighborhoodId: 'ny-38',
+    neighborhoodId: 'ny-7',
     name: 'Holiday Cocktail Lounge',
     category: 'bar',
     description: 'Revived dive bar with craft cocktails in a vintage East Village setting',
@@ -3909,7 +3909,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny38-6',
-    neighborhoodId: 'ny-38',
+    neighborhoodId: 'ny-7',
     name: 'Decibel',
     category: 'bar',
     description: 'Underground sake bar with a punk rock spirit and an encyclopedic sake menu',
@@ -3922,7 +3922,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   // --- Cafes ---
   {
     id: 'curated-ny38-7',
-    neighborhoodId: 'ny-38',
+    neighborhoodId: 'ny-37',
     name: 'B Cup Cafe',
     category: 'cafe',
     description: 'Quirky little cafe with strong coffee, bubble tea, and a funky East Village vibe',
@@ -3934,7 +3934,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny38-9',
-    neighborhoodId: 'ny-38',
+    neighborhoodId: 'ny-4',
     name: 'Taiyaki NYC',
     category: 'cafe',
     description: 'Japanese fish-shaped waffle cone soft serve with matcha and unique flavors',
@@ -4001,7 +4001,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny39-8',
-    neighborhoodId: 'ny-39',
+    neighborhoodId: 'ny-28',
     name: 'Mi Casa Bakery',
     category: 'cafe',
     description: 'Mexican bakery with pan dulce, tres leches, and strong coffee',
@@ -4018,7 +4018,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   // --- Restaurants ---
   {
     id: 'curated-ny40-1',
-    neighborhoodId: 'ny-40',
+    neighborhoodId: 'ny-9',
     name: 'Charles\' Country Pan Fried Chicken',
     category: 'restaurant',
     description: 'No-frills Harlem institution serving some of the best fried chicken in New York',
@@ -4030,7 +4030,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny40-2',
-    neighborhoodId: 'ny-40',
+    neighborhoodId: 'ny-9',
     name: 'Harlem Tavern',
     category: 'restaurant',
     description: 'Spacious neighborhood restaurant with a beer garden, comfort food, and live music',
@@ -4067,7 +4067,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny40-5',
-    neighborhoodId: 'ny-40',
+    neighborhoodId: 'ny-9',
     name: 'Ginny\'s Supper Club',
     category: 'bar',
     description: 'Swanky supper club beneath Red Rooster with live jazz and cocktails',
@@ -4080,7 +4080,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   // --- Cafes ---
   {
     id: 'curated-ny40-7',
-    neighborhoodId: 'ny-40',
+    neighborhoodId: 'ny-9',
     name: 'Double Dutch Espresso',
     category: 'cafe',
     description: 'Bright, welcoming coffee shop that has become a Harlem morning staple',
@@ -4104,7 +4104,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny40-9',
-    neighborhoodId: 'ny-40',
+    neighborhoodId: 'ny-9',
     name: 'Silvana',
     category: 'cafe',
     description: 'Middle Eastern-inspired cafe by day, live music venue and bar downstairs by night',
@@ -4121,7 +4121,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   // --- Restaurants ---
   {
     id: 'curated-ny41-1',
-    neighborhoodId: 'ny-41',
+    neighborhoodId: 'ny-11',
     name: 'Diner',
     category: 'restaurant',
     description: 'Iconic Williamsburg restaurant in a restored dining car with a daily-changing menu',
@@ -4133,7 +4133,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny41-3',
-    neighborhoodId: 'ny-41',
+    neighborhoodId: 'ny-11',
     name: 'Peter Luger Steak House',
     category: 'restaurant',
     description: 'Legendary no-nonsense steakhouse that has been serving porterhouse since 1887',
@@ -4158,7 +4158,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny41-6',
-    neighborhoodId: 'ny-41',
+    neighborhoodId: 'ny-11',
     name: 'Maison Premiere',
     category: 'bar',
     description: 'New Orleans-inspired oyster bar and absinthe den with a lush garden patio',
@@ -4171,7 +4171,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   // --- Cafes ---
   {
     id: 'curated-ny41-7',
-    neighborhoodId: 'ny-41',
+    neighborhoodId: 'ny-11',
     name: 'Devoción',
     category: 'cafe',
     description: 'Colombian specialty roaster with a stunning greenhouse-style cafe and fresh beans',
@@ -4212,7 +4212,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny42-2',
-    neighborhoodId: 'ny-42',
+    neighborhoodId: 'ny-16',
     name: 'Bunna Cafe',
     category: 'restaurant',
     description: 'Vegan Ethiopian restaurant with communal platters and traditional coffee ceremony',
@@ -4224,7 +4224,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny42-3',
-    neighborhoodId: 'ny-42',
+    neighborhoodId: 'ny-16',
     name: 'Ops',
     category: 'restaurant',
     description: 'Neapolitan-style pizzeria with natural wine and a chill backyard vibe',
@@ -4237,7 +4237,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   // --- Bars ---
   {
     id: 'curated-ny42-4',
-    neighborhoodId: 'ny-42',
+    neighborhoodId: 'ny-16',
     name: 'House of Yes',
     category: 'bar',
     description: 'Legendary nightlife and performance venue with immersive events and craft cocktails',
@@ -4249,7 +4249,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny42-5',
-    neighborhoodId: 'ny-42',
+    neighborhoodId: 'ny-16',
     name: 'The Johnson\'s',
     category: 'bar',
     description: 'Divey neighborhood bar with cheap drinks, a pool table, and a living-room feel',
@@ -4261,7 +4261,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny42-6',
-    neighborhoodId: 'ny-42',
+    neighborhoodId: 'ny-16',
     name: 'Mood Ring',
     category: 'bar',
     description: 'Color-changing cocktail bar and DJ venue with a trippy, immersive atmosphere',
@@ -4274,7 +4274,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   // --- Cafes ---
   {
     id: 'curated-ny42-8',
-    neighborhoodId: 'ny-42',
+    neighborhoodId: 'ny-16',
     name: 'Variety Coffee Roasters',
     category: 'cafe',
     description: 'Brooklyn-born roaster with a spacious East Williamsburg outpost and great espresso',
@@ -4329,7 +4329,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   // --- Cafes ---
   {
     id: 'curated-ny43-7',
-    neighborhoodId: 'ny-43',
+    neighborhoodId: 'ny-14',
     name: 'Cafe Grumpy',
     category: 'cafe',
     description: 'Brooklyn-born specialty roaster with a Gowanus outpost and serious espresso',
@@ -4353,7 +4353,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny43-9',
-    neighborhoodId: 'ny-43',
+    neighborhoodId: 'ny-45',
     name: 'Hungry Ghost Coffee',
     category: 'cafe',
     description: 'Neighborhood coffee shop with a strong espresso program and friendly baristas',
@@ -4371,7 +4371,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   // --- Bars ---
   {
     id: 'curated-ny44-4',
-    neighborhoodId: 'ny-44',
+    neighborhoodId: 'ny-14',
     name: 'Skylark',
     category: 'bar',
     description: 'Craft cocktail bar with a vintage Americana vibe and thoughtful seasonal menu',
@@ -4420,7 +4420,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny44-9',
-    neighborhoodId: 'ny-44',
+    neighborhoodId: 'ny-43',
     name: 'Konditori',
     category: 'cafe',
     description: 'Swedish-inspired cafe with fika culture, cinnamon buns, and strong coffee',
@@ -4474,7 +4474,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny45-6',
-    neighborhoodId: 'ny-45',
+    neighborhoodId: 'ny-20',
     name: 'Tooker Alley',
     category: 'bar',
     description: 'Cozy cocktail bar specializing in classic and pre-Prohibition era drinks',
@@ -4487,7 +4487,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   // --- Cafes ---
   {
     id: 'curated-ny45-8',
-    neighborhoodId: 'ny-45',
+    neighborhoodId: 'ny-42',
     name: 'Sey Coffee',
     category: 'cafe',
     description: 'Minimalist specialty roaster with an obsessive focus on quality and sourcing',
@@ -4505,7 +4505,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   // --- Bars ---
   {
     id: 'curated-ny46-4',
-    neighborhoodId: 'ny-46',
+    neighborhoodId: 'ny-20',
     name: 'Franklin Park',
     category: 'bar',
     description: 'Spacious neighborhood bar with a big outdoor space, craft beer, and live events',
@@ -4518,7 +4518,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   // --- Cafes ---
   {
     id: 'curated-ny46-7',
-    neighborhoodId: 'ny-46',
+    neighborhoodId: 'ny-20',
     name: 'Cafe Rue Dix',
     category: 'cafe',
     description: 'Senegalese-French cafe with strong coffee, pastries, and a warm neighborhood spirit',
@@ -4530,7 +4530,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny46-8',
-    neighborhoodId: 'ny-46',
+    neighborhoodId: 'ny-20',
     name: 'Weeksville Heritage Center Cafe',
     category: 'cafe',
     description: 'Coffee and light bites inside the Weeksville Heritage Center campus',
@@ -4547,7 +4547,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   // --- Restaurants ---
   {
     id: 'curated-ny47-1',
-    neighborhoodId: 'ny-47',
+    neighborhoodId: 'ny-48',
     name: 'Taverna Kyclades',
     category: 'restaurant',
     description: 'Legendary Greek seafood restaurant with grilled fish, octopus, and long lines',
@@ -4571,7 +4571,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny47-3',
-    neighborhoodId: 'ny-47',
+    neighborhoodId: 'ny-21',
     name: 'Kondo',
     category: 'restaurant',
     description: 'Modern Japanese restaurant with fresh sushi, izakaya dishes, and a sleek interior',
@@ -4584,7 +4584,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   // --- Bars ---
   {
     id: 'curated-ny47-4',
-    neighborhoodId: 'ny-47',
+    neighborhoodId: 'ny-48',
     name: 'The Ditty',
     category: 'bar',
     description: 'Retro cocktail bar with kitschy decor, frozen drinks, and a fun-loving crowd',
@@ -4608,7 +4608,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny47-6',
-    neighborhoodId: 'ny-47',
+    neighborhoodId: 'ny-21',
     name: 'Botte Bar',
     category: 'bar',
     description: 'Italian wine bar with an impressive selection of Italian wines and aperitivi',
@@ -4633,7 +4633,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny47-8',
-    neighborhoodId: 'ny-47',
+    neighborhoodId: 'ny-21',
     name: 'Madame Sousou',
     category: 'cafe',
     description: 'Charming Mediterranean cafe with Greek coffee, loukoumades, and pastries',
@@ -4645,7 +4645,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny47-9',
-    neighborhoodId: 'ny-47',
+    neighborhoodId: 'ny-21',
     name: 'Kinship Coffee Roasters',
     category: 'cafe',
     description: 'Astoria specialty roaster with a warm space, house-roasted beans, and great pastries',
@@ -4674,7 +4674,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny48-2',
-    neighborhoodId: 'ny-48',
+    neighborhoodId: 'ny-47',
     name: 'Kebab Cafe',
     category: 'restaurant',
     description: 'Legendary tiny Egyptian restaurant with a no-menu tasting experience from chef Ali',
@@ -4699,7 +4699,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   // --- Bars ---
   {
     id: 'curated-ny48-4',
-    neighborhoodId: 'ny-48',
+    neighborhoodId: 'ny-47',
     name: 'The Bonnie',
     category: 'bar',
     description: 'Craft cocktails and seasonal drinks in a welcoming neighborhood setting',
@@ -4723,7 +4723,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny48-6',
-    neighborhoodId: 'ny-48',
+    neighborhoodId: 'ny-21',
     name: 'Diamond Dogs',
     category: 'bar',
     description: 'Rock-and-roll cocktail bar with a Bowie-inspired vibe and late-night energy',
@@ -4736,7 +4736,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   // --- Cafes ---
   {
     id: 'curated-ny48-7',
-    neighborhoodId: 'ny-48',
+    neighborhoodId: 'ny-21',
     name: 'Ample Hills Creamery',
     category: 'cafe',
     description: 'Beloved Brooklyn-born ice cream shop with creative flavors and a cheerful vibe',
@@ -4790,7 +4790,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny49-5',
-    neighborhoodId: 'ny-49',
+    neighborhoodId: 'ny-22',
     name: 'Dutch Kills',
     category: 'bar',
     description: 'Prohibition-era-inspired cocktail bar with hand-cut ice and serious mixology',
@@ -4803,7 +4803,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   // --- Cafes ---
   {
     id: 'curated-ny49-7',
-    neighborhoodId: 'ny-49',
+    neighborhoodId: 'ny-22',
     name: 'Sweetleaf Coffee Roasters',
     category: 'cafe',
     description: 'LIC-born specialty roaster with multiple locations and a loyal following',
@@ -4832,7 +4832,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   // --- Restaurants ---
   {
     id: 'curated-ny50-1',
-    neighborhoodId: 'ny-50',
+    neighborhoodId: 'ny-49',
     name: 'Casa Enrique',
     category: 'restaurant',
     description: 'Michelin-starred Mexican restaurant with mole, enchiladas, and homemade tortillas',
@@ -4844,7 +4844,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-ny50-3',
-    neighborhoodId: 'ny-50',
+    neighborhoodId: 'ny-49',
     name: 'Cyclo',
     category: 'restaurant',
     description: 'Vietnamese restaurant with pho, banh mi, and fresh spring rolls near Court Square',
@@ -4857,7 +4857,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   // --- Bars ---
   {
     id: 'curated-ny50-4',
-    neighborhoodId: 'ny-50',
+    neighborhoodId: 'ny-49',
     name: 'Dominie\'s Hoek',
     category: 'bar',
     description: 'Rustic neighborhood bar with craft cocktails, a fireplace, and old-world charm',
@@ -4870,7 +4870,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
   // --- Cafes ---
   {
     id: 'curated-ny50-9',
-    neighborhoodId: 'ny-50',
+    neighborhoodId: 'ny-22',
     name: 'Court Square Diner',
     category: 'cafe',
     description: 'Classic stainless-steel diner with bottomless coffee, egg sandwiches, and retro charm',
@@ -4879,5 +4879,531 @@ export const newYorkCuratedSpots: LocalSpot[] = [
     source: 'curated',
     editorial: 'A proper New York diner with bottomless coffee and egg sandwiches that hit every time. Retro perfection.',
     tags: ['diner', 'classic', 'bottomless coffee', 'retro'],
+  },
+
+  // === JAMAICA (id: ny-51) ===
+  {
+    id: 'curated-ny51-1',
+    neighborhoodId: 'ny-51',
+    name: 'King Manor Museum',
+    category: 'museum',
+    description: 'Federal-era mansion and estate of Founding Father Rufus King',
+    address: '150-03 Jamaica Ave, Jamaica, NY 11432',
+    location: { lat: 40.70302, lng: -73.80376 },
+    source: 'curated',
+    editorial: 'The Federal-era home of Rufus King — Founding Father and early abolitionist — set in its own park. A quiet pocket of early-American history in busy Jamaica.',
+    tags: ['history', 'museum', 'park'],
+  },
+  {
+    id: 'curated-ny51-2',
+    neighborhoodId: 'ny-51',
+    name: 'Rufus King Park',
+    category: 'park',
+    description: 'Jamaica\'s central green with a seasonal farmers market and summer concerts',
+    address: '150-29 Jamaica Ave, Jamaica, NY 11435',
+    location: { lat: 40.70368, lng: -73.80395 },
+    source: 'curated',
+    editorial: 'Jamaica\'s central green — a seasonal farmers market, summer concerts, and shade right beside the historic King Manor.',
+    tags: ['park', 'farmers-market', 'free'],
+  },
+  {
+    id: 'curated-ny51-3',
+    neighborhoodId: 'ny-51',
+    name: 'Jamaica Performing Arts Center',
+    category: 'landmark',
+    description: 'Restored 1860s Romanesque church turned 400-seat theater',
+    address: '153-10 Jamaica Ave, Jamaica, NY 11432',
+    location: { lat: 40.70235, lng: -73.80161 },
+    source: 'curated',
+    editorial: 'A restored 1860s Romanesque church reborn as a 400-seat theater hosting concerts, dance, and community shows.',
+    tags: ['theater', 'live-music', 'historic'],
+  },
+  {
+    id: 'curated-ny51-4',
+    neighborhoodId: 'ny-51',
+    name: 'Queens Public Library at Central',
+    category: 'landmark',
+    description: 'The flagship branch of the Queens library system',
+    address: '89-11 Merrick Blvd, Jamaica, NY 11432',
+    location: { lat: 40.70770, lng: -73.79507 },
+    source: 'curated',
+    editorial: 'The flagship of the Queens library system — a bold modern civic building and the borough\'s research heart.',
+    tags: ['library', 'civic', 'free'],
+  },
+  {
+    id: 'curated-ny51-5',
+    neighborhoodId: 'ny-51',
+    name: 'Tabernacle of Prayer for All People',
+    category: 'landmark',
+    description: 'The former Loew\'s Valencia, a 1929 Spanish-Baroque movie palace',
+    address: '90-07 Merrick Blvd, Jamaica, NY 11432',
+    location: { lat: 40.70689, lng: -73.79437 },
+    source: 'curated',
+    editorial: 'The former Loew\'s Valencia — a jaw-dropping 1929 movie palace with an atmospheric Spanish-Baroque interior, now a church.',
+    tags: ['historic', 'architecture', 'movie-palace'],
+  },
+  {
+    id: 'curated-ny51-6',
+    neighborhoodId: 'ny-51',
+    name: 'Sybil\'s Bakery & Restaurant',
+    category: 'restaurant',
+    description: 'Guyanese bakery and restaurant institution',
+    address: '159-24 Hillside Ave, Jamaica, NY 11432',
+    location: { lat: 40.70779, lng: -73.80187 },
+    source: 'curated',
+    editorial: 'A Guyanese bakery institution — pine tarts, cheese rolls, black cake, and hearty roti. A Jamaica staple for decades.',
+    tags: ['guyanese', 'bakery', 'caribbean'],
+  },
+  {
+    id: 'curated-ny51-7',
+    neighborhoodId: 'ny-51',
+    name: 'Singh\'s Roti Shop & Bar',
+    category: 'restaurant',
+    description: 'Beloved Trinidadian roti shop',
+    address: '131-18 Liberty Ave, South Richmond Hill, NY 11419',
+    location: { lat: 40.69033, lng: -73.81411 },
+    source: 'curated',
+    editorial: 'A beloved Trinidadian roti shop — doubles, dhalpuri, and curry channa worth every minute of the queue.',
+    tags: ['trinidadian', 'roti', 'caribbean'],
+  },
+  {
+    id: 'curated-ny51-8',
+    neighborhoodId: 'ny-51',
+    name: 'Dallas BBQ',
+    category: 'restaurant',
+    description: 'Casual Jamaica Avenue spot for ribs and rotisserie chicken',
+    address: '89-14 Parsons Blvd, Jamaica, NY 11432',
+    location: { lat: 40.70551, lng: -73.80177 },
+    source: 'curated',
+    editorial: 'A reliable Jamaica Avenue mainstay for ribs, rotisserie chicken, and giant frozen drinks — casual and always busy.',
+    tags: ['bbq', 'casual', 'family-friendly'],
+  },
+
+  // === ROCKAWAY BEACH (id: ny-52) ===
+  {
+    id: 'curated-ny52-1',
+    neighborhoodId: 'ny-52',
+    name: 'Rockaway Beach and Boardwalk',
+    category: 'landmark',
+    description: 'NYC\'s subway-accessible Atlantic surf beach and boardwalk',
+    address: 'Rockaway Beach Boardwalk, Rockaway Beach, NY 11693',
+    location: { lat: 40.58367, lng: -73.81460 },
+    source: 'curated',
+    editorial: 'The city\'s surf beach — miles of Atlantic sand and a rebuilt boardwalk, reachable by subway. Catch a wave at Beach 67 or 90.',
+    tags: ['beach', 'surfing', 'free'],
+  },
+  {
+    id: 'curated-ny52-2',
+    neighborhoodId: 'ny-52',
+    name: 'Rockaway Beach Surf Club',
+    category: 'bar',
+    description: 'String-lit courtyard bar at the heart of the surf scene',
+    address: '3-02 Beach 87th St, Rockaway Beach, NY 11693',
+    location: { lat: 40.58882, lng: -73.81219 },
+    source: 'curated',
+    editorial: 'The heart of Rockaway\'s surf scene — a string-lit courtyard bar with margaritas, DJs, and a laid-back summer crowd.',
+    tags: ['surf', 'outdoor', 'summer'],
+  },
+  {
+    id: 'curated-ny52-3',
+    neighborhoodId: 'ny-52',
+    name: 'Tacoway Beach',
+    category: 'restaurant',
+    description: 'The fish-taco stand that put Rockaway dining on the map',
+    address: '3-02 Beach 87th St, Rockaway Beach, NY 11693',
+    location: { lat: 40.58881, lng: -73.81214 },
+    source: 'curated',
+    editorial: 'The fish-taco stand inside the Surf Club that put Rockaway dining on the map. Crispy, fresh, and worth the line.',
+    tags: ['tacos', 'seafood', 'casual'],
+  },
+  {
+    id: 'curated-ny52-4',
+    neighborhoodId: 'ny-52',
+    name: 'Rippers',
+    category: 'restaurant',
+    description: 'Boardwalk burger-and-beer shack',
+    address: '86-01 Shore Front Pkwy, Rockaway Beach, NY 11693',
+    location: { lat: 40.58464, lng: -73.81083 },
+    source: 'curated',
+    editorial: 'Right on the boardwalk — burgers, beers, and that perfect post-swim, greasy-in-a-good-way bite.',
+    tags: ['burgers', 'boardwalk', 'beach'],
+  },
+  {
+    id: 'curated-ny52-5',
+    neighborhoodId: 'ny-52',
+    name: 'Sayra\'s Wine Bar',
+    category: 'bar',
+    description: 'Eclectic beachside wine bar with live music',
+    address: '91-11 Rockaway Beach Blvd, Rockaway Beach, NY 11693',
+    location: { lat: 40.58647, lng: -73.81517 },
+    source: 'curated',
+    editorial: 'A cozy, eclectic wine bar a block from the sand — global small plates, live music, and a beachy-bohemian vibe.',
+    tags: ['wine-bar', 'live-music', 'cozy'],
+  },
+  {
+    id: 'curated-ny52-6',
+    neighborhoodId: 'ny-52',
+    name: 'Uma\'s',
+    category: 'restaurant',
+    description: 'Uzbek home cooking near the beach',
+    address: '92-07 Rockaway Beach Blvd, Rockaway Park, NY 11694',
+    location: { lat: 40.58617, lng: -73.81564 },
+    source: 'curated',
+    editorial: 'Uzbek home cooking by the beach — plov, samsa, and lamb dishes that earned a citywide following.',
+    tags: ['uzbek', 'central-asian', 'beach'],
+  },
+  {
+    id: 'curated-ny52-7',
+    neighborhoodId: 'ny-52',
+    name: 'Bungalow Bar',
+    category: 'bar',
+    description: 'Bayside waterfront deck bar',
+    address: '3-77 Beach 92nd St, Rockaway Park, NY 11694',
+    location: { lat: 40.58919, lng: -73.81715 },
+    source: 'curated',
+    editorial: 'A waterfront deck bar on the bay side — sunsets, frozen drinks, and a summer-long party.',
+    tags: ['waterfront', 'sunset', 'summer'],
+  },
+  {
+    id: 'curated-ny52-8',
+    neighborhoodId: 'ny-52',
+    name: 'Caracas Arepa Bar',
+    category: 'restaurant',
+    description: 'Beachside outpost of the East Village arepa favorite',
+    address: '106-01 Shore Front Pkwy, Rockaway Park, NY 11694',
+    location: { lat: 40.58058, lng: -73.82596 },
+    source: 'curated',
+    editorial: 'The Rockaway outpost of the East Village arepa favorite, right by the boardwalk. Stuffed corn cakes made for the beach.',
+    tags: ['venezuelan', 'arepas', 'beach'],
+  },
+
+  // === SUNSET PARK (id: ny-53) ===
+  {
+    id: 'curated-ny53-1',
+    neighborhoodId: 'ny-53',
+    name: 'Sunset Park',
+    category: 'park',
+    description: 'Hilltop park with skyline and harbor views, plus a summer pool',
+    address: 'Sunset Park, Brooklyn, NY 11220',
+    location: { lat: 40.65263, lng: -74.00919 },
+    source: 'curated',
+    editorial: 'The hilltop park the neighborhood is named for — one of Brooklyn\'s best free skyline-and-harbor views, plus a beloved summer pool.',
+    tags: ['park', 'views', 'free'],
+  },
+  {
+    id: 'curated-ny53-2',
+    neighborhoodId: 'ny-53',
+    name: 'Industry City',
+    category: 'market',
+    description: 'Waterfront complex of food halls, makers, and design studios',
+    address: '220 36th St, Brooklyn, NY 11232',
+    location: { lat: 40.65647, lng: -74.00676 },
+    source: 'curated',
+    editorial: 'A sprawling waterfront complex of food halls, makers, and design studios in old industrial buildings. Easy to lose an afternoon.',
+    tags: ['food-hall', 'shopping', 'waterfront'],
+  },
+  {
+    id: 'curated-ny53-3',
+    neighborhoodId: 'ny-53',
+    name: 'Japan Village',
+    category: 'market',
+    description: 'Japanese food hall and grocery inside Industry City',
+    address: '934 3rd Ave, Brooklyn, NY 11232',
+    location: { lat: 40.65610, lng: -74.00644 },
+    source: 'curated',
+    editorial: 'A Japanese food hall inside Industry City — sushi, ramen, and taiyaki alongside a market of Japanese groceries and sake.',
+    tags: ['japanese', 'food-hall', 'market'],
+  },
+  {
+    id: 'curated-ny53-4',
+    neighborhoodId: 'ny-53',
+    name: 'Tacos El Bronco',
+    category: 'restaurant',
+    description: 'Legendary Sunset Park taqueria',
+    address: '4324 4th Ave, Brooklyn, NY 11232',
+    location: { lat: 40.65007, lng: -74.00922 },
+    source: 'curated',
+    editorial: 'Sunset Park\'s legendary taco truck-turned-restaurant — al pastor and cemitas that draw crowds day and night.',
+    tags: ['mexican', 'tacos', 'casual'],
+  },
+  {
+    id: 'curated-ny53-5',
+    neighborhoodId: 'ny-53',
+    name: 'Ba Xuyên',
+    category: 'restaurant',
+    description: 'Banh mi counter often called Brooklyn\'s best',
+    address: '4222 8th Ave, Brooklyn, NY 11232',
+    location: { lat: 40.64529, lng: -73.99968 },
+    source: 'curated',
+    editorial: 'A no-frills banh mi counter widely called the best Vietnamese sandwich in Brooklyn. Get the #1 and an iced coffee.',
+    tags: ['vietnamese', 'banh-mi', 'cheap-eats'],
+  },
+  {
+    id: 'curated-ny53-6',
+    neighborhoodId: 'ny-53',
+    name: 'Yun Nan Flavour Garden',
+    category: 'restaurant',
+    description: 'Yunnan specialties on the 8th Avenue Chinatown',
+    address: '5121 8th Ave, Brooklyn, NY 11220',
+    location: { lat: 40.64005, lng: -74.00460 },
+    source: 'curated',
+    editorial: 'Yunnan specialties on Brooklyn\'s 8th Avenue Chinatown — crossing-the-bridge noodles and rice-noodle soups done right.',
+    tags: ['chinese', 'yunnan', 'noodles'],
+  },
+  {
+    id: 'curated-ny53-7',
+    neighborhoodId: 'ny-53',
+    name: 'The Green-Wood Cemetery',
+    category: 'landmark',
+    description: 'Vast 19th-century garden cemetery with skyline views',
+    address: '500 25th St, Brooklyn, NY 11232',
+    location: { lat: 40.65257, lng: -73.99163 },
+    source: 'curated',
+    editorial: 'A vast, gorgeous 1838 garden cemetery on Sunset Park\'s edge — Tiffany graves, glacial hills, wild parrots, and skyline views.',
+    tags: ['historic', 'green-space', 'views'],
+  },
+  {
+    id: 'curated-ny53-8',
+    neighborhoodId: 'ny-53',
+    name: 'Bush Terminal Piers Park',
+    category: 'park',
+    description: 'Hidden waterfront park built on old shipping piers',
+    address: 'Marginal St & 43rd St, Brooklyn, NY 11232',
+    location: { lat: 40.65341, lng: -74.02010 },
+    source: 'curated',
+    editorial: 'A hidden waterfront park built on old shipping piers — ballfields, tidal pools, and wide-open harbor views.',
+    tags: ['park', 'waterfront', 'views'],
+  },
+
+  // === FLATBUSH / DITMAS PARK (id: ny-54) ===
+  {
+    id: 'curated-ny54-1',
+    neighborhoodId: 'ny-54',
+    name: 'The Garden at Ditmas',
+    category: 'restaurant',
+    description: 'Cortelyou Road farm-to-table favorite with a back garden',
+    address: '1108 Cortelyou Rd, Brooklyn, NY 11218',
+    location: { lat: 40.63958, lng: -73.96756 },
+    source: 'curated',
+    editorial: 'The Cortelyou Road farm-to-table favorite (long known as The Farm on Adderley) — a leafy back garden and seasonal New American plates.',
+    tags: ['new-american', 'garden', 'brunch'],
+  },
+  {
+    id: 'curated-ny54-2',
+    neighborhoodId: 'ny-54',
+    name: 'Sycamore Bar + Flower Shop',
+    category: 'bar',
+    description: 'Florist up front, whiskey bar and backyard in back',
+    address: '1118 Cortelyou Rd, Brooklyn, NY 11218',
+    location: { lat: 40.63972, lng: -73.96722 },
+    source: 'curated',
+    editorial: 'A florist up front, a great whiskey-and-craft-beer bar in back, with a big backyard. Quintessential Ditmas Park.',
+    tags: ['bar', 'backyard', 'whiskey'],
+  },
+  {
+    id: 'curated-ny54-3',
+    neighborhoodId: 'ny-54',
+    name: 'Mimi\'s Brooklyn',
+    category: 'restaurant',
+    description: 'Family-run Mediterranean known for its hummus',
+    address: '1035 Cortelyou Rd, Brooklyn, NY 11218',
+    location: { lat: 40.63978, lng: -73.96809 },
+    source: 'curated',
+    editorial: 'A neighborhood Mediterranean spot famous for its hummus and za\'atar — warm, family-run Ditmas dining.',
+    tags: ['mediterranean', 'hummus', 'family-run'],
+  },
+  {
+    id: 'curated-ny54-4',
+    neighborhoodId: 'ny-54',
+    name: 'LARK Cafe',
+    category: 'cafe',
+    description: 'Community all-day cafe on Church Avenue',
+    address: '1007 Church Ave, Brooklyn, NY 11218',
+    location: { lat: 40.64681, lng: -73.97008 },
+    source: 'curated',
+    editorial: 'A welcoming all-day cafe with kids\' classes, pastries, and a community-living-room feel on Church Avenue.',
+    tags: ['cafe', 'family-friendly', 'community'],
+  },
+  {
+    id: 'curated-ny54-5',
+    neighborhoodId: 'ny-54',
+    name: 'Brooklyn College',
+    category: 'landmark',
+    description: 'CUNY campus with a graceful Georgian quad',
+    address: '2900 Bedford Ave, Brooklyn, NY 11210',
+    location: { lat: 40.63089, lng: -73.95146 },
+    source: 'curated',
+    editorial: 'The CUNY campus anchoring south Flatbush — a graceful Georgian quad and the Whitman performing-arts center.',
+    tags: ['campus', 'architecture', 'arts'],
+  },
+  {
+    id: 'curated-ny54-6',
+    neighborhoodId: 'ny-54',
+    name: 'Newkirk Plaza',
+    category: 'landmark',
+    description: 'One of NYC\'s oldest sunken open-air transit plazas',
+    address: 'Newkirk Plaza, Brooklyn, NY 11226',
+    location: { lat: 40.63510, lng: -73.96270 },
+    source: 'curated',
+    editorial: 'One of NYC\'s oldest sunken open-air transit plazas — a 1900s shopping arcade straddling the Q/B tracks.',
+    tags: ['historic', 'transit', 'shopping'],
+  },
+  {
+    id: 'curated-ny54-7',
+    neighborhoodId: 'ny-54',
+    name: 'Werkstatt',
+    category: 'restaurant',
+    description: 'Austrian comfort food on Coney Island Avenue',
+    address: '509 Coney Island Ave, Brooklyn, NY 11218',
+    location: { lat: 40.64526, lng: -73.97020 },
+    source: 'curated',
+    editorial: 'An Austrian gem on Coney Island Avenue — schnitzel, goulash, and spaetzle done with real heart.',
+    tags: ['austrian', 'schnitzel', 'cozy'],
+  },
+  {
+    id: 'curated-ny54-8',
+    neighborhoodId: 'ny-54',
+    name: 'Kings Theatre',
+    category: 'landmark',
+    description: 'Restored 1929 movie palace turned 3,000-seat concert hall',
+    address: '1027 Flatbush Ave, Brooklyn, NY 11226',
+    location: { lat: 40.64599, lng: -73.95729 },
+    source: 'curated',
+    editorial: 'A breathtakingly restored 1929 movie palace on Flatbush Avenue, now a 3,000-seat concert hall. Worth a show just for the room.',
+    tags: ['theater', 'live-music', 'historic'],
+  },
+  {
+    id: 'curated-ny54-9',
+    neighborhoodId: 'ny-54',
+    name: 'Prospect Park Parade Ground',
+    category: 'park',
+    description: '40 acres of ballfields at Prospect Park\'s southern edge',
+    address: 'Parkside & Coney Island Ave, Brooklyn, NY 11218',
+    location: { lat: 40.65141, lng: -73.96887 },
+    source: 'curated',
+    editorial: '40 acres of ballfields at Prospect Park\'s southern edge — Brooklyn\'s open-air sports hub for over a century.',
+    tags: ['park', 'sports', 'free'],
+  },
+  {
+    id: 'curated-ny54-10',
+    neighborhoodId: 'ny-54',
+    name: 'Di Fara Pizza',
+    category: 'restaurant',
+    description: 'Legendary Midwood pizzeria',
+    address: '1424 Avenue J, Brooklyn, NY 11230',
+    location: { lat: 40.62503, lng: -73.96152 },
+    source: 'curated',
+    editorial: 'Dom DeMarco\'s legendary pizzeria just south in Midwood — a slice that regularly tops \'best in NYC\' lists.',
+    tags: ['pizza', 'iconic', 'classic'],
+  },
+
+  // === WASHINGTON HEIGHTS (id: ny-55) ===
+  {
+    id: 'curated-ny55-1',
+    neighborhoodId: 'ny-55',
+    name: 'The Met Cloisters',
+    category: 'museum',
+    description: 'The Met\'s medieval branch above the Hudson',
+    address: '99 Margaret Corbin Dr, New York, NY 10040',
+    location: { lat: 40.86486, lng: -73.93173 },
+    source: 'curated',
+    editorial: 'The Met\'s medieval branch — reconstructed European cloisters, the Unicorn Tapestries, and gardens high above the Hudson.',
+    tags: ['museum', 'medieval', 'views'],
+  },
+  {
+    id: 'curated-ny55-2',
+    neighborhoodId: 'ny-55',
+    name: 'Fort Tryon Park',
+    category: 'park',
+    description: 'Hilltop park with the Heather Garden and Hudson views',
+    address: 'Riverside Dr to Broadway, New York, NY 10040',
+    location: { lat: 40.86256, lng: -73.93130 },
+    source: 'curated',
+    editorial: 'A hilltop park with the Heather Garden, sweeping Hudson and Palisades views, and the Cloisters at its crown.',
+    tags: ['park', 'views', 'gardens'],
+  },
+  {
+    id: 'curated-ny55-3',
+    neighborhoodId: 'ny-40',
+    name: 'Morris-Jumel Mansion',
+    category: 'museum',
+    description: 'Manhattan\'s oldest house, Washington\'s Revolutionary HQ',
+    address: '65 Jumel Terrace, New York, NY 10032',
+    location: { lat: 40.83445, lng: -73.93857 },
+    source: 'curated',
+    editorial: 'Manhattan\'s oldest house (1765) — George Washington\'s headquarters during the Revolution, now a museum on Sugar Hill\'s edge.',
+    tags: ['history', 'museum', 'colonial'],
+  },
+  {
+    id: 'curated-ny55-4',
+    neighborhoodId: 'ny-55',
+    name: 'United Palace',
+    category: 'landmark',
+    description: 'Spectacular 1930 Broadway "Wonder Theatre"',
+    address: '4140 Broadway, New York, NY 10033',
+    location: { lat: 40.84654, lng: -73.93792 },
+    source: 'curated',
+    editorial: 'A spectacular 1930 \'Wonder Theatre\' — a 3,400-seat movie palace turned concert hall and spiritual center.',
+    tags: ['theater', 'historic', 'live-music'],
+  },
+  {
+    id: 'curated-ny55-5',
+    neighborhoodId: 'ny-55',
+    name: 'Malecon Restaurant',
+    category: 'restaurant',
+    description: 'Beloved uptown Dominican rotisserie',
+    address: '4141 Broadway, New York, NY 10033',
+    location: { lat: 40.84640, lng: -73.93862 },
+    source: 'curated',
+    editorial: 'Uptown\'s beloved Dominican rotisserie — the garlicky pollo a la brasa is the stuff of legend. Get extra mojo.',
+    tags: ['dominican', 'rotisserie-chicken', 'casual'],
+  },
+  {
+    id: 'curated-ny55-6',
+    neighborhoodId: 'ny-55',
+    name: 'Le Chéile',
+    category: 'bar',
+    description: 'Warm Irish gastropub on 181st Street',
+    address: '839 W 181st St, New York, NY 10033',
+    location: { lat: 40.85150, lng: -73.93999 },
+    source: 'curated',
+    editorial: 'A warm Irish gastropub on 181st — craft beers, hearty plates, and a true neighborhood gathering spot.',
+    tags: ['irish-pub', 'gastropub', 'neighborhood'],
+  },
+  {
+    id: 'curated-ny55-7',
+    neighborhoodId: 'ny-55',
+    name: 'Buunni Coffee',
+    category: 'cafe',
+    description: 'Ethiopian-rooted coffee shop near Bennett Park',
+    address: '213 Pinehurst Ave, New York, NY 10033',
+    location: { lat: 40.85523, lng: -73.93764 },
+    source: 'curated',
+    editorial: 'An Ethiopian-rooted coffee shop near Bennett Park — proper buna, pastries, and a real community vibe.',
+    tags: ['cafe', 'ethiopian', 'coffee'],
+  },
+  {
+    id: 'curated-ny55-8',
+    neighborhoodId: 'ny-55',
+    name: 'Tryon Public House',
+    category: 'bar',
+    description: 'Lively gastropub up by Fort Tryon',
+    address: '4740 Broadway, New York, NY 10040',
+    location: { lat: 40.86501, lng: -73.92786 },
+    source: 'curated',
+    editorial: 'A lively gastropub up by Fort Tryon — brunch, burgers, and craft beer for the Inwood–Heights border crowd.',
+    tags: ['gastropub', 'brunch', 'craft-beer'],
+  },
+  {
+    id: 'curated-ny55-9',
+    neighborhoodId: 'ny-55',
+    name: 'Highbridge Park',
+    category: 'park',
+    description: 'Cliffside park along the Harlem River with the High Bridge',
+    address: 'W 190th St & Amsterdam Ave, New York, NY 10040',
+    location: { lat: 40.85376, lng: -73.92575 },
+    source: 'curated',
+    editorial: 'A rugged cliffside park along the Harlem River — the restored High Bridge (NYC\'s oldest) walks you over to the Bronx.',
+    tags: ['park', 'high-bridge', 'cycling'],
   },
 ];

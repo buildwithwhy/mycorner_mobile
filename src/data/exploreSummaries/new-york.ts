@@ -224,12 +224,6 @@ export const newYorkExploreSummaries: Record<string, ExploreSummary> = {
       'Alphabet City is the East Village\'s wilder east end — Avenues A through D pack in community gardens, Latin bodegas, dive bars, and some of the city\'s most authentic nightlife. Tompkins Square anchors it all.',
     highlightChips: ['Community gardens', 'Avenue B nightlife', 'Tompkins Square', 'Latin food'],
   },
-  // ny-38 - St. Marks Place
-  'ny-38': {
-    blurb:
-      'St. Marks Place is three blocks of pure NYC energy — once the heart of punk and counterculture, now a neon-lit strip of Japanese curry houses, quirky shops, and tattoo parlors that still buzzes until 2 AM.',
-    highlightChips: ['Japanese eateries', 'Punk history', 'Late-night culture', 'Quirky shops'],
-  },
   // ny-39 - East Harlem
   'ny-39': {
     blurb:
@@ -272,12 +266,6 @@ export const newYorkExploreSummaries: Record<string, ExploreSummary> = {
       'Prospect Heights is where culture and green space collide — the Brooklyn Museum and Botanic Garden sit on its doorstep, Vanderbilt Avenue is a foodie strip, and Barclays Center brings the concerts.',
     highlightChips: ['Brooklyn Museum', 'Botanic Garden', 'Vanderbilt Avenue', 'Barclays Center'],
   },
-  // ny-46 - Weeksville
-  'ny-46': {
-    blurb:
-      'Weeksville is a neighbourhood steeped in history — one of America\'s first free Black communities, the Heritage Center preserves original 1830s houses, and the area maintains a strong sense of community pride.',
-    highlightChips: ['Weeksville Heritage Center', 'Historic houses', 'Community spirit', 'Black history'],
-  },
   // ny-47 - Ditmars
   'ny-47': {
     blurb:
@@ -296,10 +284,34 @@ export const newYorkExploreSummaries: Record<string, ExploreSummary> = {
       'Hunters Point is LIC\'s waterfront gem — Gantry Plaza State Park offers some of the best Manhattan skyline views in the city, the ferry connects to Midtown, and new restaurants line the waterfront.',
     highlightChips: ['Gantry Plaza', 'Skyline views', 'NYC Ferry', 'Waterfront dining'],
   },
-  // ny-50 - Court Square
-  'ny-50': {
+  // ny-51 - Jamaica
+  'ny-51': {
     blurb:
-      'Court Square is the arts and transit heart of Long Island City — MoMA PS1 is the draw, multiple subway lines converge here, and the surrounding blocks mix galleries, coffee shops, and converted industrial spaces.',
-    highlightChips: ['MoMA PS1', 'Transit hub', 'Gallery district', 'Court Square Park'],
+      'Jamaica is the bustling heart of southeast Queens — one of the city\'s great transit hubs, with Caribbean roti shops and Guyanese bakeries, the historic King Manor, and the borough\'s grand Central Library.',
+    highlightChips: ['Rufus King Park', 'Caribbean & Guyanese food', 'Transit hub', 'King Manor Museum'],
+  },
+  // ny-52 - Rockaway Beach
+  'ny-52': {
+    blurb:
+      'Rockaway is New York\'s surf town — a wide Atlantic beach and famous boardwalk, a summer scene of taco stands and waterfront bars, all at the end of the A train. Salt air, surfboards, and concession-stand arepas.',
+    highlightChips: ['Beach & boardwalk', 'Surfing', 'Beachfront tacos', 'Bungalow Bar'],
+  },
+  // ny-53 - Sunset Park
+  'ny-53': {
+    blurb:
+      'Sunset Park is one of Brooklyn\'s most diverse corners — a thriving Chinatown on 8th Avenue, superb Mexican taquerias on 4th, hilltop park views of the skyline, and the revitalized Industry City complex on the waterfront.',
+    highlightChips: ['Sunset Park views', 'Industry City', 'Brooklyn Chinatown', 'Tacos & dim sum'],
+  },
+  // ny-54 - Flatbush / Ditmas Park
+  'ny-54': {
+    blurb:
+      'Flatbush and Ditmas Park pair grand Victorian houses on leafy streets with a buzzing Cortelyou Road dining strip, the magnificently restored Kings Theatre, and one of the city\'s richest Caribbean communities.',
+    highlightChips: ['Victorian Ditmas Park', 'Kings Theatre', 'Cortelyou Road dining', 'Prospect Park'],
+  },
+  // ny-55 - Washington Heights
+  'ny-55': {
+    blurb:
+      'Washington Heights is upper Manhattan\'s vibrant, hilly Dominican heart — the Met Cloisters and Fort Tryon Park crown the north, Malecon serves legendary rotisserie chicken, and the United Palace dazzles on Broadway.',
+    highlightChips: ['The Met Cloisters', 'Fort Tryon Park', 'Dominican food', 'United Palace'],
   },
 };

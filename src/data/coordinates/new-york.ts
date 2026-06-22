@@ -43,7 +43,6 @@ export const newYorkCoordinates: Record<string, { latitude: number; longitude: n
   'ny-35': { latitude: 40.7338, longitude: -74.0060 }, // West Village
   'ny-36': { latitude: 40.7263, longitude: -73.9925 }, // NoHo
   'ny-37': { latitude: 40.7230, longitude: -73.9780 }, // Alphabet City
-  'ny-38': { latitude: 40.7290, longitude: -73.9878 }, // St. Marks Place
   'ny-39': { latitude: 40.7945, longitude: -73.9425 }, // East Harlem
   'ny-40': { latitude: 40.8260, longitude: -73.9470 }, // Sugar Hill
   'ny-41': { latitude: 40.7005, longitude: -73.9570 }, // South Williamsburg
@@ -51,11 +50,15 @@ export const newYorkCoordinates: Record<string, { latitude: number; longitude: n
   'ny-43': { latitude: 40.6740, longitude: -73.9880 }, // Gowanus
   'ny-44': { latitude: 40.6620, longitude: -73.9830 }, // South Slope
   'ny-45': { latitude: 40.6775, longitude: -73.9685 }, // Prospect Heights
-  'ny-46': { latitude: 40.6690, longitude: -73.9345 }, // Weeksville
   'ny-47': { latitude: 40.7720, longitude: -73.9120 }, // Ditmars
   'ny-48': { latitude: 40.7618, longitude: -73.9155 }, // Steinway
   'ny-49': { latitude: 40.7420, longitude: -73.9565 }, // Hunters Point
-  'ny-50': { latitude: 40.7475, longitude: -73.9440 }, // Court Square
+  // Added Jun 2026 to fill borough coverage
+  'ny-51': { latitude: 40.7040, longitude: -73.8010 }, // Jamaica
+  'ny-52': { latitude: 40.5862, longitude: -73.8150 }, // Rockaway Beach
+  'ny-53': { latitude: 40.6505, longitude: -74.0050 }, // Sunset Park
+  'ny-54': { latitude: 40.6400, longitude: -73.9620 }, // Flatbush / Ditmas Park
+  'ny-55': { latitude: 40.8470, longitude: -73.9380 }, // Washington Heights
 };
 
 // Default NYC center coordinates
