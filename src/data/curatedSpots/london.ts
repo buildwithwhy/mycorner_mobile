@@ -4129,7 +4129,7 @@ export const londonCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-42-5',
-    neighborhoodId: '41',
+    neighborhoodId: '43',
     name: 'The Old Salt Quay',
     category: 'bar',
     description: 'Waterfront pub overlooking the docks with outdoor seating and pub classics',
@@ -6920,6 +6920,44 @@ export const londonCuratedSpots: LocalSpot[] = [
     source: 'curated',
     editorial: 'Counter-service coffee chain offering hot drinks, iced coolers, sweet snacks and sandwiches.',
     tags: ['coffee', 'borough'],
+  },
+
+  // === USER + AC ADDITIONS ===
+  {
+    id: 'curated-68-brewdog',
+    neighborhoodId: '68',
+    name: 'BrewDog Waterloo',
+    category: 'bar',
+    description: 'Huge craft-beer bar by Waterloo with a rotating tap wall and pub food',
+    address: 'Unit G, Waterloo Station, 1 The Sidings, London SE1 7BH',
+    location: { lat: 51.50230, lng: -0.11537 },
+    source: 'curated',
+    editorial: 'A cavernous craft-beer hall steps from the South Bank — dozens of taps, big screens, and air-con when the riverside gets sweaty.',
+    tags: ['air-conditioned', 'craft beer', 'taproom', 'lively'],
+  },
+  {
+    id: 'curated-48-trullo',
+    neighborhoodId: '48',
+    name: 'Trullo',
+    category: 'restaurant',
+    description: 'Acclaimed Highbury Italian with a charcoal grill and a daily-changing menu',
+    address: '300-302 St Paul\'s Road, London N1 2LH',
+    location: { lat: 51.54627, lng: -0.10157 },
+    source: 'curated',
+    editorial: 'One of north London\'s best Italians — handmade pasta and charcoal-grilled meats. Book ahead.',
+    tags: ['air-conditioned-likely', 'Italian', 'pasta', 'date-night'],
+  },
+  {
+    id: 'curated-48-ninhs',
+    neighborhoodId: '48',
+    name: 'Ninh\'s Vietnamese Restaurant',
+    category: 'restaurant',
+    description: 'Popular modern Vietnamese spot on Highbury Park',
+    address: '82 Highbury Park, London N5 2XE',
+    location: { lat: 51.55726, lng: -0.09793 },
+    source: 'curated',
+    editorial: 'A friendly Highbury Park favourite for pho, bun and fresh rolls — reliably good and good value.',
+    tags: ['air-conditioned-likely', 'Vietnamese', 'pho', 'casual'],
   },
 
   // === FAMOUS PARKS (added) ===
