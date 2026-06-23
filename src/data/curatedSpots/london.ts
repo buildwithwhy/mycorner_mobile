@@ -1308,19 +1308,7 @@ export const londonCuratedSpots: LocalSpot[] = [
     editorial: 'A foodie street hiding in plain sight. Adam Handling\'s Hame and several gems all on one block.',
     tags: ['dining', 'independent', 'hidden gem', 'foodie'],
   },
-  {
-    id: 'curated-37-2',
-    neighborhoodId: '37',
-    name: 'Dynamo',
-    category: 'cafe',
-    description: 'Cycling-themed specialty coffee shop and bike workshop',
-    address: '172a Clapham Manor Street, SW4 6BX',
-    location: { lat: 51.4640, lng: -0.1380 },
-    source: 'curated',
-    editorial: 'Great coffee and they\'ll fix your bike while you drink it. A proper community spot.',
-    tags: ['coffee', 'cycling', 'specialty', 'community'],
-  },
-  {
+    {
     id: 'curated-37-3',
     neighborhoodId: '37',
     name: 'The Landor Space',
@@ -2335,19 +2323,7 @@ export const londonCuratedSpots: LocalSpot[] = [
     editorial: 'A real microbrewery inside a shopping centre. The beers are brewed on-site and always fresh.',
     tags: ['air-conditioned-likely', 'craft beer', 'microbrewery', 'taproom', 'Westfield'],
   },
-  {
-    id: 'curated-14-9',
-    neighborhoodId: '14',
-    name: 'The Great Eastern',
-    category: 'bar',
-    description: 'Victorian pub near the station with craft ales and a courtyard garden',
-    address: '17 Warton Road, E15 2JT',
-    location: { lat: 51.5395, lng: 0.0008 },
-    source: 'curated',
-    editorial: 'A welcome Victorian refuge near the station. The courtyard garden is a hidden gem.',
-    tags: ['pub', 'Victorian', 'garden', 'craft ales'],
-  },
-  {
+    {
     id: 'curated-14-10',
     neighborhoodId: '7',
     name: 'Timber Lodge Cafe',
@@ -3188,19 +3164,7 @@ export const londonCuratedSpots: LocalSpot[] = [
     editorial: 'The heated garden keeps this pub buzzing year-round. The Mediterranean-inspired food is superb.',
     tags: ['pub', 'Mediterranean', 'courtyard', 'year-round garden'],
   },
-  {
-    id: 'curated-27-9',
-    neighborhoodId: '27',
-    name: 'Farm Girl Cafe',
-    category: 'cafe',
-    description: 'Health-conscious cafe with superfood bowls, specialty coffee, and a pink interior',
-    address: '9 Park Walk, SW10 0AJ',
-    location: { lat: 51.4850, lng: -0.1850 },
-    source: 'curated',
-    editorial: 'The acai bowls and rose lattes are Instagram-famous for a reason. Surprisingly delicious too.',
-    tags: ['healthy', 'superfood bowls', 'specialty coffee', 'Instagram'],
-  },
-  {
+    {
     id: 'curated-27-10',
     neighborhoodId: '33',
     name: 'Arapina Bakery',
@@ -3965,20 +3929,7 @@ export const londonCuratedSpots: LocalSpot[] = [
     editorial: 'Design-led coffee and food. The clean lines and careful curation extend to every cup.',
     tags: ['design', 'coffee', 'Japanese-Scandi', 'stylish'],
   },
-  {
-    id: 'curated-39-11',
-    neighborhoodId: '39',
-    name: 'Workshop Coffee Marylebone',
-    category: 'cafe',
-    description: 'Specialty coffee roasters with precision brewing and minimalist style',
-    address: '1 Barrett Street, W1U 1AX',
-    location: { lat: 51.5150, lng: -0.1530 },
-    source: 'curated',
-    editorial: 'Precision-brewed specialty coffee for serious coffee lovers. The pour-over is consistently outstanding.',
-    tags: ['air-conditioned', 'specialty coffee', 'pour-over', 'minimalist', 'precision'],
-  },
-
-  // === CRYSTAL PALACE (id: 40) — additional spots ===
+    // === CRYSTAL PALACE (id: 40) — additional spots ===
   {
     id: 'curated-40-4',
     neighborhoodId: '33',
@@ -4596,20 +4547,7 @@ export const londonCuratedSpots: LocalSpot[] = [
     editorial: 'The walled garden is a real treasure. Sunday lunch here feels like a trip to the countryside.',
     tags: ['pub', 'garden', 'Georgian', 'bakery'],
   },
-  {
-    id: 'curated-49-7',
-    neighborhoodId: '49',
-    name: 'The Pear Tree Cafe',
-    category: 'cafe',
-    description: 'Charming park cafe in Barnsbury\'s Thornhill Square gardens with outdoor seating',
-    address: 'Thornhill Square, N1 1BQ',
-    location: { lat: 51.540034, lng: -0.114416 },
-    source: 'curated',
-    editorial: 'A hidden garden cafe that feels like a secret. Coffee in the square is a small daily luxury.',
-    tags: ['park cafe', 'outdoor', 'hidden gem', 'neighbourhood'],
-  },
-
-  // === LONDON FIELDS (id: 50) ===
+    // === LONDON FIELDS (id: 50) ===
   {
     id: 'curated-50-4',
     neighborhoodId: '26',
@@ -6995,6 +6933,19 @@ export const londonCuratedSpots: LocalSpot[] = [
     source: 'curated',
     editorial: 'A big, light corner pub overlooking Islington Green — solid food, a good pint, and air-con for summer.',
     tags: ['air-conditioned', 'pub', 'food', 'islington-green'],
+  },
+
+  {
+    id: 'curated-41-peartree',
+    neighborhoodId: '41',
+    name: 'The Pear Tree',
+    category: 'cafe',
+    description: 'A welcoming local cafe tucked away near Greenland Dock',
+    address: 'Unit D, Copenhagen Court, Yeoman Street, London SE8 5ER',
+    location: { lat: 51.49087, lng: -0.03868 },
+    source: 'curated',
+    editorial: 'A quiet neighbourhood gem near the water — friendly, low-key and worth seeking out. A local favourite.',
+    tags: ['cafe', 'local-favourite', 'hidden-gem'],
   },
 
   // === FAMOUS PARKS (added) ===
