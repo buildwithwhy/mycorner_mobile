@@ -1796,20 +1796,7 @@ export const newYorkCuratedSpots: LocalSpot[] = [
     editorial: 'Melbourne coffee culture meets Midtown. The flat white and avocado toast are spot on.',
     tags: ['Australian', 'flat white', 'brunch', 'specialty'],
   },
-  {
-    id: 'curated-ny10-11',
-    neighborhoodId: 'ny-10',
-    name: 'Ninth Street Espresso',
-    category: 'cafe',
-    description: 'No-nonsense espresso bar focused purely on excellent coffee',
-    address: '700 E 9th Street, NY 10009',
-    location: { lat: 40.7609, lng: -73.9928 },
-    source: 'curated',
-    editorial: 'No flavored syrups, no Wi-Fi, no distractions — just perfectly pulled shots.',
-    tags: ['espresso', 'purist', 'no-frills', 'quality'],
-  },
-
-  // === WILLIAMSBURG (id: ny-11) — additional spots ===
+    // === WILLIAMSBURG (id: ny-11) — additional spots ===
   {
     id: 'curated-ny11-4',
     neighborhoodId: 'ny-41',

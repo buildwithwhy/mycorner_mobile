@@ -3421,20 +3421,7 @@ export const londonCuratedSpots: LocalSpot[] = [
     editorial: 'A cracking local with DJs at weekends and a genuinely friendly crowd. Tooting at its best.',
     tags: ['pub', 'craft beer', 'DJs', 'community'],
   },
-    {
-    id: 'curated-30-10',
-    neighborhoodId: '30',
-    name: 'Brickwood Tooting',
-    category: 'cafe',
-    description: 'Australian-style brunch cafe with flat whites and hearty plates',
-    address: '21-23 Tooting High Street (Tooting Market), London SW17 0SN',
-    location: { lat: 51.428853, lng: -0.16594 },
-    source: 'curated',
-    editorial: 'The reliable brunch favourite. Great flat whites and generous portions keep the locals coming.',
-    tags: ['Australian', 'brunch', 'flat white', 'hearty'],
-  },
-
-  // === ANGEL (id: 31) — additional spots ===
+      // === ANGEL (id: 31) — additional spots ===
   {
     id: 'curated-31-5',
     neighborhoodId: '31',
@@ -3671,12 +3658,12 @@ export const londonCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-34-10',
-    neighborhoodId: '34',
+    neighborhoodId: '39',
     name: 'Cafe Caldesi',
     category: 'cafe',
     description: 'Italian cafe and deli with fresh pastries and proper Italian coffee',
     address: '118 Marylebone Lane, W1U 2QF',
-    location: { lat: 51.5335, lng: -0.1740 },
+    location: { lat: 51.518200, lng: -0.150900 },
     source: 'curated',
     editorial: 'Italian pastries and espresso done the proper way. A morning ritual for the neighbourhood.',
     tags: ['Italian', 'coffee', 'pastries', 'deli'],
