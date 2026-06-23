@@ -4079,7 +4079,7 @@ export const londonCuratedSpots: LocalSpot[] = [
   },
   {
     id: 'curated-41-6',
-    neighborhoodId: '41',
+    neighborhoodId: '43',
     name: 'The Ship',
     category: 'bar',
     description: 'Historic Thames-side pub with a riverside terrace and hearty pub grub',
@@ -4130,14 +4130,14 @@ export const londonCuratedSpots: LocalSpot[] = [
   {
     id: 'curated-42-5',
     neighborhoodId: '43',
-    name: 'The Old Salt Quay',
+    name: 'Salt Quay Rotherhithe',
     category: 'bar',
-    description: 'Waterfront pub overlooking the docks with outdoor seating and pub classics',
-    address: '163 Rotherhithe Street, SE16 5QU',
-    location: { lat: 51.4985, lng: -0.0440 },
+    description: 'Riverside pub on the Thames Path with a big terrace and pub classics',
+    address: '163 Rotherhithe St, London SE16 5QU',
+    location: { lat: 51.504649, lng: -0.047549 },
     source: 'curated',
-    editorial: 'Sit outside overlooking the old docks with a pint. One of the most peaceful pub gardens in SE16.',
-    tags: ['pub', 'waterfront', 'outdoor seating', 'dockside'],
+    editorial: 'Sit out on the terrace over the Thames with a pint — one of the best river views in SE16.',
+    tags: ['pub', 'waterfront', 'river views', 'terrace'],
   },
 
   // === ROTHERHITHE (id: 43) ===
