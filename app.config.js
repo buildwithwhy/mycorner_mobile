@@ -118,8 +118,8 @@ module.exports = {
       revenueCatApiKeyAndroid: process.env.REVENUECAT_API_KEY_ANDROID || '',
 
       // App metadata
-      privacyPolicyUrl: 'https://kallidao.com/productlab/mycorner/privacy',
-      termsOfServiceUrl: 'https://kallidao.com/productlab/mycorner/terms',
+      privacyPolicyUrl: 'https://mycorner.place/privacy',
+      termsOfServiceUrl: 'https://mycorner.place/terms',
 
       eas: {
         projectId: '92398f32-690b-423e-84d2-adf0cfbaf860',

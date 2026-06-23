@@ -7,7 +7,7 @@ import logger from './logger';
 /**
  * Generate a deep link URL for a neighborhood
  */
-const MARKETING_URL = 'https://kallidao.com/productlab/mycorner';
+const MARKETING_URL = 'https://mycorner.place';
 
 export function getNeighborhoodDeepLink(neighborhoodId: string): string {
   return MARKETING_URL;
