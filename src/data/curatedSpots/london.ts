@@ -6939,13 +6939,26 @@ export const londonCuratedSpots: LocalSpot[] = [
     id: 'curated-41-peartree',
     neighborhoodId: '41',
     name: 'The Pear Tree',
-    category: 'cafe',
+    category: 'restaurant',
     description: 'A welcoming local cafe tucked away near Greenland Dock',
     address: 'Unit D, Copenhagen Court, Yeoman Street, London SE8 5ER',
     location: { lat: 51.49087, lng: -0.03868 },
     source: 'curated',
     editorial: 'A quiet neighbourhood gem near the water — friendly, low-key and worth seeking out. A local favourite.',
     tags: ['cafe', 'local-favourite', 'hidden-gem'],
+  },
+
+  {
+    id: 'curated-41-sen',
+    neighborhoodId: '41',
+    name: 'Sen Vietnamese',
+    category: 'restaurant',
+    description: 'Well-loved Vietnamese restaurant on Lower Road',
+    address: '190 Lower Road, London SE16 2UN',
+    location: { lat: 51.49204, lng: -0.04536 },
+    source: 'curated',
+    editorial: 'A local favourite for pho, bun and fresh Vietnamese cooking — friendly, reliably good, and air-conditioned for the heat.',
+    tags: ['air-conditioned', 'Vietnamese', 'pho', 'local-favourite'],
   },
 
   // === FAMOUS PARKS (added) ===
