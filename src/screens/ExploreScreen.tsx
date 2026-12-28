@@ -23,6 +23,7 @@ import { ItineraryView } from '../components/explore/ItineraryView';
 import { shareItinerary } from '../utils/sharing';
 import { useItineraries } from '../contexts/AppContext';
 import { useToast } from '../contexts/ToastContext';
+import { useFeatureAccess } from '../hooks/useFeatureAccess';
 import { COLORS, SPACING, BORDER_RADIUS, FONT_SIZES, SHADOWS } from '../constants/theme';
 import type { Itinerary, ItineraryStop, LocalSpot } from '../types';
 
@@ -50,6 +51,7 @@ export default function ExploreScreen() {
     [itineraries, neighborhood.id],
   );
   const { showToast } = useToast();
+  const { isLimitExceeded } = useFeatureAccess();
 
   const { status: neighborhoodStatuses } = useStatusComparison();
 
@@ -145,6 +147,26 @@ export default function ExploreScreen() {
 
   const handleSaveItinerary = useCallback(() => {
     if (stops.length === 0) return;
+    // Changing a saved itinerary is always allowed; only adding another is limited.
+    if (!saved && isLimitExceeded('unlimited_itineraries', itineraries.length)) {
+      Alert.alert(
+        'You already have a saved itinerary',
+        'The free plan keeps 1. Upgrade to save as many as you like, or delete your saved one in My Places. You can still share this plan without saving it.',
+        [
+          { text: 'Not now', style: 'cancel' },
+          {
+            text: 'Upgrade',
+            onPress: () => {
+              // The plan stays in place underneath, ready to save afterwards. iOS can only
+              // show the paywall once this sheet has finished closing.
+              setShowItinerary(false);
+              setTimeout(() => navigation.navigate('Paywall', { source: 'itinerary_limit' }), 450);
+            },
+          },
+        ],
+      );
+      return;
+    }
     const id = saved?.id ?? `${neighborhood.id}-${Date.now()}`;
     persistItinerary({
       id,
@@ -160,7 +182,7 @@ export default function ExploreScreen() {
     // Later saves update this itinerary rather than adding a copy.
     setSavedId(id);
     showToast('Saved to My Places', 'checkmark-circle');
-  }, [neighborhood, stops, totalWalkTime, totalDistance, saved, persistItinerary, showToast]);
+  }, [neighborhood, stops, totalWalkTime, totalDistance, saved, itineraries.length, isLimitExceeded, navigation, persistItinerary, showToast]);
 
   const handleOpenSaved = useCallback((itinerary: Itinerary) => {
     setSavedId(itinerary.id);

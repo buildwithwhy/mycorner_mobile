@@ -139,6 +139,10 @@ export default function ProfileScreen() {
           </View>
           <View style={styles.upgradeFeatureItem}>
             <Ionicons name="checkmark" size={16} color={COLORS.white} />
+            <Text style={styles.upgradeFeatureText}>Unlimited itineraries</Text>
+          </View>
+          <View style={styles.upgradeFeatureItem}>
+            <Ionicons name="checkmark" size={16} color={COLORS.white} />
             <Text style={styles.upgradeFeatureText}>AI neighborhood matcher</Text>
           </View>
         </View>

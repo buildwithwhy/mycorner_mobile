@@ -78,6 +78,7 @@ const FEATURE_ICONS: Record<string, keyof typeof Ionicons.glyphMap> = {
   'Unlimited Comparisons': 'git-compare',
   'Personalized Scoring': 'options',
   'Unlimited Destinations': 'location',
+  'Unlimited Itineraries': 'walk',
 };
 
 // ============================================================================

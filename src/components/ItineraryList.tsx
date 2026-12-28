@@ -4,9 +4,11 @@ import { Ionicons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../navigation/types';
-import { useItineraries } from '../contexts/AppContext';
+import { useCity, useItineraries } from '../contexts/AppContext';
 import { useAuth } from '../contexts/AuthContext';
+import { useFeatureAccess } from '../hooks/useFeatureAccess';
 import { getNeighborhoodById } from '../data/neighborhoods';
+import { cities } from '../data/cities';
 import { COLORS, SPACING, BORDER_RADIUS, SHADOWS } from '../constants/theme';
 import type { Itinerary } from '../types';
 import EmptyState from './EmptyState';
@@ -16,8 +18,11 @@ import { Body, Caption } from './Typography';
 /** Saved itineraries for the selected city: open, edit or delete. */
 export default function ItineraryList() {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
-  const { cityItineraries, deleteItinerary } = useItineraries();
+  const { itineraries, cityItineraries, deleteItinerary } = useItineraries();
+  const { selectedCity } = useCity();
   const { session } = useAuth();
+  const { isLimitExceeded } = useFeatureAccess();
+  const atLimit = isLimitExceeded('unlimited_itineraries', itineraries.length);
 
   const sorted = useMemo(
     () => [...cityItineraries].sort((a, b) => b.updatedAt - a.updatedAt),
@@ -41,6 +46,20 @@ export default function ItineraryList() {
       { text: 'Delete', style: 'destructive', onPress: () => deleteItinerary(itinerary.id) },
     ]);
   };
+
+  // Plans for the other city would otherwise look lost.
+  if (sorted.length === 0 && itineraries.length > 0) {
+    const elsewhere = cities.filter((c) => itineraries.some((i) => i.cityId === c.id)).map((c) => c.name);
+    return (
+      <EmptyState
+        icon="walk-outline"
+        title={`No itineraries in ${selectedCity.name}`}
+        message={`You have ${itineraries.length} saved in ${elsewhere.join(' and ')}. Switch city at the top of Home to see ${itineraries.length === 1 ? 'it' : 'them'}.`}
+        actionLabel="Go to Home"
+        onAction={chooseNeighborhood}
+      />
+    );
+  }
 
   if (sorted.length === 0) {
     return (
@@ -92,6 +111,17 @@ export default function ItineraryList() {
 
       <Button title="Plan another day out" variant="outline" onPress={chooseNeighborhood} />
 
+      {atLimit && (
+        <TouchableOpacity
+          onPress={() => navigation.navigate('Paywall', { source: 'itinerary_limit' })}
+          accessibilityRole="button"
+        >
+          <Caption color={COLORS.primary} align="center" style={styles.limitHint}>
+            The free plan keeps 1 saved itinerary. Upgrade for unlimited.
+          </Caption>
+        </TouchableOpacity>
+      )}
+
       {!session && (
         <Caption color={COLORS.gray500} align="center" style={styles.signInHint}>
           These are saved on this phone. Sign in to keep them on your account.
@@ -142,6 +172,11 @@ const styles = StyleSheet.create({
   },
   deleteButton: {
     padding: SPACING.lg,
+  },
+  limitHint: {
+    marginTop: SPACING.md,
+    paddingVertical: SPACING.sm,
+    fontWeight: '600',
   },
   signInHint: {
     marginTop: SPACING.lg,
