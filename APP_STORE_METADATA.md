@@ -52,7 +52,7 @@ Privacy Policy: https://mycorner.place/privacy
 
 ## Before release
 
-- [ ] Run `supabase-itineraries-migration.sql` in the production Supabase project. Without it, itineraries still save on the device but do not reach the account.
+- [x] Run `supabase-itineraries-migration.sql` in the production Supabase project (done 28 December 2026).
 - [ ] Confirm address search and commute times work with the production Google Maps keys.
 - [ ] Try the build on a real iPhone and Android phone (map, Explore, itineraries signed in and signed out).
 - [ ] Bring the support page's wording on Premium in line with the in-app subscriptions.
