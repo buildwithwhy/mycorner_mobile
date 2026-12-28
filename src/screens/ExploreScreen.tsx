@@ -12,6 +12,11 @@ import { CategoryChips } from '../components/explore/CategoryChips';
 import { CuratedSpotCard } from '../components/explore/CuratedSpotCard';
 import { SpotsMiniMap } from '../components/explore/SpotsMiniMap';
 import { NeighborhoodExploreSummary } from '../components/explore/NeighborhoodExploreSummary';
+import { EventsSection } from '../components/explore/EventsSection';
+import { ShowcaseSection } from '../components/explore/ShowcaseSection';
+import { getEvents } from '../data/events';
+import { getShowcases } from '../data/showcases';
+import { useStatusComparison } from '../contexts/StatusComparisonContext';
 import { getExploreSummary } from '../data/exploreSummaries';
 import { ItineraryBar } from '../components/explore/ItineraryBar';
 import { ItineraryView } from '../components/explore/ItineraryView';
@@ -32,6 +37,8 @@ export default function ExploreScreen() {
   const { saveItinerary: persistItinerary } = useItineraries();
   const { showToast } = useToast();
 
+  const { status: neighborhoodStatuses } = useStatusComparison();
+
   const {
     curatedSpots,
     selectedCategory,
@@ -50,6 +57,11 @@ export default function ExploreScreen() {
   } = useItinerary();
 
   const exploreSummary = getExploreSummary(neighborhood.id);
+  // Resident of the active neighborhood sees community sections inline;
+  // visitors get the collapsed teaser inside each section.
+  const isResident = neighborhoodStatuses[neighborhood.id] === 'living_here';
+  const events = getEvents(neighborhood.id);
+  const showcases = getShowcases(neighborhood.id);
 
   const handleToggleItinerary = useCallback((spot: LocalSpot) => {
     if (isInItinerary(spot.id)) {
@@ -149,6 +161,19 @@ export default function ExploreScreen() {
     </>
   );
 
+  const listFooter = (
+    <>
+      {/* Community: Local Events */}
+      <EventsSection events={events} isResident={isResident} />
+
+      {/* Community: Local Business Showcases */}
+      <ShowcaseSection showcases={showcases} isResident={isResident} />
+
+      {/* Bottom spacing for itinerary bar */}
+      <View style={{ height: stops.length > 0 ? 120 : SPACING.xxxl }} />
+    </>
+  );
+
   return (
     <View style={styles.container}>
       {/* Header */}
@@ -185,7 +210,7 @@ export default function ExploreScreen() {
         renderItem={renderItem}
         keyExtractor={(s) => s.id}
         ListHeaderComponent={listHeader}
-        ListFooterComponent={<View style={{ height: stops.length > 0 ? 120 : SPACING.xxxl }} />}
+        ListFooterComponent={listFooter}
         contentContainerStyle={styles.listContent}
         showsVerticalScrollIndicator={false}
         onScrollToIndexFailed={({ index, averageItemLength }) => {

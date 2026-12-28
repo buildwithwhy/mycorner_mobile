@@ -685,6 +685,7 @@ export const londonBoundaries: Record<string, { latitude: number; longitude: num
     { latitude: 51.50741, longitude: -0.03848 },
     { latitude: 51.49763, longitude: -0.06499 },
     { latitude: 51.49281, longitude: -0.06466 },
+    { latitude: 51.50558, longitude: -0.03382 },
   ],
   '44': [
     { latitude: 51.54959, longitude: -0.15562 },
