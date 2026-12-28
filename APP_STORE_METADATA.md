@@ -13,13 +13,13 @@ Copy for the App Store and Google Play listings. Live listing checked 28 Decembe
 
 ## Next release: 1.2.0 (iOS build 12, Android version code 8)
 
-### What's New (both stores, 458 of Google's 500 characters)
+### What's New (both stores, 456 of Google's 500 characters)
 
 MyCorner just got a lot bigger.
 
 • 128 neighbourhoods, up from 70, including Soho, Mayfair, King's Cross, the West Village and Washington Heights
 • Neighbourhood borders on the map
-• Over 1,000 Editor's Picks, now on a mini map for each area. We've removed places that have closed and fixed wrong addresses
+• Over 900 Editor's Picks, now on a mini map for each area. We've removed places that have closed and fixed wrong addresses
 • Regular local events in selected areas
 • Itineraries now save to your account when you're signed in
 • New illustrations, a smoother map and bug fixes
