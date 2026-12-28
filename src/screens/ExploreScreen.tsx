@@ -1,5 +1,5 @@
-import React, { useState, useCallback, useRef } from 'react';
-import { View, Text, StyleSheet, FlatList, TouchableOpacity } from 'react-native';
+import React, { useState, useCallback, useEffect, useMemo, useRef } from 'react';
+import { Alert, View, Text, StyleSheet, FlatList, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useRoute, useNavigation } from '@react-navigation/native';
 import type { RouteProp } from '@react-navigation/native';
@@ -23,18 +23,32 @@ import { ItineraryView } from '../components/explore/ItineraryView';
 import { shareItinerary } from '../utils/sharing';
 import { useItineraries } from '../contexts/AppContext';
 import { useToast } from '../contexts/ToastContext';
-import { COLORS, SPACING, FONT_SIZES } from '../constants/theme';
-import type { LocalSpot } from '../types';
+import { COLORS, SPACING, BORDER_RADIUS, FONT_SIZES, SHADOWS } from '../constants/theme';
+import type { Itinerary, ItineraryStop, LocalSpot } from '../types';
+
+const stopsKey = (stops: ItineraryStop[]) => stops.map((s) => s.spot.id).join('|');
 
 export default function ExploreScreen() {
   const insets = useSafeAreaInsets();
   const route = useRoute<RouteProp<RootStackParamList, 'Explore'>>();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
-  const { neighborhood } = route.params;
+  const { neighborhood, itineraryId } = route.params;
   const [showItinerary, setShowItinerary] = useState(false);
   const [selectedSpotId, setSelectedSpotId] = useState<string | null>(null);
   const listRef = useRef<FlatList<LocalSpot>>(null);
-  const { saveItinerary: persistItinerary } = useItineraries();
+  const { itineraries, saveItinerary: persistItinerary, deleteItinerary } = useItineraries();
+  // The saved itinerary being viewed or edited; null while planning a new one.
+  const [savedId, setSavedId] = useState<string | null>(itineraryId ?? null);
+  const saved = useMemo(
+    () => itineraries.find((i) => i.id === savedId) ?? null,
+    [itineraries, savedId],
+  );
+  const savedHere = useMemo(
+    () => itineraries
+      .filter((i) => i.neighborhoodId === neighborhood.id)
+      .sort((a, b) => b.updatedAt - a.updatedAt),
+    [itineraries, neighborhood.id],
+  );
   const { showToast } = useToast();
 
   const { status: neighborhoodStatuses } = useStatusComparison();
@@ -47,6 +61,7 @@ export default function ExploreScreen() {
 
   const {
     stops,
+    loadStops,
     addStop,
     removeStop,
     clearItinerary,
@@ -54,7 +69,18 @@ export default function ExploreScreen() {
     isInItinerary,
     totalWalkTime,
     totalDistance,
-  } = useItinerary();
+  } = useItinerary(saved?.stops);
+
+  const saveState = !saved ? 'new' : stopsKey(saved.stops) === stopsKey(stops) ? 'saved' : 'edited';
+
+  // Opened from My Places: show the plan once the screen has finished sliding in
+  // (iOS can drop a modal that is presented mid-transition).
+  const openOnMount = useRef(!!saved);
+  useEffect(() => {
+    if (!openOnMount.current) return;
+    const timer = setTimeout(() => setShowItinerary(true), 500);
+    return () => clearTimeout(timer);
+  }, []);
 
   const exploreSummary = getExploreSummary(neighborhood.id);
   // Resident of the active neighborhood sees community sections inline;
@@ -119,28 +145,76 @@ export default function ExploreScreen() {
 
   const handleSaveItinerary = useCallback(() => {
     if (stops.length === 0) return;
+    const id = saved?.id ?? `${neighborhood.id}-${Date.now()}`;
     persistItinerary({
-      id: `${neighborhood.id}-${Date.now()}`,
+      id,
       neighborhoodId: neighborhood.id,
       cityId: neighborhood.cityId,
       name: `${neighborhood.name} Day Out`,
       stops,
       totalWalkTime,
       totalDistance,
-      createdAt: Date.now(),
+      createdAt: saved?.createdAt ?? Date.now(),
       updatedAt: Date.now(),
     });
-    showToast('Itinerary saved', 'checkmark-circle');
-  }, [neighborhood, stops, totalWalkTime, totalDistance, persistItinerary, showToast]);
+    // Later saves update this itinerary rather than adding a copy.
+    setSavedId(id);
+    showToast('Saved to My Places', 'checkmark-circle');
+  }, [neighborhood, stops, totalWalkTime, totalDistance, saved, persistItinerary, showToast]);
+
+  const handleOpenSaved = useCallback((itinerary: Itinerary) => {
+    setSavedId(itinerary.id);
+    loadStops(itinerary.stops);
+    setShowItinerary(true);
+  }, [loadStops]);
 
   const handleClear = useCallback(() => {
-    clearItinerary();
-    setShowItinerary(false);
-  }, [clearItinerary]);
+    const reset = () => {
+      clearItinerary();
+      setSavedId(null);
+      setShowItinerary(false);
+    };
+    if (!saved) {
+      reset();
+      return;
+    }
+    Alert.alert('Delete this itinerary?', 'It will be removed from My Places.', [
+      { text: 'Cancel', style: 'cancel' },
+      {
+        text: 'Delete',
+        style: 'destructive',
+        onPress: () => {
+          deleteItinerary(saved.id);
+          reset();
+        },
+      },
+    ]);
+  }, [clearItinerary, deleteItinerary, saved]);
 
   const listHeader = (
     <>
       {exploreSummary && <NeighborhoodExploreSummary summary={exploreSummary} />}
+
+      {/* Way back into plans already saved for this neighborhood */}
+      {stops.length === 0 && savedHere.map((itinerary) => (
+        <TouchableOpacity
+          key={itinerary.id}
+          style={styles.savedCard}
+          onPress={() => handleOpenSaved(itinerary)}
+          activeOpacity={0.7}
+          accessibilityRole="button"
+        >
+          <Ionicons name="bookmark" size={20} color={COLORS.primary} />
+          <View style={styles.savedCardText}>
+            <Text style={styles.savedCardTitle}>Your saved itinerary</Text>
+            <Text style={styles.savedCardSubtitle}>
+              {itinerary.stops.length} {itinerary.stops.length === 1 ? 'stop' : 'stops'}
+              {itinerary.totalWalkTime ? `, ${itinerary.totalWalkTime} walk` : ''}
+            </Text>
+          </View>
+          <Ionicons name="chevron-forward" size={20} color={COLORS.gray400} />
+        </TouchableOpacity>
+      ))}
 
       {/* Overview map of the curated spots */}
       <SpotsMiniMap
@@ -155,6 +229,9 @@ export default function ExploreScreen() {
         <Text style={styles.sectionTitle}>Editor's Picks</Text>
         {curatedSpots.length > 0 && <Text style={styles.count}>{curatedSpots.length}</Text>}
       </View>
+      {curatedSpots.length > 0 && stops.length === 0 && (
+        <Text style={styles.hint}>Tap + on the spots you like to plan a day out.</Text>
+      )}
       {curatedSpots.length === 0 && (
         <Text style={styles.empty}>No spots in this category yet.</Text>
       )}
@@ -238,6 +315,7 @@ export default function ExploreScreen() {
         totalWalkTime={totalWalkTime}
         totalDistance={totalDistance}
         neighborhoodName={neighborhood.name}
+        saveState={saveState}
         onRemoveStop={removeStop}
         onOptimize={optimizeRoute}
         onShare={handleShareItinerary}
@@ -292,6 +370,30 @@ const styles = StyleSheet.create({
   listContent: {
     paddingTop: SPACING.lg,
   },
+  savedCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: SPACING.md,
+    backgroundColor: COLORS.white,
+    borderRadius: BORDER_RADIUS.md,
+    padding: SPACING.lg,
+    marginHorizontal: SPACING.lg,
+    marginBottom: SPACING.lg,
+    ...SHADOWS.small,
+  },
+  savedCardText: {
+    flex: 1,
+  },
+  savedCardTitle: {
+    fontSize: FONT_SIZES.base,
+    fontWeight: '600',
+    color: COLORS.gray900,
+  },
+  savedCardSubtitle: {
+    fontSize: FONT_SIZES.sm,
+    color: COLORS.gray500,
+    marginTop: 2,
+  },
   sectionHeader: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -307,6 +409,13 @@ const styles = StyleSheet.create({
   count: {
     fontSize: FONT_SIZES.sm,
     fontWeight: '600',
+    color: COLORS.gray500,
+  },
+  hint: {
+    paddingHorizontal: SPACING.lg,
+    marginTop: -SPACING.xs,
+    marginBottom: SPACING.md,
+    fontSize: FONT_SIZES.sm,
     color: COLORS.gray500,
   },
   empty: {

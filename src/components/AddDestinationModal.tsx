@@ -10,10 +10,11 @@ import {
   Alert,
   KeyboardAvoidingView,
   Platform,
-  TouchableWithoutFeedback,
+  Pressable,
   Keyboard,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { GooglePlacesAutocomplete, GooglePlacesAutocompleteRef } from 'react-native-google-places-autocomplete';
 import { TransportMode } from '../contexts/AppContext';
 import { getTransportModeInfo } from '../utils/commute';
@@ -54,6 +55,9 @@ export default function AddDestinationModal({
   const [selectedCoords, setSelectedCoords] = useState<{ latitude: number; longitude: number } | null>(null);
   const [selectedTransportMode, setSelectedTransportMode] = useState<TransportMode>('transit');
   const autocompleteRef = useRef<GooglePlacesAutocompleteRef>(null);
+  const scrollRef = useRef<ScrollView>(null);
+  const addressYRef = useRef(0);
+  const insets = useSafeAreaInsets();
 
   const resetModal = () => {
     setNewLabel('');
@@ -97,195 +101,219 @@ export default function AddDestinationModal({
 
   return (
     <Modal visible={visible} animationType="slide" transparent={true}>
-      <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-        <View style={MODAL_STYLES.overlay}>
-          <TouchableWithoutFeedback>
-            <KeyboardAvoidingView
-              behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-              style={[MODAL_STYLES.content, { maxHeight: '90%' }]}
+      <KeyboardAvoidingView
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        style={MODAL_STYLES.overlay}
+      >
+        {/* A sibling behind the sheet, not a wrapper: a touchable around the ScrollView swallows its scroll gestures. */}
+        <Pressable style={StyleSheet.absoluteFill} onPress={Keyboard.dismiss} accessible={false} />
+        <View style={[MODAL_STYLES.content, styles.sheet]}>
+          <View style={MODAL_STYLES.header}>
+            <Text style={MODAL_STYLES.title}>New Destination</Text>
+            <TouchableOpacity onPress={handleCloseModal}>
+              <Ionicons name="close" size={24} color={COLORS.gray500} />
+            </TouchableOpacity>
+          </View>
+
+          <ScrollView
+            ref={scrollRef}
+            style={styles.modalBody}
+            contentContainerStyle={styles.modalBodyContent}
+            keyboardShouldPersistTaps="handled"
+            showsVerticalScrollIndicator
+          >
+            <Text style={styles.inputLabel}>Label</Text>
+            <TextInput
+              style={styles.input}
+              placeholder="e.g., My Office, Partner's Work, School"
+              value={newLabel}
+              onChangeText={setNewLabel}
+              placeholderTextColor={COLORS.gray400}
+              returnKeyType="next"
+            />
+
+            <Text
+              style={styles.inputLabel}
+              onLayout={(e) => { addressYRef.current = e.nativeEvent.layout.y; }}
             >
-              <View style={MODAL_STYLES.header}>
-                <Text style={MODAL_STYLES.title}>New Destination</Text>
-                <TouchableOpacity onPress={handleCloseModal}>
-                  <Ionicons name="close" size={24} color={COLORS.gray500} />
-                </TouchableOpacity>
-              </View>
-
-              <ScrollView
-                style={styles.modalBody}
-                contentContainerStyle={styles.modalBodyContent}
-                keyboardShouldPersistTaps="handled"
-                showsVerticalScrollIndicator={false}
-              >
-                <Text style={styles.inputLabel}>Label</Text>
-                <TextInput
-                  style={styles.input}
-                  placeholder="e.g., My Office, Partner's Work, School"
-                  value={newLabel}
-                  onChangeText={setNewLabel}
-                  placeholderTextColor={COLORS.gray400}
-                  returnKeyType="next"
-                />
-
-                <Text style={styles.inputLabel}>Address</Text>
-                {!googleMapsApiKey ? (
-                    <View style={styles.apiKeyWarning}>
-                      <Ionicons name="information-circle" size={24} color={COLORS.warning} />
-                      <View style={styles.apiKeyWarningContent}>
-                        <Text style={styles.apiKeyWarningTitle}>API Key Required</Text>
-                        <Text style={styles.apiKeyWarningText}>
-                          To use address autocomplete, add your Google Maps API key in config.ts
-                        </Text>
-                      </View>
-                    </View>
-                  ) : (
-                    <View style={styles.autocompleteContainer}>
-                      <GooglePlacesAutocomplete
-                      ref={autocompleteRef}
-                      placeholder="Search for an address..."
-                      fetchDetails={true}
-                      onPress={(data, details = null) => {
-                        if (details) {
-                          setNewAddress(data.description);
-                          setSelectedCoords({
-                            latitude: details.geometry.location.lat,
-                            longitude: details.geometry.location.lng,
-                          });
-                        }
-                      }}
-                      query={{
-                        key: googleMapsApiKey,
-                        language: 'en',
-                        ...placesQueryConfig,
-                      }}
-                      styles={{
-                        container: {
-                          flex: 0,
-                          zIndex: 1,
-                        },
-                        textInputContainer: {
-                          backgroundColor: COLORS.gray50,
-                          borderWidth: 1,
-                          borderColor: COLORS.gray200,
-                          borderRadius: BORDER_RADIUS.sm,
-                          paddingHorizontal: 4,
-                        },
-                        textInput: {
-                          height: 44,
-                          fontSize: FONT_SIZES.base + 1,
-                          color: COLORS.gray900,
-                          backgroundColor: COLORS.transparent,
-                        },
-                        listView: {
-                          backgroundColor: COLORS.white,
-                          borderRadius: BORDER_RADIUS.sm,
-                          marginTop: 4,
-                          elevation: 5,
-                          shadowColor: COLORS.black,
-                          shadowOffset: { width: 0, height: 2 },
-                          shadowOpacity: 0.25,
-                          shadowRadius: 8,
-                          position: 'absolute',
-                          top: 50,
-                          width: '100%',
-                        },
-                        row: {
-                          padding: 13,
-                          minHeight: 44,
-                        },
-                        description: {
-                          fontSize: FONT_SIZES.base,
-                          color: COLORS.gray900,
-                        },
-                        poweredContainer: {
-                          display: 'none',
-                        },
-                      }}
-                      enablePoweredByContainer={false}
-                      debounce={300}
-                      minLength={2}
-                      nearbyPlacesAPI="GooglePlacesSearch"
-                      GooglePlacesSearchQuery={{
-                        rankby: 'distance',
-                      }}
-                      listViewDisplayed="auto"
-                    />
-                    </View>
-                  )}
-
-                  {newAddress ? (
-                    <View style={styles.selectedAddressContainer}>
-                      <Ionicons name="checkmark-circle" size={20} color={COLORS.primary} />
-                      <Text style={styles.selectedAddressText}>{newAddress}</Text>
-                    </View>
-                  ) : null}
-
-                <Text style={styles.inputLabel}>How will you get there?</Text>
-                <View style={styles.transportModeContainer}>
-                  {TRANSPORT_MODES.map((mode) => {
-                    const modeInfo = getTransportModeInfo(mode);
-                    const isSelected = selectedTransportMode === mode;
-                    return (
-                      <TouchableOpacity
-                        key={mode}
-                        style={[
-                          styles.transportModeOption,
-                          isSelected && styles.transportModeOptionSelected,
-                        ]}
-                        onPress={() => setSelectedTransportMode(mode)}
-                      >
-                        <Ionicons
-                          name={modeInfo.icon as keyof typeof Ionicons.glyphMap}
-                          size={24}
-                          color={isSelected ? COLORS.primary : COLORS.gray400}
-                        />
-                        <Text
-                          style={[
-                            styles.transportModeLabel,
-                            isSelected && styles.transportModeLabelSelected,
-                          ]}
-                        >
-                          {modeInfo.label}
-                        </Text>
-                      </TouchableOpacity>
-                    );
-                  })}
+              Address
+            </Text>
+            {!googleMapsApiKey ? (
+                <View style={styles.apiKeyWarning}>
+                  <Ionicons name="information-circle" size={24} color={COLORS.warning} />
+                  <View style={styles.apiKeyWarningContent}>
+                    <Text style={styles.apiKeyWarningTitle}>API Key Required</Text>
+                    <Text style={styles.apiKeyWarningText}>
+                      To use address autocomplete, add your Google Maps API key in config.ts
+                    </Text>
+                  </View>
                 </View>
+              ) : (
+                <View style={styles.autocompleteContainer}>
+                  <GooglePlacesAutocomplete
+                  ref={autocompleteRef}
+                  placeholder="Search for an address..."
+                  fetchDetails={true}
+                  disableScroll={true}
+                  textInputProps={{
+                    // Bring the box to the top so the suggestions below it clear the keyboard.
+                    onFocus: () => {
+                      setTimeout(() => {
+                        scrollRef.current?.scrollTo({ y: addressYRef.current, animated: true });
+                      }, 250);
+                    },
+                    // Editing the text means the chosen place no longer matches it.
+                    onChangeText: (text) => {
+                      if (newAddress && text !== newAddress) {
+                        setNewAddress('');
+                        setSelectedCoords(null);
+                      }
+                    },
+                  }}
+                  onPress={(data, details = null) => {
+                    if (details) {
+                      setNewAddress(data.description);
+                      setSelectedCoords({
+                        latitude: details.geometry.location.lat,
+                        longitude: details.geometry.location.lng,
+                      });
+                    }
+                  }}
+                  query={{
+                    key: googleMapsApiKey,
+                    language: 'en',
+                    ...placesQueryConfig,
+                  }}
+                  styles={{
+                    container: {
+                      flex: 0,
+                      zIndex: 1,
+                    },
+                    textInputContainer: {
+                      backgroundColor: COLORS.gray50,
+                      borderWidth: 1,
+                      borderColor: COLORS.gray200,
+                      borderRadius: BORDER_RADIUS.sm,
+                      paddingHorizontal: 4,
+                    },
+                    textInput: {
+                      height: 44,
+                      fontSize: FONT_SIZES.base + 1,
+                      color: COLORS.gray900,
+                      backgroundColor: COLORS.transparent,
+                    },
+                    listView: {
+                      // Takes up space in the form, so the fields below move down instead of being covered.
+                      flexGrow: 0,
+                      flexShrink: 0,
+                      backgroundColor: COLORS.white,
+                      borderRadius: BORDER_RADIUS.sm,
+                      marginTop: 4,
+                      elevation: 5,
+                      shadowColor: COLORS.black,
+                      shadowOffset: { width: 0, height: 2 },
+                      shadowOpacity: 0.25,
+                      shadowRadius: 8,
+                    },
+                    row: {
+                      padding: 13,
+                      minHeight: 44,
+                    },
+                    description: {
+                      fontSize: FONT_SIZES.base,
+                      color: COLORS.gray900,
+                    },
+                    poweredContainer: {
+                      display: 'none',
+                    },
+                  }}
+                  enablePoweredByContainer={false}
+                  debounce={300}
+                  minLength={2}
+                  nearbyPlacesAPI="GooglePlacesSearch"
+                  GooglePlacesSearchQuery={{
+                    rankby: 'distance',
+                  }}
+                  listViewDisplayed="auto"
+                />
+                </View>
+              )}
 
-                <Text style={styles.helperText}>
-                  💡 Start typing and select from suggestions for accurate coordinates
-                </Text>
-              </ScrollView>
+              {newAddress ? (
+                <View style={styles.selectedAddressContainer}>
+                  <Ionicons name="checkmark-circle" size={20} color={COLORS.primary} />
+                  <Text style={styles.selectedAddressText}>{newAddress}</Text>
+                </View>
+              ) : null}
 
-              <View style={styles.modalActions}>
-                <TouchableOpacity
-                  style={styles.modalCancelButton}
-                  onPress={handleCloseModal}
-                >
-                  <Text style={styles.modalCancelButtonText}>Cancel</Text>
-                </TouchableOpacity>
-                <TouchableOpacity
-                  style={[
-                    styles.modalAddButton,
-                    (!newLabel.trim() || !selectedCoords) && styles.modalAddButtonDisabled,
-                  ]}
-                  onPress={handleAddDestination}
-                  disabled={!newLabel.trim() || !selectedCoords}
-                >
-                  <Text style={styles.modalAddButtonText}>Add Destination</Text>
-                </TouchableOpacity>
-              </View>
-            </KeyboardAvoidingView>
-          </TouchableWithoutFeedback>
+            <Text style={styles.inputLabel}>How will you get there?</Text>
+            <View style={styles.transportModeContainer}>
+              {TRANSPORT_MODES.map((mode) => {
+                const modeInfo = getTransportModeInfo(mode);
+                const isSelected = selectedTransportMode === mode;
+                return (
+                  <TouchableOpacity
+                    key={mode}
+                    style={[
+                      styles.transportModeOption,
+                      isSelected && styles.transportModeOptionSelected,
+                    ]}
+                    onPress={() => setSelectedTransportMode(mode)}
+                  >
+                    <Ionicons
+                      name={modeInfo.icon as keyof typeof Ionicons.glyphMap}
+                      size={24}
+                      color={isSelected ? COLORS.primary : COLORS.gray400}
+                    />
+                    <Text
+                      style={[
+                        styles.transportModeLabel,
+                        isSelected && styles.transportModeLabelSelected,
+                      ]}
+                    >
+                      {modeInfo.label}
+                    </Text>
+                  </TouchableOpacity>
+                );
+              })}
+            </View>
+
+            <Text style={styles.helperText}>
+              💡 Start typing and select from suggestions for accurate coordinates
+            </Text>
+          </ScrollView>
+
+          <View style={[styles.modalActions, { paddingBottom: Math.max(insets.bottom, SPACING.xl) }]}>
+            <TouchableOpacity
+              style={styles.modalCancelButton}
+              onPress={handleCloseModal}
+            >
+              <Text style={styles.modalCancelButtonText}>Cancel</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={[
+                styles.modalAddButton,
+                (!newLabel.trim() || !selectedCoords) && styles.modalAddButtonDisabled,
+              ]}
+              onPress={handleAddDestination}
+              disabled={!newLabel.trim() || !selectedCoords}
+            >
+              <Text style={styles.modalAddButtonText}>Add Destination</Text>
+            </TouchableOpacity>
+          </View>
         </View>
-      </TouchableWithoutFeedback>
+      </KeyboardAvoidingView>
     </Modal>
   );
 }
 
 const styles = StyleSheet.create({
+  sheet: {
+    maxHeight: '90%',
+  },
   modalBody: {
-    maxHeight: 450,
+    flexGrow: 0,
+    flexShrink: 1,
   },
   modalBodyContent: {
     padding: SPACING.xl,
@@ -307,9 +335,8 @@ const styles = StyleSheet.create({
     marginBottom: SPACING.lg,
   },
   autocompleteContainer: {
-    flex: 1,
     zIndex: 1,
-    minHeight: 200,
+    marginBottom: SPACING.lg,
   },
   selectedAddressContainer: {
     flexDirection: 'row',
@@ -318,8 +345,8 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.primaryLight,
     padding: SPACING.md,
     borderRadius: BORDER_RADIUS.sm,
-    marginTop: SPACING.sm,
-    marginBottom: SPACING.md,
+    marginTop: -SPACING.sm,
+    marginBottom: SPACING.lg,
   },
   selectedAddressText: {
     flex: 1,

@@ -265,7 +265,7 @@ export default function DetailScreen() {
             </View>
             <View style={styles.exploreCtaText}>
               <Text style={styles.exploreCtaTitle}>Explore Local Spots</Text>
-              <Text style={styles.exploreCtaSubtitle}>Cafes, restaurants, parks & more</Text>
+              <Text style={styles.exploreCtaSubtitle}>Cafes, parks & more. Pick a few to plan a day out</Text>
             </View>
             <Ionicons name="chevron-forward" size={20} color={COLORS.gray400} />
           </TouchableOpacity>

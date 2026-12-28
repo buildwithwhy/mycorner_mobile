@@ -11,9 +11,9 @@ Copy for the App Store and Google Play listings. Live listing checked 28 Decembe
 - **Seller:** Hopperlace LTD
 - **Copyright:** 2025 Hopperlace Ltd
 
-## Next release: 1.2.0 (iOS build 12, Android version code 8)
+## Next release: 1.2.0 (iOS build 13, Android version code 9)
 
-### What's New (both stores, 456 of Google's 500 characters)
+### What's New (both stores, 490 of Google's 500 characters)
 
 MyCorner just got a lot bigger.
 
@@ -21,7 +21,7 @@ MyCorner just got a lot bigger.
 • Neighbourhood borders on the map
 • Over 900 Editor's Picks, now on a mini map for each area. We've removed places that have closed and fixed wrong addresses
 • Regular local events in selected areas
-• Itineraries now save to your account when you're signed in
+• Your saved itineraries now live in My Places, and sync to your account when you're signed in
 • New illustrations, a smoother map and bug fixes
 
 ### Description (changes from live: 70 becomes 128 neighbourhoods; Terms and Privacy links)
@@ -53,7 +53,8 @@ Privacy Policy: https://mycorner.place/privacy
 ## Before release
 
 - [x] Run `supabase-itineraries-migration.sql` in the production Supabase project (done 28 December 2026).
-- [ ] Confirm address search and commute times work with the production Google Maps keys.
+- [ ] Update the What's New text in App Store Connect (the itineraries line changed after it was saved there).
+- [ ] Confirm address search (works, 28 December 2026) and commute times work with the production Google Maps keys.
 - [ ] Try the build on a real iPhone and Android phone (map, Explore, itineraries signed in and signed out).
 - [ ] Bring the support page's wording on Premium in line with the in-app subscriptions.
 - [ ] Refresh screenshots that show the old neighbourhood count or illustrations.

@@ -49,6 +49,8 @@ function CuratedSpotCardComponent({
         style={[styles.toggleButton, inItinerary && styles.toggleButtonActive]}
         onPress={() => onToggleItinerary(spot)}
         hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+        accessibilityRole="button"
+        accessibilityLabel={inItinerary ? `Remove ${spot.name} from itinerary` : `Add ${spot.name} to itinerary`}
       >
         <Ionicons
           name={inItinerary ? 'checkmark' : 'add'}
