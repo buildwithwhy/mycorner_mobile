@@ -56,7 +56,7 @@ Privacy Policy: https://mycorner.place/privacy
 
 - [x] Run `supabase-itineraries-migration.sql` in the production Supabase project (done 28 December 2026).
 - [x] Update the What's New text in App Store Connect (saved to the 1.2.0 draft, 28 December 2026).
-- [ ] Confirm address search (works, 28 December 2026) and commute times work with the production Google Maps keys.
+- [x] Address search and commute times work with the production Google Maps keys (checked on an iPhone, 28 and 30 December 2026).
 - [ ] Try the build on a real iPhone and Android phone (map, Explore, itineraries signed in and signed out).
 - [ ] Bring the support page's wording on Premium in line with the in-app subscriptions.
 - [ ] Refresh screenshots that show the old neighbourhood count or illustrations.
