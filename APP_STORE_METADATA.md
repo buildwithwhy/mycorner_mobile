@@ -50,6 +50,8 @@ Privacy Policy: https://mycorner.place/privacy
 - Privacy: https://mycorner.place/privacy
 - Terms: https://mycorner.place/terms
 
+**iOS 1.2.0 (13) was submitted to Apple on 30 December 2026** (automatic release after approval).
+
 ## Before release
 
 - [x] Run `supabase-itineraries-migration.sql` in the production Supabase project (done 28 December 2026).
