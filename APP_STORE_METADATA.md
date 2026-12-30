@@ -50,7 +50,7 @@ Privacy Policy: https://mycorner.place/privacy
 - Privacy: https://mycorner.place/privacy
 - Terms: https://mycorner.place/terms
 
-**iOS 1.2.0 (13) was submitted to Apple on 30 December 2026** (automatic release after approval).
+**iOS 1.2.0 (13) was submitted to Apple on 30 December 2026** (automatic release after approval). Yuyu confirmed the same day that Apple approved it.
 
 **Android 1.2.0 (9) was sent to Google for review on 30 December 2026** (full rollout, 34 countries), with the new description and age rating.
 
