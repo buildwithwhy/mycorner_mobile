@@ -52,6 +52,13 @@ Privacy Policy: https://mycorner.place/privacy
 
 **iOS 1.2.0 (13) was submitted to Apple on 30 December 2026** (automatic release after approval).
 
+**Android 1.2.0 (9) was sent to Google for review on 30 December 2026** (full rollout, 34 countries), with the new description and age rating.
+
+Declarations to repeat next time:
+- Google age rating: alcohol references, often; tobacco references, rarely; digital purchases, yes; everything else, no.
+- Apple age rating: alcohol, tobacco or drug references, infrequent (13+).
+- Google AI asset declaration: icon, feature graphic and all screenshots labelled as made or edited with AI.
+
 ## Before release
 
 - [x] Run `supabase-itineraries-migration.sql` in the production Supabase project (done 28 December 2026).
