@@ -65,5 +65,8 @@ Declarations to repeat next time:
 - [x] Update the What's New text in App Store Connect (saved to the 1.2.0 draft, 28 December 2026).
 - [x] Address search and commute times work with the production Google Maps keys (checked on an iPhone, 28 and 30 December 2026).
 - [ ] Try the build on a real iPhone and Android phone (map, Explore, itineraries signed in and signed out).
-- [ ] Bring the support page's wording on Premium in line with the in-app subscriptions.
+- [x] Bring the support page's wording on Premium in line with the in-app subscriptions (live 30 December 2026).
 - [ ] Refresh screenshots that show the old neighbourhood count or illustrations.
+- [ ] Next Android build: turn on R8 minification and obfuscation. Play Console flags 1.2.0 (9) at 2% obfuscation against a 25% threshold, to fix by February 2027. Test sign-in, maps and purchases on a release build afterwards, because R8 can strip code they need.
+
+**Android 1.2.0 (9) went live on Google Play on 30 December 2026.**
