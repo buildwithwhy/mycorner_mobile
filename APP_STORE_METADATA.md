@@ -68,5 +68,7 @@ Declarations to repeat next time:
 - [x] Bring the support page's wording on Premium in line with the in-app subscriptions (live 30 December 2026).
 - [ ] Refresh screenshots that show the old neighbourhood count or illustrations.
 - [ ] Next Android build: turn on R8 minification and obfuscation. Play Console flags 1.2.0 (9) at 2% obfuscation against a 25% threshold, to fix by February 2027. Test sign-in, maps and purchases on a release build afterwards, because R8 can strip code they need.
+- [x] Supabase sign-in address moved from mycorner-auth.kallidao.com to auth.mycorner.place (1 January 2027). The Supabase project address keeps working too, and released apps use that one.
+- [ ] Next build, both stores: set `SUPABASE_URL=https://auth.mycorner.place` in the production settings, so the iPhone sign-in pop-up names mycorner.place instead of the Supabase project address. Ship it only with the fixed `storageKey` in `src/services/supabase/client.ts`, or every existing user gets signed out. Before release, install it over 1.2.0 while signed in and check you stay signed in.
 
 **Android 1.2.0 (9) went live on Google Play on 30 December 2026.**
