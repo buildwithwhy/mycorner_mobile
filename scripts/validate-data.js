@@ -23,7 +23,7 @@ const DATA_FILES = {
   imagePrompts: 'neighborhood-image-prompts.txt',
   events: ['src/data/events/london.ts', 'src/data/events/new-york.ts'],
   showcases: ['src/data/showcases/london.ts', 'src/data/showcases/new-york.ts'],
-  imageMap: 'src/utils/neighborhoodImages.ts',
+  imageMap: 'src/assets/neighborhood-images/index.ts',
   imageAssetDir: 'src/assets/neighborhood-images',
 };
 
@@ -146,8 +146,14 @@ function parseSummaryKeys(source) {
 }
 
 // Record<string, string> mapping neighborhood id -> image asset name (double-quoted).
+// Reads either the bundled asset index the app imports (static require() calls,
+// inline or via a const) or a plain "id": "name" map.
 function parseImageMap(source) {
   const map = {};
+  const assetByConst = {};
+  for (const r of source.matchAll(/const\s+(\w+)\s*=\s*require\('\.\/([^']+)\.webp'\)/g)) assetByConst[r[1]] = r[2];
+  for (const r of source.matchAll(/'([\w-]+)':\s*require\('\.\/([^']+)\.webp'\)/g)) map[r[1]] = r[2];
+  for (const r of source.matchAll(/'([\w-]+)':\s*(\w+),/g)) if (assetByConst[r[2]]) map[r[1]] = assetByConst[r[2]];
   const re = /"([^"]+)":\s*"([^"]+)"/g;
   let m;
   while ((m = re.exec(source))) map[m[1]] = m[2];

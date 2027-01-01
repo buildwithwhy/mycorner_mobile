@@ -14,6 +14,8 @@ interface ItineraryViewProps {
   totalWalkTime: string;
   totalDistance: number;
   neighborhoodName: string;
+  /** 'new' has never been saved, 'edited' differs from its saved copy, 'saved' matches it. */
+  saveState: 'new' | 'edited' | 'saved';
   onRemoveStop: (spotId: string) => void;
   onOptimize: () => void;
   onShare: () => void;
@@ -28,6 +30,7 @@ function ItineraryViewInner({
   totalWalkTime,
   totalDistance,
   neighborhoodName,
+  saveState,
   onRemoveStop,
   onOptimize,
   onShare,
@@ -35,6 +38,8 @@ function ItineraryViewInner({
   onClear,
 }: ItineraryViewProps) {
   const insets = useSafeAreaInsets();
+  const isSaved = saveState === 'saved';
+  const canSave = !isSaved && stops.length > 0;
 
   return (
     <Modal visible={visible} animationType="slide" presentationStyle="pageSheet">
@@ -67,7 +72,7 @@ function ItineraryViewInner({
           <View style={styles.summaryDivider} />
           <View style={styles.summaryItem}>
             <Ionicons name="location-outline" size={20} color={COLORS.primary} />
-            <Text style={styles.summaryText}>{stops.length} stops</Text>
+            <Text style={styles.summaryText}>{stops.length} {stops.length === 1 ? 'stop' : 'stops'}</Text>
           </View>
         </View>
 
@@ -123,17 +128,35 @@ function ItineraryViewInner({
           <View style={{ height: SPACING.xxxl }} />
         </ScrollView>
 
+        {isSaved && (
+          <View style={styles.savedHint}>
+            <Ionicons name="checkmark-circle" size={16} color={COLORS.primary} />
+            <Text style={styles.savedHintText}>Saved. Find it in My Places, under Itineraries.</Text>
+          </View>
+        )}
+
         {/* Footer Actions */}
         <View style={[styles.footer, { paddingBottom: insets.bottom + SPACING.md }]}>
           <TouchableOpacity style={styles.optimizeButton} onPress={onOptimize}>
             <Ionicons name="shuffle" size={18} color={COLORS.primary} />
             <Text style={styles.optimizeText}>Optimize</Text>
           </TouchableOpacity>
-          <TouchableOpacity style={styles.saveButton} onPress={onSave}>
-            <Ionicons name="bookmark-outline" size={18} color={COLORS.white} />
-            <Text style={styles.saveText}>Save</Text>
+          <TouchableOpacity
+            style={[styles.saveButton, !canSave && styles.saveButtonDisabled]}
+            onPress={onSave}
+            disabled={!canSave}
+          >
+            <Ionicons name={isSaved ? 'bookmark' : 'bookmark-outline'} size={18} color={COLORS.white} />
+            <Text style={styles.saveText}>
+              {isSaved ? 'Saved' : saveState === 'edited' ? 'Save changes' : 'Save'}
+            </Text>
           </TouchableOpacity>
-          <TouchableOpacity style={styles.clearButton} onPress={onClear}>
+          <TouchableOpacity
+            style={styles.clearButton}
+            onPress={onClear}
+            accessibilityLabel={saveState === 'new' ? 'Clear itinerary' : 'Delete itinerary'}
+            accessibilityRole="button"
+          >
             <Ionicons name="trash-outline" size={18} color={COLORS.error} />
           </TouchableOpacity>
         </View>
@@ -303,6 +326,22 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     borderRadius: BORDER_RADIUS.sm,
     backgroundColor: COLORS.primary,
+  },
+  saveButtonDisabled: {
+    opacity: 0.6,
+  },
+  savedHint: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    paddingVertical: SPACING.sm,
+    backgroundColor: COLORS.primaryLight,
+  },
+  savedHintText: {
+    fontSize: FONT_SIZES.sm,
+    color: COLORS.primary,
+    fontWeight: '500',
   },
   saveText: {
     fontSize: FONT_SIZES.base,

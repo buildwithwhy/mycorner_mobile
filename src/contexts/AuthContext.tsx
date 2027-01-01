@@ -1,4 +1,4 @@
-import React, { createContext, useState, useEffect, useContext } from 'react';
+import React, { createContext, useState, useEffect, useContext, useMemo } from 'react';
 import { Session, User, AuthError } from '@supabase/supabase-js';
 import {
   supabase,
@@ -128,17 +128,20 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setUser(null);
   };
 
-  const value = {
-    session,
-    user,
-    loading,
-    signIn,
-    signUp,
-    signInWithGoogle: handleSignInWithGoogle,
-    signInWithApple: handleSignInWithApple,
-    isAppleSignInAvailable,
-    signOut,
-  };
+  const value = useMemo(
+    () => ({
+      session,
+      user,
+      loading,
+      signIn,
+      signUp,
+      signInWithGoogle: handleSignInWithGoogle,
+      signInWithApple: handleSignInWithApple,
+      isAppleSignInAvailable,
+      signOut,
+    }),
+    [session, user, loading, isAppleSignInAvailable],
+  );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 };

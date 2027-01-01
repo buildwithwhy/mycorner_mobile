@@ -391,7 +391,7 @@ Soft watercolor illustration with subtle anime influence, cozy and warm saturate
 
 
 =====================================
-NEW YORK NEIGHBORHOODS (50)
+NEW YORK NEIGHBORHOODS (52)
 =====================================
 
 --- 41. Upper West Side ---
@@ -580,10 +580,6 @@ Highlights: Community gardens, Tompkins Square Park, Avenue B bars, Latin cuisin
 
 Soft watercolor illustration with subtle anime influence, cozy and warm saturated colors, clean composition with gentle edges, cute and inviting atmosphere. Square format, no text. A lush community garden bursting with sunflowers between tenements, a park with old trees and a dog run, Latin cafes with music drifting out, and colorful murals on brick walls.
 
---- 78. St. Marks Place ---
-Highlights: Japanese village, Punk history, Tattoo parlors, Late-night izakayas
-
-Soft watercolor illustration with subtle anime influence, cozy and warm saturated colors, clean composition with gentle edges, cute and inviting atmosphere. Square format, no text. A narrow electric street glowing at night with paper lanterns and izakaya signs, record and vintage shops, tattoo parlors with neon art, and a creative crowd spilling from late-night eateries.
 
 --- 79. East Harlem ---
 Highlights: El Museo del Barrio, La Marqueta, Latin cuisine, Street murals
@@ -620,10 +616,6 @@ Highlights: Brooklyn Museum, Botanic Garden, Barclays Center, Vanderbilt Avenue
 
 Soft watercolor illustration with subtle anime influence, cozy and warm saturated colors, clean composition with gentle edges, cute and inviting atmosphere. Square format, no text. A grand Beaux-Arts museum facade with columns, cherry blossoms over botanic garden paths, a shining curved arena with lattice skin, and restaurant tables along a lively avenue.
 
---- 86. Weeksville ---
-Highlights: Weeksville Heritage Center, Historic houses, Community gardens, Black history
-
-Soft watercolor illustration with subtle anime influence, cozy and warm saturated colors, clean composition with gentle edges, cute and inviting atmosphere. Square format, no text. Modest 19th-century wooden houses with wide porches preserved on a green lawn, community garden beds tended by neighbors, heritage flags fluttering, and a sunny celebration gathering.
 
 --- 87. Ditmars ---
 Highlights: Astoria Park, Greek tavernas, Hell Gate Bridge views, Family-friendly
@@ -640,10 +632,20 @@ Highlights: Gantry Plaza State Park, Manhattan skyline views, Waterfront, LIC La
 
 Soft watercolor illustration with subtle anime influence, cozy and warm saturated colors, clean composition with gentle edges, cute and inviting atmosphere. Square format, no text. A waterfront park with restored gantry cranes on the pier, lounge chairs on lawns facing a glittering skyline, ferris-wheel reflections on the river, and sunset light on new towers.
 
---- 90. Court Square ---
-Highlights: MoMA PS1, Court Square Park, Citigroup Building, Gallery scene
+--- 91. Jamaica ---
+A lively southeast Queens street with a historic white Federal-era manor house set on a green rise behind low brick buildings, a fruit-and-vegetable market stall, diverse people strolling, a city bus passing, leafy trees, busy and welcoming.
 
-Soft watercolor illustration with subtle anime influence, cozy and warm saturated colors, clean composition with gentle edges, cute and inviting atmosphere. Square format, no text. A green park plaza beneath a slender glass tower, a contemporary art space in a converted schoolhouse with a colorful mural, gallery openings spilling onto the street, and food-truck queues.
+--- 92. Rockaway Beach ---
+A breezy surf town with a wide sandy Atlantic beach and boardwalk, surfers carrying boards, beachfront taco stands, sunny and laid-back.
+
+--- 93. Sunset Park ---
+A hilltop park with sweeping skyline-and-harbor views, a lively low-rise commercial street with colourful awnings and market stalls below, a revitalized waterfront industrial complex, diverse and warm.
+
+--- 94. Flatbush ---
+Leafy streets of grand Victorian houses, a beautifully restored 1920s movie-palace marquee, a lively high street with colourful awnings and outdoor seating, charming and lively.
+
+--- 95. Washington Heights ---
+Hilly upper Manhattan with a medieval cloisters museum in a clifftop park, the great George Washington Bridge over the Hudson, lively brick storefronts with colourful awnings, vibrant and green.
 
 
 =====================================

@@ -17,11 +17,6 @@ function ShowcaseSectionComponent({ showcases, isResident, onShowcasePress }: Sh
 
   const toggleExpanded = useCallback(() => setExpanded((prev) => !prev), []);
 
-  // A neighborhood with no showcases yet renders nothing — no empty-shell section.
-  if (showcases.length === 0) {
-    return null;
-  }
-
   const renderItem = useCallback(
     ({ item }: { item: BusinessShowcase }) => {
       const iconName = CATEGORY_ICONS[item.category] || CATEGORY_ICONS.other;
@@ -67,6 +62,11 @@ function ShowcaseSectionComponent({ showcases, isResident, onShowcasePress }: Sh
   );
 
   const keyExtractor = useCallback((item: BusinessShowcase) => item.id, []);
+
+  // A neighborhood with no showcases yet renders nothing — no empty-shell section.
+  if (showcases.length === 0) {
+    return null;
+  }
 
   if (!isResident) {
     // Non-resident teaser: same content, one tap deeper.

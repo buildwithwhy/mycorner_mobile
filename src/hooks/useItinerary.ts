@@ -4,6 +4,7 @@ import { calculateDistance } from '../utils/commute';
 
 interface UseItineraryReturn {
   stops: ItineraryStop[];
+  loadStops: (stops: ItineraryStop[]) => void;
   addStop: (spot: LocalSpot) => void;
   removeStop: (spotId: string) => void;
   clearItinerary: () => void;
@@ -74,8 +75,8 @@ function nearestNeighborSort(spots: LocalSpot[]): LocalSpot[] {
   return sorted;
 }
 
-export function useItinerary(): UseItineraryReturn {
-  const [spots, setSpots] = useState<LocalSpot[]>([]);
+export function useItinerary(initialStops: ItineraryStop[] = []): UseItineraryReturn {
+  const [spots, setSpots] = useState<LocalSpot[]>(() => initialStops.map((s) => s.spot));
 
   const stops = useMemo(() => computeStopsWithTimes(spots), [spots]);
 
@@ -91,6 +92,10 @@ export function useItinerary(): UseItineraryReturn {
     const remainingMins = minutes % 60;
     return remainingMins > 0 ? `~${hours}h ${remainingMins}m` : `~${hours}h`;
   }, [totalDistance]);
+
+  const loadStops = useCallback((saved: ItineraryStop[]) => {
+    setSpots(saved.map((s) => s.spot));
+  }, []);
 
   const addStop = useCallback((spot: LocalSpot) => {
     setSpots((prev) => {
@@ -122,6 +127,7 @@ export function useItinerary(): UseItineraryReturn {
 
   return {
     stops,
+    loadStops,
     addStop,
     removeStop,
     clearItinerary,

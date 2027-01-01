@@ -89,8 +89,7 @@ export type FeatureKey =
   | 'add_photos'
   | 'sharing'
   | 'explore_spots'
-  | 'full_nearby_results'
-  | 'save_itinerary';
+  | 'unlimited_itineraries';
 
 export interface FeatureDefinition {
   name: string;
@@ -165,21 +164,15 @@ export const FEATURES: Record<FeatureKey, FeatureDefinition> = {
     requiresPro: false,
     requiresLogin: false,
   },
-  full_nearby_results: {
-    name: 'Full Search Results',
-    description: 'See all nearby places, not just the top 5',
+  // The limit is on how many can be kept at once. Planning and sharing are free,
+  // and one can be saved without an account (it stays on the phone).
+  unlimited_itineraries: {
+    name: 'Unlimited Itineraries',
+    description: 'Save as many days out as you like',
     requiresPro: true,
     requiresLogin: false,
-    freeLimit: 5,
-    proLimit: 20,
-  },
-  save_itinerary: {
-    name: 'Save Itineraries',
-    description: 'Save and revisit your planned routes',
-    requiresPro: false,
-    requiresLogin: true,
     freeLimit: 1,
-    proLimit: undefined,
+    proLimit: undefined, // Unlimited
   },
 };
 

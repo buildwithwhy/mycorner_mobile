@@ -102,12 +102,12 @@ test('assignAssetNames resolves collisions via the committed wiring map, then ci
   assert.equal(fresh.get('71'), 'chelsea-london');
 });
 
-test('loadNeighborhoods parses the bundled data files (126 neighborhoods)', () => {
+test('loadNeighborhoods parses the bundled data files (128 neighborhoods)', () => {
   const fs = require('fs');
   const path = require('path');
   const root = path.join(__dirname, '..');
   const nbs = loadNeighborhoods((p) => fs.readFileSync(path.join(root, p), 'utf8'));
-  assert.equal(nbs.length, 126);
+  assert.equal(nbs.length, 128);
   assert.ok(nbs.every((nb) => nb.id && nb.name && nb.cityId));
   // Escaped-quote and ampersand names survive parsing
   assert.ok(nbs.some((nb) => nb.name.includes('Shepherd')));

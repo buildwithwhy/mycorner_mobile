@@ -17,6 +17,39 @@ import SignInPromptModal from '../components/SignInPromptModal';
 import StatusPickerModal from '../components/StatusPickerModal';
 import { getNeighborhoodBoundary } from '../data/boundaries';
 
+type LatLng = { latitude: number; longitude: number };
+
+function pointInRing(p: LatLng, ring: LatLng[]): boolean {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const xi = ring[i].longitude, yi = ring[i].latitude;
+    const xj = ring[j].longitude, yj = ring[j].latitude;
+    if (((yi > p.latitude) !== (yj > p.latitude)) &&
+        (p.longitude < ((xj - xi) * (p.latitude - yi)) / (yj - yi) + xi)) {
+      inside = !inside;
+    }
+  }
+  return inside;
+}
+
+// Area-weighted centroid of a boundary polygon, so a neighborhood's marker sits in the middle
+// of its drawn shape rather than at its declared point (which can land at an edge or on water).
+// Falls back to null for concave shapes whose centroid lands outside (caller uses declared coords).
+function boundaryCenter(ring: LatLng[]): LatLng | null {
+  if (!ring || ring.length < 3) return null;
+  let a = 0, cx = 0, cy = 0;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const f = ring[j].longitude * ring[i].latitude - ring[i].longitude * ring[j].latitude;
+    a += f;
+    cx += (ring[j].longitude + ring[i].longitude) * f;
+    cy += (ring[j].latitude + ring[i].latitude) * f;
+  }
+  if (a === 0) return null;
+  a *= 0.5;
+  const center = { latitude: cy / (6 * a), longitude: cx / (6 * a) };
+  return pointInRing(center, ring) ? center : null;
+}
+
 // Memoized marker component — only re-renders when its own props change
 const MapMarker = React.memo(function MapMarker({
   neighborhood,
@@ -69,8 +102,10 @@ export default function MapScreen() {
 
   // Track zoom level for boundaries and sub-neighborhoods
   const [zoomDelta, setZoomDelta] = useState(selectedCity.region.latitudeDelta);
-  const showBoundariesThreshold = 0.15;
-  const showSubNeighborhoodsThreshold = 0.05;
+  // Visibility zoom bands (latitudeDelta). Widened so boundaries appear near the city
+  // overview and sub-neighborhoods stay visible across a much larger zoom range.
+  const showBoundariesThreshold = 0.35;
+  const showSubNeighborhoodsThreshold = 0.15;
 
   const handleRegionChange = useCallback((region: Region) => {
     setShowBoundaries(region.latitudeDelta < showBoundariesThreshold);
@@ -114,10 +149,11 @@ export default function MapScreen() {
   const neighborhoodCoords = useMemo(() => {
     const coords: Record<string, { latitude: number; longitude: number }> = {};
     cityNeighborhoods.forEach((n) => {
-      coords[n.id] = getNeighborhoodCoordinates(n.id);
+      const boundary = getNeighborhoodBoundary(n.id, selectedCity.id);
+      coords[n.id] = (boundary && boundaryCenter(boundary)) || getNeighborhoodCoordinates(n.id);
     });
     return coords;
-  }, [cityNeighborhoods]);
+  }, [cityNeighborhoods, selectedCity.id]);
 
   // Memoize the selected neighborhood object
   const selectedNeighborhoodData = useMemo(
@@ -189,6 +225,42 @@ export default function MapScreen() {
     requireAuth('saving places', () => setShowStatusPicker(true));
   }, [requireAuth]);
 
+  // Boundary polygons — only rebuilt when what they actually depend on changes (NOT on
+  // every pan, which only updates zoomDelta). Keeps map panning/zooming smooth.
+  const boundaryPolygons = useMemo(() => {
+    if (!showBoundaries) return null;
+    return visibleNeighborhoods.map((neighborhood) => {
+      const boundary = getNeighborhoodBoundary(neighborhood.id, selectedCity.id);
+      if (!boundary) return null;
+      const isSelected = selectedNeighborhood === neighborhood.id;
+      return (
+        <Polygon
+          key={`boundary-${neighborhood.id}`}
+          coordinates={boundary}
+          fillColor={isSelected ? 'rgba(93, 138, 138, 0.25)' : 'rgba(93, 138, 138, 0.08)'}
+          strokeColor={isSelected ? COLORS.primary : 'rgba(93, 138, 138, 0.4)'}
+          strokeWidth={isSelected ? 2 : 1}
+          tappable
+          onPress={() => setSelectedNeighborhood(neighborhood.id)}
+        />
+      );
+    });
+  }, [showBoundaries, visibleNeighborhoods, selectedNeighborhood, selectedCity.id]);
+
+  const markers = useMemo(
+    () => visibleNeighborhoods.map((neighborhood) => (
+      <MapMarker
+        key={neighborhood.id}
+        neighborhood={neighborhood}
+        coords={neighborhoodCoords[neighborhood.id]}
+        isSelected={selectedNeighborhood === neighborhood.id}
+        statusInfo={getStatusInfo(neighborhood.id)}
+        onPress={() => setSelectedNeighborhood(neighborhood.id)}
+      />
+    )),
+    [visibleNeighborhoods, neighborhoodCoords, selectedNeighborhood, getStatusInfo],
+  );
+
   return (
     <View style={styles.container}>
       <MapView
@@ -201,34 +273,10 @@ export default function MapScreen() {
         mapPadding={{ top: 120, right: 0, bottom: 0, left: 0 }}
         onRegionChangeComplete={handleRegionChange}
       >
-        {/* Neighborhood boundary polygons */}
-        {showBoundaries && visibleNeighborhoods.map((neighborhood) => {
-          const boundary = getNeighborhoodBoundary(neighborhood.id, selectedCity.id);
-          if (!boundary) return null;
-          const isSelected = selectedNeighborhood === neighborhood.id;
-          return (
-            <Polygon
-              key={`boundary-${neighborhood.id}`}
-              coordinates={boundary}
-              fillColor={isSelected ? 'rgba(93, 138, 138, 0.25)' : 'rgba(93, 138, 138, 0.08)'}
-              strokeColor={isSelected ? COLORS.primary : 'rgba(93, 138, 138, 0.4)'}
-              strokeWidth={isSelected ? 2 : 1}
-              tappable
-              onPress={() => setSelectedNeighborhood(neighborhood.id)}
-            />
-          );
-        })}
-
-        {visibleNeighborhoods.map((neighborhood) => (
-          <MapMarker
-            key={neighborhood.id}
-            neighborhood={neighborhood}
-            coords={neighborhoodCoords[neighborhood.id]}
-            isSelected={selectedNeighborhood === neighborhood.id}
-            statusInfo={getStatusInfo(neighborhood.id)}
-            onPress={() => setSelectedNeighborhood(neighborhood.id)}
-          />
-        ))}
+        {/* Neighborhood boundary polygons + markers (memoized so panning, which fires
+            onRegionChangeComplete every move, doesn't recreate all of them each frame) */}
+        {boundaryPolygons}
+        {markers}
 
         {/* Destination markers */}
         {destinations.map((destination, index) => (

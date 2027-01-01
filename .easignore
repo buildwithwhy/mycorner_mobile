@@ -51,3 +51,9 @@ scripts/
 
 # Claude Code files
 .claude/
+
+# Native folders left over from local dev builds (npx expo run:ios).
+# EAS reads this file instead of .gitignore, so without these lines an old
+# local ios/ folder is uploaded and its version and app ID are used.
+/ios
+/android

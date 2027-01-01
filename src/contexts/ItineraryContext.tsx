@@ -8,7 +8,17 @@ import { useNetworkStatus } from '../hooks/useNetworkStatus';
 import type { Itinerary, ItineraryDbRow } from '../types';
 import logger from '../utils/logger';
 
-const STORAGE_KEY = '@mycorner_itineraries';
+// Itineraries saved while signed out (also where app versions up to 1.1.1 kept everything).
+const GUEST_STORAGE_KEY = '@mycorner_itineraries';
+
+/** Each account keeps its own on-device copy, so accounts sharing a phone never mix. */
+export const itineraryStorageKey = (userId?: string) =>
+  userId ? `${GUEST_STORAGE_KEY}:${userId}` : GUEST_STORAGE_KEY;
+
+async function readStored(key: string): Promise<Itinerary[]> {
+  const stored = await AsyncStorage.getItem(key);
+  return stored ? JSON.parse(stored) : [];
+}
 
 /**
  * Merge local and remote itineraries — last-write-wins on updated_at.
@@ -39,59 +49,94 @@ const ItineraryContext = createContext<ItineraryContextType | null>(null);
 
 export function ItineraryProvider({ children }: { children: React.ReactNode }) {
   const [itineraries, setItineraries] = useState<Itinerary[]>([]);
-  const [localLoaded, setLocalLoaded] = useState(false);
+  // Which owner ('guest' or a user id) each load has completed for. Comparing
+  // against the current owner means a sign-in or sign-out can never sync one
+  // owner's list while another's is still on screen.
+  const [localLoadedFor, setLocalLoadedFor] = useState<string | null>(null);
   // Remote load must SUCCEED before any sync flush — otherwise a transient
   // fetch error on a fresh device could push an empty list and wipe the
   // user's cloud itineraries. Offline-created data flushes once the retry
   // (triggered by reconnect) succeeds.
-  const [remoteLoaded, setRemoteLoaded] = useState(false);
+  const [remoteLoadedFor, setRemoteLoadedFor] = useState<string | null>(null);
   const { selectedCity } = useCity();
   const { user } = useAuth();
   const { isConnected } = useNetworkStatus();
   const isSyncingRef = useRef(false);
+  // Deleted on this device but not yet confirmed deleted in the cloud.
+  const deletedIdsRef = useRef(new Set<string>());
   const isOnline = isConnected !== false;
+  const userId = user?.id;
+  const owner = userId ?? 'guest';
+  const localLoaded = localLoadedFor === owner;
+  const remoteLoaded = remoteLoadedFor === owner;
 
-  // Load from AsyncStorage on mount — primary path; cloud is a mirror
-  useEffect(() => {
-    const load = async () => {
-      try {
-        const stored = await AsyncStorage.getItem(STORAGE_KEY);
-        if (stored) {
-          setItineraries(JSON.parse(stored));
-        }
-      } catch (error) {
-        logger.error('Error loading itineraries:', error);
-      } finally {
-        setLocalLoaded(true);
-      }
-    };
-    load();
-  }, []);
+  // Persist to AsyncStorage on changes (local write first, always)
+  const persist = useCallback(async (updated: Itinerary[]) => {
+    try {
+      await AsyncStorage.setItem(itineraryStorageKey(userId), JSON.stringify(updated));
+    } catch (error) {
+      logger.error('Error saving itineraries:', error);
+    }
+  }, [userId]);
 
-  // Load remote itineraries when a user session appears, merging by LWW.
-  // Re-runs on reconnect until the first successful load (retry path).
+  // Load the current owner's on-device list — primary path; cloud is a mirror.
+  // Runs only when the owner changes, never on connectivity changes. On sign-in,
+  // anything saved while signed out moves into the account.
   useEffect(() => {
     let isMounted = true;
 
-    const loadRemote = async () => {
-      if (!user?.id) {
-        if (isMounted) {
-          setItineraries([]);
-          setRemoteLoaded(false);
-        }
-        return;
-      }
+    // A returning account must re-read the cloud before it may write to it.
+    setRemoteLoadedFor(null);
+    deletedIdsRef.current.clear();
 
+    const load = async () => {
+      let loaded: Itinerary[] = [];
+      try {
+        const guest = await readStored(GUEST_STORAGE_KEY);
+        if (userId) {
+          loaded = mergeItineraries(await readStored(itineraryStorageKey(userId)), guest);
+          if (!isMounted) return;
+          if (guest.length > 0) {
+            await AsyncStorage.setItem(itineraryStorageKey(userId), JSON.stringify(loaded));
+            await AsyncStorage.removeItem(GUEST_STORAGE_KEY);
+          }
+        } else {
+          loaded = guest;
+        }
+      } catch (error) {
+        logger.error('Error loading itineraries:', error);
+      }
+      if (!isMounted) return;
+      setItineraries(loaded);
+      setLocalLoadedFor(owner);
+    };
+
+    load();
+    return () => { isMounted = false; };
+  }, [userId, owner]);
+
+  // Once the on-device list is in place, merge in the cloud copy by LWW.
+  // Re-runs on reconnect until the first successful load (retry path), and not
+  // after it, so an itinerary deleted offline is not brought back on reconnect.
+  useEffect(() => {
+    if (!userId || !localLoaded || remoteLoaded || !isOnline) return;
+    let isMounted = true;
+
+    const loadRemote = async () => {
       isSyncingRef.current = true;
       logger.log('Loading itineraries from Supabase...');
 
       try {
-        const { data, error } = await getItineraries(user.id);
+        const { data, error } = await getItineraries(userId);
         if (!isMounted) return;
         if (!error && data) {
           const remote = (data as ItineraryDbRow[]).map(itineraryFromDb);
-          setItineraries((prev) => mergeItineraries(prev, remote));
-          setRemoteLoaded(true);
+          setItineraries((prev) => {
+            const merged = mergeItineraries(prev, remote);
+            persist(merged);
+            return merged;
+          });
+          setRemoteLoadedFor(userId);
           logger.log('Itineraries loaded');
         } else if (error) {
           logger.error('Error loading itineraries from Supabase:', error);
@@ -103,19 +148,9 @@ export function ItineraryProvider({ children }: { children: React.ReactNode }) {
       }
     };
 
-    setRemoteLoaded(false);
     loadRemote();
     return () => { isMounted = false; };
-  }, [user?.id, isOnline]);
-
-  // Persist to AsyncStorage on changes (local write first, always)
-  const persist = useCallback(async (updated: Itinerary[]) => {
-    try {
-      await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-    } catch (error) {
-      logger.error('Error saving itineraries:', error);
-    }
-  }, []);
+  }, [userId, localLoaded, remoteLoaded, isOnline, persist]);
 
   // Flush to Supabase when a session is available; offline writes are marked
   // pending and flushed on reconnect (syncQueue pattern). Gated on a
@@ -123,12 +158,17 @@ export function ItineraryProvider({ children }: { children: React.ReactNode }) {
   useSyncToSupabase(
     itineraries,
     useCallback(
-      () => syncItineraries(user?.id ?? '', itineraries),
-      [user?.id, itineraries]
+      async () => {
+        const deletedIds = Array.from(deletedIdsRef.current);
+        const result = await syncItineraries(userId ?? '', itineraries, deletedIds);
+        if (!result.error) deletedIds.forEach((id) => deletedIdsRef.current.delete(id));
+        return result;
+      },
+      [userId, itineraries]
     ),
     'itineraries',
     {
-      userId: user?.id,
+      userId,
       dataLoaded: localLoaded && remoteLoaded,
       isSyncing: isSyncingRef,
       isOnline,
@@ -151,12 +191,13 @@ export function ItineraryProvider({ children }: { children: React.ReactNode }) {
   }, [persist]);
 
   const deleteItinerary = useCallback((id: string) => {
+    if (userId) deletedIdsRef.current.add(id);
     setItineraries((prev) => {
       const updated = prev.filter((i) => i.id !== id);
       persist(updated);
       return updated;
     });
-  }, [persist]);
+  }, [persist, userId]);
 
   const cityItineraries = useMemo(
     () => itineraries.filter((i) => i.cityId === selectedCity.id),

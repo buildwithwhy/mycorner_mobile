@@ -10,7 +10,7 @@ commit context: `main` at `17d521a`.
 ### validate-data (the oracle)
 
 ```
-validate-data: 126 neighborhoods, 992 curated spots, 20 events, 0 showcases
+validate-data: 128 neighborhoods, 1008 curated spots, 20 events, 0 showcases
 
 [ok  ] coordinates-present — every neighborhood has coordinates
 [ok  ] boundary-polygon — closed ring, >= 3 unique vertices

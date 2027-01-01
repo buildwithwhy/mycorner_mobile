@@ -4,12 +4,16 @@ import { itineraryToDb, itineraryFromDb } from './transformers';
 import type { Itinerary, ItineraryDbRow } from '../../types';
 
 /**
- * Sync the full local itinerary list to Supabase.
- * The local list is authoritative (same model as favorites): every current
- * itinerary is upserted, and remote rows no longer present locally were
- * deleted on this device and are removed remotely.
+ * Sync the local itinerary list to Supabase: every current itinerary is
+ * upserted, and only the ones deleted on this device are removed remotely.
+ * Rows this device has never seen (saved on another phone or tablet since the
+ * last load) are left alone.
  */
-export const syncItineraries = async (userId: string, itineraries: Itinerary[]) => {
+export const syncItineraries = async (
+  userId: string,
+  itineraries: Itinerary[],
+  deletedIds: string[] = []
+) => {
   if (itineraries.length > 0) {
     const rows = itineraries.map((itinerary) => itineraryToDb(itinerary, userId));
     const { error } = await supabase
@@ -18,13 +22,12 @@ export const syncItineraries = async (userId: string, itineraries: Itinerary[]) 
     if (error) return { error };
   }
 
-  // Remove rows deleted locally. Empty list → delete everything for the user.
-  const deleteQuery = supabase.from(TABLE_NAMES.ITINERARIES).delete().eq('user_id', userId);
-  const ids = itineraries.map((itinerary) => `"${itinerary.id}"`).join(',');
-  const { error } =
-    ids.length > 0
-      ? await deleteQuery.not('itinerary_id', 'in', `(${ids})`)
-      : await deleteQuery;
+  if (deletedIds.length === 0) return { error: null };
+  const { error } = await supabase
+    .from(TABLE_NAMES.ITINERARIES)
+    .delete()
+    .eq('user_id', userId)
+    .in('itinerary_id', deletedIds);
   return { error };
 };
 

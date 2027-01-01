@@ -4,7 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../navigation/types';
-import { useStatusComparison, NeighborhoodStatus, useCity } from '../contexts/AppContext';
+import { useStatusComparison, NeighborhoodStatus, useCity, useItineraries } from '../contexts/AppContext';
 import { useAuth } from '../contexts/AuthContext';
 import { Neighborhood } from '../data/neighborhoods';
 import { COLORS, STATUS_CONFIG, SPACING, BORDER_RADIUS, FONT_SIZES, SHADOWS } from '../constants/theme';
@@ -12,6 +12,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Heading, Subheading, Body, Caption } from '../components/Typography';
 import { Button, EmptyState } from '../components';
 import NeighborhoodStats from '../components/NeighborhoodStats';
+import ItineraryList from '../components/ItineraryList';
+
+type PlacesTab = 'neighborhoods' | 'itineraries';
 
 interface StatusSection {
   status: NeighborhoodStatus;
@@ -38,6 +41,8 @@ export default function MyPlacesScreen() {
   const { session } = useAuth();
   const { status, comparison, toggleComparison } = useStatusComparison();
   const { cityNeighborhoods, selectedCity } = useCity();
+  const { cityItineraries } = useItineraries();
+  const [tab, setTab] = useState<PlacesTab>('neighborhoods');
 
   // Track which sections are collapsed
   const [collapsedSections, setCollapsedSections] = useState<Set<string>>(() => {
@@ -91,14 +96,40 @@ export default function MyPlacesScreen() {
 
   const totalPlaces = sections.reduce((acc, section) => acc + section.data.length, 0);
 
-  if (!session) {
-    return (
-      <View style={styles.container}>
-        <View style={[styles.header, { paddingTop: insets.top + SPACING.xl }]}>
-          <Heading style={styles.title} color={COLORS.white}>My Places</Heading>
-          <Body color={COLORS.white} style={styles.subtitle}>Track neighborhoods you're exploring</Body>
-        </View>
+  const subtitle = tab === 'itineraries'
+    ? `${cityItineraries.length} ${cityItineraries.length === 1 ? 'itinerary' : 'itineraries'} saved in ${selectedCity.name}`
+    : session
+      ? `${totalPlaces} ${totalPlaces === 1 ? 'neighborhood' : 'neighborhoods'} saved in ${selectedCity.name}`
+      : "Track neighborhoods you're exploring";
 
+  const renderTab = (value: PlacesTab, label: string) => {
+    const isActive = tab === value;
+    return (
+      <TouchableOpacity
+        style={[styles.tab, isActive && styles.tabActive]}
+        onPress={() => setTab(value)}
+        accessibilityRole="tab"
+        accessibilityState={{ selected: isActive }}
+      >
+        <Body style={styles.tabText} color={isActive ? COLORS.primary : COLORS.white}>{label}</Body>
+      </TouchableOpacity>
+    );
+  };
+
+  return (
+    <View style={styles.container}>
+      <View style={[styles.header, { paddingTop: insets.top + SPACING.xl }]}>
+        <Heading style={styles.title} color={COLORS.white}>My Places</Heading>
+        <Body color={COLORS.white} style={styles.subtitle}>{subtitle}</Body>
+        <View style={styles.tabs}>
+          {renderTab('neighborhoods', 'Neighborhoods')}
+          {renderTab('itineraries', 'Itineraries')}
+        </View>
+      </View>
+
+      {tab === 'itineraries' ? (
+        <ItineraryList />
+      ) : !session ? (
         <View style={styles.signInPrompt}>
           <View style={styles.signInIconContainer}>
             <Ionicons name="bookmark" size={48} color={COLORS.primary} />
@@ -113,20 +144,7 @@ export default function MyPlacesScreen() {
             size="large"
           />
         </View>
-      </View>
-    );
-  }
-
-  return (
-    <View style={styles.container}>
-      <View style={[styles.header, { paddingTop: insets.top + SPACING.xl }]}>
-        <Heading style={styles.title} color={COLORS.white}>My Places</Heading>
-        <Body color={COLORS.white} style={styles.subtitle}>
-          {totalPlaces} {totalPlaces === 1 ? 'neighborhood' : 'neighborhoods'} saved in {selectedCity.name}
-        </Body>
-      </View>
-
-      {sections.length > 0 ? (
+      ) : sections.length > 0 ? (
         <ScrollView contentContainerStyle={styles.listContent}>
           {sections.map((section) => {
             const isCollapsed = collapsedSections.has(section.status as string);
@@ -213,7 +231,7 @@ const styles = StyleSheet.create({
   header: {
     backgroundColor: COLORS.primary,
     padding: SPACING.xl,
-    paddingBottom: 30,
+    paddingBottom: SPACING.lg,
   },
   title: {
     fontSize: FONT_SIZES.xxxl,
@@ -222,6 +240,26 @@ const styles = StyleSheet.create({
   },
   subtitle: {
     opacity: 0.9,
+  },
+  tabs: {
+    flexDirection: 'row',
+    gap: SPACING.xs,
+    marginTop: SPACING.lg,
+    padding: SPACING.xs,
+    borderRadius: BORDER_RADIUS.md,
+    backgroundColor: 'rgba(255,255,255,0.18)',
+  },
+  tab: {
+    flex: 1,
+    alignItems: 'center',
+    paddingVertical: 10,
+    borderRadius: BORDER_RADIUS.sm,
+  },
+  tabActive: {
+    backgroundColor: COLORS.white,
+  },
+  tabText: {
+    fontWeight: '600',
   },
   listContent: {
     padding: SPACING.lg,

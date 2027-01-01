@@ -27,11 +27,6 @@ function EventsSectionComponent({ events, isResident, onEventPress }: EventsSect
 
   const toggleExpanded = useCallback(() => setExpanded((prev) => !prev), []);
 
-  // A neighborhood with no events yet renders nothing — no empty-shell section.
-  if (events.length === 0) {
-    return null;
-  }
-
   const renderItem = useCallback(
     ({ item }: { item: NeighborhoodEvent }) => {
       const iconName = EVENT_CATEGORY_ICONS[item.category] || EVENT_CATEGORY_ICONS.other;
@@ -72,6 +67,11 @@ function EventsSectionComponent({ events, isResident, onEventPress }: EventsSect
   );
 
   const keyExtractor = useCallback((item: NeighborhoodEvent) => item.id, []);
+
+  // A neighborhood with no events yet renders nothing — no empty-shell section.
+  if (events.length === 0) {
+    return null;
+  }
 
   if (!isResident) {
     // Non-resident teaser: same content, one tap deeper.
